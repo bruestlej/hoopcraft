@@ -1,0 +1,766 @@
+/**
+ * Generates the full HoopCraft play catalog (108 actions) with
+ * interactive half-court frame data for the animated court.
+ */
+import { writeFileSync } from 'fs';
+import { join } from 'path';
+import type { Difficulty, Play, PlayCategory, PlayFrame, PlayerMarker } from '../src/types';
+
+type Seed = {
+  index: number;
+  name: string;
+  aliases?: string[];
+  category: PlayCategory;
+  difficulty: Difficulty;
+  definition: string;
+  tips?: string[];
+  tags?: string[];
+  template: TemplateKind;
+};
+
+type TemplateKind =
+  | 'backCut'
+  | 'bulldog'
+  | 'crossScreen'
+  | 'doubleDrag'
+  | 'downScreen'
+  | 'drag'
+  | 'dho'
+  | 'elevator'
+  | 'flare'
+  | 'flood'
+  | 'floppy'
+  | 'hiLo'
+  | 'iso'
+  | 'pickRoll'
+  | 'pickPop'
+  | 'pinchPost'
+  | 'pistol'
+  | 'stagger'
+  | 'spain'
+  | 'ucla'
+  | 'zipper'
+  | 'genericCut'
+  | 'genericScreen'
+  | 'genericBallScreen'
+  | 'genericSet'
+  | 'genericPost'
+  | 'genericHandoff'
+  | 'genericSpacing';
+
+const P = (id: number, x: number, y: number, hasBall = false, isDefense = false): PlayerMarker => ({
+  id,
+  x,
+  y,
+  hasBall,
+  isDefense,
+});
+
+function templates(kind: TemplateKind, name: string): PlayFrame[] {
+  switch (kind) {
+    case 'backCut':
+      return [
+        {
+          index: 0,
+          label: 'Setup',
+          // Deep left corner 3 (outside the arc, near baseline + sideline)
+          players: [P(1, 3, 7, false), P(11, 18, 18, false, true)],
+          actions: [],
+          caption: 'Left corner — denied. Prepare the V-cut.',
+        },
+        {
+          index: 1,
+          label: 'V-cut → back cut',
+          players: [P(1, 3, 7, false), P(11, 18, 18, false, true)],
+          actions: [
+            // 1) Short V-cut toward the wing
+            { kind: 'move', fromPlayer: 1, to: { x: 8, y: 28 } },
+            // 2) Defender follows the V-cut
+            { kind: 'move', fromPlayer: 11, to: { x: 18, y: 26 } },
+            // 3) Back cut behind the defense to the rim
+            { kind: 'move', fromPlayer: 1, to: { x: 48, y: 11 } },
+          ],
+          caption: 'V-cut to the wing, wait for the follow, then cut behind to the rim.',
+        },
+      ];
+    case 'bulldog':
+      return [
+        {
+          index: 0,
+          label: 'Frame 1',
+          players: [P(1, 42, 72, true), P(2, 82, 38), P(3, 18, 40), P(4, 58, 68), P(5, 38, 22)],
+          actions: [
+            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 52, y: 68 } },
+            { kind: 'dribble', fromPlayer: 1, to: { x: 62, y: 58 } },
+            { kind: 'screen', fromPlayer: 5, forPlayer: 2, to: { x: 48, y: 22 } },
+            { kind: 'move', fromPlayer: 2, to: { x: 30, y: 20 } },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: 'Ball screen + cross screen at the same time.',
+        },
+      ];
+    case 'doubleDrag':
+      return [
+        {
+          index: 0,
+          label: 'Setup',
+          players: [
+            P(1, 82, 78, true), // high right wing, above the 3
+            P(4, 52, 68), // centered, just above the arc
+            P(5, 40, 68), // centered, just above the arc
+          ],
+          actions: [],
+          caption: '1 brings it up the high wing — 4 and 5 trail for the double drag.',
+        },
+        {
+          index: 1,
+          label: 'Double drag',
+          players: [
+            P(1, 82, 78, true),
+            P(4, 52, 68),
+            P(5, 40, 68),
+          ],
+          actions: [
+            // 4 & 5 sprint in unison to screen spots (tight to 1)
+            { kind: 'move', fromPlayer: 4, to: { x: 74, y: 72 } },
+            { kind: 'move', fromPlayer: 5, to: { x: 66, y: 68 }, parallel: true },
+            // Screens + 1's full path start together — one continuous arrow
+            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 74, y: 72 } },
+            { kind: 'screen', fromPlayer: 5, forPlayer: 1, to: { x: 66, y: 68 }, parallel: true },
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              parallel: true,
+              // jab right, then left of 4/5, stop near FT line
+              via: [
+                { x: 90, y: 76 },
+                { x: 78, y: 82 },
+                { x: 56, y: 70 },
+                { x: 44, y: 52 },
+              ],
+              to: { x: 40, y: 40 },
+            },
+          ],
+          caption: '4 sets the first drag; 5 trails with the second screen.',
+        },
+      ];
+    case 'downScreen':
+      return [
+        {
+          index: 0,
+          label: 'Pin down',
+          players: [P(1, 50, 78, true), P(2, 78, 18), P(3, 22, 40), P(4, 70, 38), P(5, 35, 22)],
+          actions: [
+            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 74, y: 28 } },
+            { kind: 'move', fromPlayer: 2, to: { x: 78, y: 48 } },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: 'Big screens down for a wing coming up to the ball.',
+        },
+      ];
+    case 'crossScreen':
+      return [
+        {
+          index: 0,
+          label: 'Cross',
+          players: [P(1, 50, 78, true), P(2, 78, 40), P(3, 22, 40), P(4, 35, 20), P(5, 65, 20)],
+          actions: [
+            { kind: 'screen', fromPlayer: 5, forPlayer: 4, to: { x: 50, y: 20 } },
+            { kind: 'move', fromPlayer: 4, to: { x: 68, y: 18 } },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 4 },
+          ],
+          caption: 'Screen across the lane for a post or cutter.',
+        },
+      ];
+    case 'drag':
+      return [
+        {
+          index: 0,
+          label: 'Drag',
+          players: [P(1, 50, 88, true), P(2, 82, 35), P(3, 18, 35), P(4, 50, 70), P(5, 50, 22)],
+          actions: [
+            { kind: 'dribble', fromPlayer: 1, to: { x: 50, y: 62 } },
+            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 50, y: 68 } },
+          ],
+          caption: 'Trailer sets a ball screen in transition / early offense.',
+        },
+      ];
+    case 'dho':
+      return [
+        {
+          index: 0,
+          label: 'DHO',
+          players: [P(1, 35, 55, true), P(2, 68, 48), P(3, 18, 28), P(4, 50, 22), P(5, 82, 28)],
+          actions: [
+            { kind: 'dribble', fromPlayer: 1, to: { x: 55, y: 50 } },
+            { kind: 'handoff' as never, fromPlayer: 1, toPlayer: 2 },
+            { kind: 'move', fromPlayer: 2, to: { x: 55, y: 50 } },
+            { kind: 'dribble', fromPlayer: 2, to: { x: 42, y: 42 } },
+          ].filter((a) => a.kind !== ('handoff' as never)) as PlayFrame['actions'],
+          caption: 'Dribble into a handoff — receiver attacks off the exchange.',
+        },
+      ];
+    case 'elevator':
+      return [
+        {
+          index: 0,
+          label: 'Doors open',
+          players: [P(1, 50, 78, true), P(2, 50, 18), P(3, 22, 40), P(4, 40, 42), P(5, 60, 42)],
+          actions: [
+            { kind: 'move', fromPlayer: 2, to: { x: 50, y: 48 } },
+            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 42, y: 48 } },
+            { kind: 'screen', fromPlayer: 5, forPlayer: 2, to: { x: 58, y: 48 } },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: 'Cutter runs between two screeners who close the gap.',
+        },
+      ];
+    case 'flare':
+      return [
+        {
+          index: 0,
+          label: 'Flare',
+          players: [P(1, 50, 78, true), P(2, 55, 48), P(3, 22, 40), P(4, 62, 42), P(5, 35, 22)],
+          actions: [
+            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 62, y: 48 } },
+            { kind: 'move', fromPlayer: 2, to: { x: 82, y: 42 } },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: 'Screener faces away — cutter flares to the perimeter.',
+        },
+      ];
+    case 'flood':
+      return [
+        {
+          index: 0,
+          label: 'Flood side',
+          players: [P(1, 38, 70, true), P(2, 72, 48), P(3, 88, 28), P(4, 68, 28), P(5, 58, 38)],
+          actions: [],
+          caption: 'Overload one side — open the weak side for attack.',
+        },
+      ];
+    case 'floppy':
+      return [
+        {
+          index: 0,
+          label: 'Setup',
+          players: [
+            P(1, 50, 78, true), // stays at the top with the ball
+            P(2, 50, 14), // baseline runner under the rim
+            P(3, 24, 40), // start wide — will step in for the stagger
+            P(4, 30, 28),
+            P(5, 66, 28), // single screen (right)
+          ],
+          actions: [],
+          caption: '1 holds at the top — 2 reads double (3/4) or single (5).',
+        },
+        {
+          index: 1,
+          label: 'Double → left wing',
+          players: [
+            P(1, 50, 78, true),
+            P(2, 50, 14),
+            P(3, 24, 40),
+            P(4, 30, 28),
+            P(5, 66, 28),
+          ],
+          actions: [
+            // 3 & 4 step toward 2 to set the staggered screens
+            { kind: 'move', fromPlayer: 4, style: 'line', to: { x: 40, y: 20 } },
+            { kind: 'move', fromPlayer: 3, style: 'line', to: { x: 34, y: 30 } },
+            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 40, y: 20 } },
+            { kind: 'screen', fromPlayer: 3, forPlayer: 2, to: { x: 34, y: 30 }, parallel: true },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 42, y: 16 },
+                { x: 32, y: 24 },
+                { x: 22, y: 36 },
+              ],
+              to: { x: 16, y: 48 }, // left wing
+            },
+          ],
+          caption: '3 & 4 step in for the stagger — 2 curls to the left wing.',
+        },
+        {
+          index: 2,
+          label: 'Single → right wing',
+          players: [
+            P(1, 50, 78, true),
+            P(2, 50, 14),
+            P(3, 24, 40),
+            P(4, 30, 28),
+            P(5, 66, 28),
+          ],
+          actions: [
+            // 5 steps toward 2 to set the single screen
+            { kind: 'move', fromPlayer: 5, style: 'line', to: { x: 58, y: 22 } },
+            { kind: 'screen', fromPlayer: 5, forPlayer: 2, to: { x: 58, y: 22 } },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 60, y: 16 },
+                { x: 68, y: 24 },
+                { x: 78, y: 36 },
+              ],
+              to: { x: 84, y: 48 }, // right wing
+            },
+          ],
+          caption: '5 steps in for the screen — 2 curls to the right wing.',
+        },
+      ];
+    case 'hiLo':
+      return [
+        {
+          index: 0,
+          label: 'Hi/Lo',
+          players: [P(1, 22, 48, true), P(2, 82, 40), P(3, 78, 22), P(4, 50, 48), P(5, 55, 18)],
+          actions: [
+            { kind: 'pass', fromPlayer: 1, toPlayer: 4 },
+            { kind: 'pass', fromPlayer: 4, toPlayer: 5 },
+            { kind: 'move', fromPlayer: 5, to: { x: 58, y: 14 } },
+          ],
+          caption: 'High post feeds the sealed low post.',
+        },
+      ];
+    case 'iso':
+      return [
+        {
+          index: 0,
+          label: 'Clear out',
+          players: [P(1, 68, 48, true), P(2, 18, 28), P(3, 12, 48), P(4, 22, 68), P(5, 35, 22)],
+          actions: [{ kind: 'dribble', fromPlayer: 1, to: { x: 58, y: 32 } }],
+          caption: 'Space cleared — one-on-one attack.',
+        },
+      ];
+    case 'pickRoll':
+      return [
+        {
+          index: 0,
+          label: 'Setup',
+          players: [
+            P(1, 18, 48, true), // left wing with the ball
+            P(2, 93, 42), // right wing, FT line extended, just outside the 3
+            P(3, 96, 8), // right corner, further out
+            P(4, 70, 64), // right slot, a bit closer
+            P(5, 38, 16), // left block
+          ],
+          actions: [],
+          caption: '1 on the left wing — 5 starts on the left block.',
+        },
+        {
+          index: 1,
+          label: 'Pick & roll',
+          players: [
+            P(1, 18, 48, true),
+            P(2, 93, 42),
+            P(3, 96, 8),
+            P(4, 70, 64),
+            P(5, 38, 16),
+          ],
+          actions: [
+            // 5 curves up from the block — bow right, then into the screen (no mid-path arrow)
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              showArrow: false,
+              via: [
+                { x: 50, y: 24 },
+                { x: 42, y: 38 },
+              ],
+              to: { x: 26, y: 48 },
+            },
+            { kind: 'screen', fromPlayer: 5, forPlayer: 1, to: { x: 26, y: 48 }, screenAlign: 'sideline' },
+            // 1 turns the corner and clears the screen first
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              parallel: true,
+              showArrow: false,
+              via: [{ x: 24, y: 50 }],
+              to: { x: 34, y: 48 },
+            },
+            // once 1 is past the screen, continue to the nail as 5 rolls
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 42, y: 46 }],
+              to: { x: 50, y: 40 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 30, y: 38 },
+                { x: 36, y: 24 },
+              ],
+              to: { x: 42, y: 12 },
+            },
+          ],
+          caption: '5 curves into a sideline-parallel screen — 1 clears it, then 5 rolls.',
+        },
+      ];
+    case 'pickPop':
+      return [
+        {
+          index: 0,
+          label: 'Pop',
+          players: [P(1, 50, 68, true), P(2, 82, 35), P(3, 18, 35), P(4, 58, 58), P(5, 35, 22)],
+          actions: [
+            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 52, y: 62 } },
+            { kind: 'dribble', fromPlayer: 1, to: { x: 62, y: 52 } },
+            { kind: 'move', fromPlayer: 4, to: { x: 72, y: 55 } },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 4 },
+          ],
+          caption: 'Screener pops to space instead of rolling.',
+        },
+      ];
+    case 'pinchPost':
+      return [
+        {
+          index: 0,
+          label: 'Pinch',
+          players: [P(1, 28, 55, true), P(2, 82, 40), P(3, 18, 28), P(4, 48, 48), P(5, 65, 22)],
+          actions: [
+            { kind: 'pass', fromPlayer: 1, toPlayer: 4 },
+            { kind: 'move', fromPlayer: 1, to: { x: 42, y: 42 } },
+            { kind: 'dribble', fromPlayer: 1, to: { x: 55, y: 28 } },
+          ],
+          caption: 'Feed the elbow — cutter or handoff next.',
+        },
+      ];
+    case 'pistol':
+      return [
+        {
+          index: 0,
+          label: 'Pistol',
+          players: [P(1, 35, 72, true), P(2, 68, 55), P(3, 18, 30), P(4, 50, 78), P(5, 82, 28)],
+          actions: [
+            { kind: 'dribble', fromPlayer: 1, to: { x: 55, y: 58 } },
+            { kind: 'move', fromPlayer: 2, to: { x: 55, y: 58 } },
+            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 52, y: 65 } },
+          ],
+          caption: 'Side ball-screen / DHO family out of early offense.',
+        },
+      ];
+    case 'stagger':
+      return [
+        {
+          index: 0,
+          label: 'Stagger',
+          players: [P(1, 50, 78, true), P(2, 22, 22), P(3, 78, 40), P(4, 35, 38), P(5, 48, 52)],
+          actions: [
+            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 32, y: 32 } },
+            { kind: 'screen', fromPlayer: 5, forPlayer: 2, to: { x: 42, y: 48 } },
+            { kind: 'move', fromPlayer: 2, to: { x: 55, y: 62 } },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: 'Two staggered screens for a cutter coming to the ball.',
+        },
+      ];
+    case 'spain':
+      return [
+        {
+          index: 0,
+          label: 'Spain PNR',
+          players: [P(1, 50, 68, true), P(2, 82, 35), P(3, 18, 40), P(4, 55, 58), P(5, 48, 42)],
+          actions: [
+            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 52, y: 62 } },
+            { kind: 'dribble', fromPlayer: 1, to: { x: 62, y: 52 } },
+            { kind: 'screen', fromPlayer: 5, forPlayer: 4, to: { x: 52, y: 48 } },
+            { kind: 'move', fromPlayer: 4, to: { x: 48, y: 28 } },
+          ],
+          caption: 'Back screen the roller after the ball screen.',
+        },
+      ];
+    case 'ucla':
+      return [
+        {
+          index: 0,
+          label: 'UCLA cut',
+          players: [P(1, 50, 78, true), P(2, 78, 40), P(3, 22, 40), P(4, 50, 48), P(5, 50, 22)],
+          actions: [
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 50, y: 55 } },
+            { kind: 'move', fromPlayer: 1, to: { x: 48, y: 22 } },
+          ],
+          caption: 'Pass to wing, cut off high post screen to the rim.',
+        },
+      ];
+    case 'zipper':
+      return [
+        {
+          index: 0,
+          label: 'Zipper',
+          players: [P(1, 50, 78, true), P(2, 35, 18), P(3, 78, 40), P(4, 38, 38), P(5, 62, 22)],
+          actions: [
+            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 38, y: 28 } },
+            { kind: 'move', fromPlayer: 2, to: { x: 35, y: 62 } },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: 'Baseline player zips up the lane line to the slot.',
+        },
+      ];
+    case 'genericCut':
+      return genericFrames(name, [
+        P(1, 22, 45, true),
+        P(2, 78, 42),
+        P(3, 50, 78),
+        P(4, 35, 22),
+        P(5, 65, 22),
+      ], [
+        { kind: 'move', fromPlayer: 2, to: { x: 55, y: 20 } },
+        { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+      ]);
+    case 'genericScreen':
+      return genericFrames(name, [
+        P(1, 50, 78, true),
+        P(2, 78, 28),
+        P(3, 22, 40),
+        P(4, 68, 40),
+        P(5, 40, 22),
+      ], [
+        { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 72, y: 36 } },
+        { kind: 'move', fromPlayer: 2, to: { x: 75, y: 55 } },
+        { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+      ]);
+    case 'genericBallScreen':
+      return genericFrames(name, [
+        P(1, 48, 68, true),
+        P(2, 82, 35),
+        P(3, 18, 35),
+        P(4, 55, 58),
+        P(5, 40, 22),
+      ], [
+        { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 52, y: 62 } },
+        { kind: 'dribble', fromPlayer: 1, to: { x: 62, y: 50 } },
+      ]);
+    case 'genericHandoff':
+      return genericFrames(name, [
+        P(1, 40, 55, true),
+        P(2, 62, 48),
+        P(3, 18, 30),
+        P(4, 50, 22),
+        P(5, 82, 30),
+      ], [
+        { kind: 'dribble', fromPlayer: 1, to: { x: 55, y: 50 } },
+        { kind: 'move', fromPlayer: 2, to: { x: 55, y: 50 } },
+        { kind: 'dribble', fromPlayer: 2, to: { x: 45, y: 38 } },
+      ]);
+    case 'genericPost':
+      return genericFrames(name, [
+        P(1, 22, 50, true),
+        P(2, 78, 40),
+        P(3, 82, 22),
+        P(4, 50, 48),
+        P(5, 58, 18),
+      ], [
+        { kind: 'pass', fromPlayer: 1, toPlayer: 5 },
+        { kind: 'move', fromPlayer: 4, to: { x: 48, y: 28 } },
+      ]);
+    case 'genericSpacing':
+      return genericFrames(name, [
+        P(1, 50, 70, true),
+        P(2, 85, 40),
+        P(3, 15, 40),
+        P(4, 72, 22),
+        P(5, 28, 22),
+      ], [
+        { kind: 'move', fromPlayer: 2, to: { x: 88, y: 28 } },
+        { kind: 'move', fromPlayer: 3, to: { x: 12, y: 28 } },
+      ]);
+    case 'genericSet':
+    default:
+      return genericFrames(name, [
+        P(1, 50, 75, true),
+        P(2, 80, 40),
+        P(3, 20, 40),
+        P(4, 60, 55),
+        P(5, 40, 22),
+      ], [
+        { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 52, y: 62 } },
+        { kind: 'dribble', fromPlayer: 1, to: { x: 62, y: 55 } },
+        { kind: 'move', fromPlayer: 5, to: { x: 55, y: 18 } },
+        { kind: 'pass', fromPlayer: 1, toPlayer: 5 },
+      ]);
+  }
+}
+
+function genericFrames(
+  name: string,
+  players: PlayerMarker[],
+  actions: PlayFrame['actions'],
+): PlayFrame[] {
+  return [
+    {
+      index: 0,
+      label: 'Action',
+      players,
+      actions,
+      caption: `${name} — watch spacing, timing, and the second action.`,
+    },
+  ];
+}
+
+function slugify(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[()/]/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+const SEEDS: Seed[] = [
+  { index: 1, name: 'Back Cut', category: 'cut', difficulty: 'intro', definition: 'A back cut is any cut behind the defense towards the rim.', tips: ['Set up with a hard jab or V-cut first.', 'Show hands for the bounce pass.'], tags: ['cut', 'rim'], template: 'backCut' },
+  { index: 2, name: 'Bulldog', category: 'set', difficulty: 'advanced', definition: 'Bulldog is when a ball screen and cross screen are being set simultaneously.', tips: ['Time both screens together.', 'Look high-low after the cross.'], tags: ['ball-screen', 'cross'], template: 'bulldog' },
+  { index: 3, name: 'Bump', category: 'screen', difficulty: 'intermediate', definition: 'A bump is a short, physical contact screen used to free a cutter or create separation without a full hold.', tips: ['Angle the body — don’t reach.'], tags: ['screen'], template: 'genericScreen' },
+  { index: 4, name: 'Carolina', category: 'set', difficulty: 'advanced', definition: 'Carolina is a named set that typically pairs a ball-side action with weak-side screening to create a primary scorer look.', tips: ['Know your secondary if the first option is covered.'], tags: ['set'], template: 'genericSet' },
+  { index: 5, name: 'Celtic', category: 'set', difficulty: 'advanced', definition: 'Celtic is a named action/set often built around staggered or sequential screens to free a shooter or cutter.', tips: ['Sprint the second screen — that’s the money look.'], tags: ['set', 'stagger'], template: 'stagger' },
+  { index: 6, name: 'Chicago', aliases: ['Pin Down DHO'], category: 'handoff', difficulty: 'intermediate', definition: 'Chicago combines a pin-down with a dribble handoff, giving the receiver momentum into the catch.', tips: ['Receiver must sprint off the pin into the DHO.'], tags: ['dho', 'pin-down'], template: 'dho' },
+  { index: 7, name: 'Chin', category: 'set', difficulty: 'advanced', definition: 'Chin is a continuity-style set featuring UCLA-style cutting and post screening actions.', tips: ['Cut hard — soft cuts kill continuity.'], tags: ['continuity', 'ucla'], template: 'ucla' },
+  { index: 8, name: 'Chop', category: 'cut', difficulty: 'intermediate', definition: 'Chop is a sharp change-of-direction cut, often used to shed a defender before receiving on the wing or slot.', tips: ['Plant and explode — sell the fake.'], tags: ['cut'], template: 'genericCut' },
+  { index: 9, name: 'Clear', category: 'spacing', difficulty: 'intro', definition: 'Clear means vacating a side of the floor to create isolation space or open driving lanes.', tips: ['Clear early so help can’t recover late.'], tags: ['spacing', 'iso'], template: 'iso' },
+  { index: 10, name: 'Cross Screen', category: 'screen', difficulty: 'intro', definition: 'A cross screen is set horizontally across the lane to free a post or cutter to the opposite block.', tips: ['Screen the body, not the air.'], tags: ['screen', 'post'], template: 'crossScreen' },
+  { index: 11, name: 'Cyclone', category: 'set', difficulty: 'advanced', definition: 'Cyclone is a rotating screening action that whirls cutters through multiple screen angles.', tips: ['Keep spacing while rotating.'], tags: ['set'], template: 'genericSet' },
+  { index: 12, name: 'Diamond', category: 'set', difficulty: 'intermediate', definition: 'Diamond aligns four players in a diamond shape around the ball to create cut and handoff options.', tips: ['Hold shape until the read triggers.'], tags: ['set', 'spacing'], template: 'genericSet' },
+  { index: 13, name: 'Dive', category: 'cut', difficulty: 'intro', definition: 'A dive is a hard cut to the rim, often by a screener or big after an initial action.', tips: ['Dive with hands ready — expect the bounce pass.'], tags: ['cut', 'rim'], template: 'genericCut' },
+  { index: 14, name: 'Double Drag', category: 'ball_screen', difficulty: 'intermediate', definition: 'A double drag is when two trailing players set a ball screen.', tips: ['First screen sets up the second — don’t bunch.'], tags: ['drag', 'pnr'], template: 'doubleDrag' },
+  { index: 15, name: 'Double Screen', category: 'screen', difficulty: 'intermediate', definition: 'A double screen uses two screeners together (side-by-side or stacked) to free a cutter.', tips: ['Communicate which door the cutter wants.'], tags: ['screen'], template: 'elevator' },
+  { index: 16, name: 'Down Screen', aliases: ['Pin Down'], category: 'screen', difficulty: 'intro', definition: 'A down screen (pin down) is set toward the baseline so a player can come up to catch on the perimeter.', tips: ['Set it at an angle the defender can’t squeeze through.'], tags: ['pin-down', 'screen'], template: 'downScreen' },
+  { index: 17, name: 'Drag', category: 'ball_screen', difficulty: 'intro', definition: 'A drag is a ball screen set by a trailer in transition or early offense.', tips: ['Set it early before the defense loads the paint.'], tags: ['transition', 'pnr'], template: 'drag' },
+  { index: 18, name: 'Dribble Handoff', aliases: ['DHO'], category: 'handoff', difficulty: 'intro', definition: 'A dribble handoff is an exchange where the ball handler dribbles to a teammate and hands the ball off for an attack.', tips: ['Hand off on the move — freeze frames get tipped.'], tags: ['dho'], template: 'dho' },
+  { index: 19, name: 'Dribble Push', category: 'spacing', difficulty: 'intro', definition: 'A dribble push advances the ball quickly up the floor to force early advantage before the defense sets.', tips: ['Push middle — force help decisions.'], tags: ['transition'], template: 'genericSpacing' },
+  { index: 20, name: 'Drift', aliases: ['Stunt'], category: 'spacing', difficulty: 'intermediate', definition: 'A drift (or stunt) is a short move toward the ball or help gap to occupy a defender, then recover to space.', tips: ['Drift with purpose — fake help, then space.'], tags: ['spacing'], template: 'genericSpacing' },
+  { index: 21, name: 'Duck-In', category: 'post', difficulty: 'intermediate', definition: 'A duck-in is a post sealing move where the big drops a shoulder and establishes deep position for a catch.', tips: ['Seal first, then show hands.'], tags: ['post'], template: 'genericPost' },
+  { index: 22, name: 'Elevate', aliases: ['Lift'], category: 'spacing', difficulty: 'intro', definition: 'Elevate (lift) means relocating up the floor or to a higher spot to create driving space or a catch-and-shoot lane.', tips: ['Lift as the ball penetrates.'], tags: ['spacing'], template: 'genericSpacing' },
+  { index: 23, name: 'Elevator', aliases: ['Gate', 'Fence', 'Gator'], category: 'screen', difficulty: 'intermediate', definition: 'An elevator (gate/fence) has a cutter run between two screeners who close together like elevator doors.', tips: ['Doors close on the defender’s hips.'], tags: ['screen', 'shooter'], template: 'elevator' },
+  { index: 24, name: 'Fade', category: 'cut', difficulty: 'intro', definition: 'A fade is a cut or relocate away from the ball into space, often for a three after a drive.', tips: ['Fade to your shot pocket.'], tags: ['spacing', '3pt'], template: 'genericCut' },
+  { index: 25, name: 'Fill Cut', category: 'cut', difficulty: 'intro', definition: 'A fill cut replaces an empty spot on the perimeter after a teammate cuts or drives.', tips: ['Fill behind the ball — keep the floor balanced.'], tags: ['cut', 'spacing'], template: 'genericCut' },
+  { index: 26, name: 'Flare', aliases: ['Fan Screen'], category: 'screen', difficulty: 'intermediate', definition: 'A flare (fan) screen is set so the cutter moves away from the ball to the perimeter for a catch-and-shoot.', tips: ['Screener’s back faces the ball.'], tags: ['screen', '3pt'], template: 'flare' },
+  { index: 27, name: 'Flash', category: 'cut', difficulty: 'intro', definition: 'A flash is a hard cut from the weak side or baseline into the middle (often the elbow or nail) to catch and attack.', tips: ['Flash with hands high — present a target.'], tags: ['cut'], template: 'genericCut' },
+  { index: 28, name: 'Flat', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flat ball screen is set more horizontally (parallel to the baseline) to force a specific coverage or middle drive.', tips: ['Angle forces the defender over or under.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 29, name: 'Flex', category: 'set', difficulty: 'intermediate', definition: 'Flex is a continuity offense built on down screens and flex (baseline) cuts off screens away from the ball.', tips: ['Cut off the screener’s shoulder.'], tags: ['continuity'], template: 'genericSet' },
+  { index: 30, name: 'Flip', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flip reverses the ball-screen angle — the screener resets to the opposite side to attack a new coverage.', tips: ['Communicate the flip before you reset.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 31, name: 'Flip Ball Screen', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flip ball screen is the re-angled screen after an initial rejected or covered pick-and-roll.', tips: ['Reject first, then flip if help loads.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 32, name: 'Flood', category: 'spacing', difficulty: 'intermediate', definition: 'Flood overloads one side of the floor with multiple players, opening the weak side for drives or skips.', tips: ['Don’t clog the strong-side drive lane.'], tags: ['spacing', 'overload'], template: 'flood' },
+  { index: 33, name: 'Floppy', aliases: ['Single Double'], category: 'set', difficulty: 'advanced', definition: 'Floppy (single-double) sends a baseline runner into either a single screen or a double screen based on the read.', tips: ['Call your side early with a hand signal.'], tags: ['shooter', 'set'], template: 'floppy' },
+  { index: 34, name: 'Gaggle', category: 'set', difficulty: 'advanced', definition: 'Gaggle clusters multiple screeners together to create chaos and free a designated shooter or cutter.', tips: ['Stay connected — gaps kill the gaggle.'], tags: ['set'], template: 'genericSet' },
+  { index: 35, name: 'Gaggle Post', category: 'post', difficulty: 'advanced', definition: 'Gaggle Post uses clustered screening action to free a post catch or duck-in near the rim.', tips: ['Seal after the scramble.'], tags: ['post', 'set'], template: 'genericPost' },
+  { index: 36, name: 'Hammer', category: 'set', difficulty: 'advanced', definition: 'Hammer is a backdoor / weak-side action often triggered after a drive or skip, hitting a cutter behind the help.', tips: ['Weak-side cutter times the help collapse.'], tags: ['backdoor', 'set'], template: 'genericSet' },
+  { index: 37, name: 'Hawk', category: 'set', difficulty: 'advanced', definition: 'Hawk is a named set typically featuring wing ball-screen or handoff actions with weak-side screening.', tips: ['Second side is often the cleanest look.'], tags: ['set'], template: 'genericSet' },
+  { index: 38, name: 'Hi/Lo', category: 'post', difficulty: 'intro', definition: 'Hi/Lo is high-post to low-post passing after a seal, creating an interior scoring chance.', tips: ['High post must see the seal before feeding.'], tags: ['post'], template: 'hiLo' },
+  { index: 39, name: 'Hook', category: 'screen', difficulty: 'intermediate', definition: 'A hook screen is angled to “hook” a defender and free a cutter curling or fading to space.', tips: ['Wide base, hold the contact legally.'], tags: ['screen'], template: 'genericScreen' },
+  { index: 40, name: 'Hook Double', category: 'screen', difficulty: 'advanced', definition: 'Hook Double pairs two hook-style screens in sequence or together for a primary cutter.', tips: ['Stagger the timing so the second screen bites.'], tags: ['screen'], template: 'genericScreen' },
+  { index: 41, name: 'Hoosier', category: 'set', difficulty: 'advanced', definition: 'Hoosier is a named set emphasizing motion cutting, screening, and reading help defense.', tips: ['Play out of reads, not memorized spots only.'], tags: ['set'], template: 'genericSet' },
+  { index: 42, name: 'Iso', category: 'spacing', difficulty: 'intro', definition: 'Iso clears space for a one-on-one attack by a designated scorer.', tips: ['Corners stay deep — don’t help the help.'], tags: ['iso'], template: 'iso' },
+  { index: 43, name: 'Jayhawk', category: 'set', difficulty: 'advanced', definition: 'Jayhawk is a named action/set often built around ball-screen entries and weak-side lifts.', tips: ['Lift opposite the screen to open the pocket.'], tags: ['set'], template: 'genericSet' },
+  { index: 44, name: 'Jazz', aliases: ['Utah PTP'], category: 'set', difficulty: 'advanced', definition: 'Jazz (Utah PTP) is point-to-post action: feed the post, then cut or screen around the catch.', tips: ['Cut with purpose after the entry pass.'], tags: ['ptp', 'post'], template: 'genericPost' },
+  { index: 45, name: 'Lob', category: 'cut', difficulty: 'intermediate', definition: 'A lob is an alley-oop style pass to a diving cutter or roller above the rim.', tips: ['Throw it where only your teammate can finish.'], tags: ['rim', 'pnr'], template: 'genericCut' },
+  { index: 46, name: 'Lobo', category: 'set', difficulty: 'advanced', definition: 'Lobo is a named set featuring screening sequences designed to free a cutter toward the rim or perimeter.', tips: ['Know the counter if the lob is taken away.'], tags: ['set'], template: 'genericSet' },
+  { index: 47, name: 'Logo PNR', category: 'ball_screen', difficulty: 'intermediate', definition: 'Logo PNR is a pick-and-roll initiated near the logo / high perimeter for space and pull-up threes.', tips: ['Big must sprint into the screen from deep.'], tags: ['pnr'], template: 'pickRoll' },
+  { index: 48, name: 'Loop', aliases: ['Triple Stagger'], category: 'screen', difficulty: 'advanced', definition: 'Loop (triple stagger) sends a cutter around three staggered screens into a catch.', tips: ['Patience — let each screen develop.'], tags: ['stagger', 'shooter'], template: 'stagger' },
+  { index: 49, name: 'Miami', category: 'set', difficulty: 'advanced', definition: 'Miami is a named DHO / pin-down family used to get shooters downhill or into catch-and-shoot rhythm.', tips: ['Attack the handoff downhill.'], tags: ['dho', 'set'], template: 'dho' },
+  { index: 50, name: 'Moon', category: 'set', difficulty: 'advanced', definition: 'Moon is a named set that typically creates a looping cut or screen path for a primary option.', tips: ['Maintain spacing on the weak side.'], tags: ['set'], template: 'genericSet' },
+  { index: 51, name: 'Orlando', aliases: ['DHO Pin Down'], category: 'handoff', difficulty: 'intermediate', definition: 'Orlando pairs a dribble handoff with a pin-down, combining two actions into one scoring sequence.', tips: ['Pin-down first, then flow into the DHO.'], tags: ['dho', 'pin-down'], template: 'dho' },
+  { index: 52, name: 'Phoenix', category: 'set', difficulty: 'advanced', definition: 'Phoenix is a named set emphasizing pace, spacing, and sequential screening for open threes.', tips: ['Sprint transitions into the set.'], tags: ['set'], template: 'genericSet' },
+  { index: 53, name: 'Pick & Pop', category: 'ball_screen', difficulty: 'intro', definition: 'Pick & pop is a ball screen where the screener relocates to space for a jump shot instead of rolling.', tips: ['Pop to your range immediately after contact.'], tags: ['pnr', '3pt'], template: 'pickPop' },
+  { index: 54, name: 'Pick & Roll', category: 'ball_screen', difficulty: 'intro', definition: 'Pick & roll is a ball screen followed by the screener rolling to the rim while the handler attacks.', tips: ['Read the coverage: reject, split, or pocket pass.'], tags: ['pnr'], template: 'pickRoll' },
+  { index: 55, name: 'Pinch Post', category: 'post', difficulty: 'intermediate', definition: 'Pinch post feeds the elbow/high post, then plays two-man game (cut, handoff, or rip) from there.', tips: ['Elbow catch must see both sides.'], tags: ['post', 'two-man'], template: 'pinchPost' },
+  { index: 56, name: 'Pistol', category: 'set', difficulty: 'intermediate', definition: 'Pistol is early-offense side action combining a wing catch with a drag/DHO or ball screen.', tips: ['Keep it early — don’t let the defense set.'], tags: ['early', 'dho'], template: 'pistol' },
+  { index: 57, name: 'Piston', aliases: ['Iverson'], category: 'set', difficulty: 'advanced', definition: 'Piston (Iverson) cuts a player across staggered screens along the free-throw line extended.', tips: ['Come off tight — no looping wide.'], tags: ['iverson', 'stagger'], template: 'stagger' },
+  { index: 58, name: 'Pitch', category: 'handoff', difficulty: 'intro', definition: 'A pitch is a quick handoff or short pass exchange, often in transition or as a pitch-ahead.', tips: ['Pitch ahead before the defense loads.'], tags: ['handoff', 'transition'], template: 'genericHandoff' },
+  { index: 59, name: 'Point', category: 'set', difficulty: 'intermediate', definition: 'Point is a named entry/set that starts with the point initiating screening or cutting sequences.', tips: ['Point must dictate tempo with the first pass.'], tags: ['set'], template: 'genericSet' },
+  { index: 60, name: 'Post Cutting', category: 'post', difficulty: 'intermediate', definition: 'Post cutting uses the post as a hub — cutters move off the post catch for layups, kick-outs, or reseals.', tips: ['Cut after the catch, not before.'], tags: ['post', 'cut'], template: 'genericPost' },
+  { index: 61, name: 'Power', category: 'ball_screen', difficulty: 'intermediate', definition: 'Power is a strong-side ball-screen attack designed to create a downhill drive or dump-off.', tips: ['Big seals the roller lane after the screen.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 62, name: 'Power Ram', category: 'ball_screen', difficulty: 'advanced', definition: 'Power Ram combines a ram screen into a power ball-screen look for a downhill advantage.', tips: ['Ram timing must arrive as the handler commits.'], tags: ['ram', 'pnr'], template: 'genericBallScreen' },
+  { index: 63, name: 'Ram', category: 'ball_screen', difficulty: 'intermediate', definition: 'A ram is a screen set for the screener — freeing the big to sprint into a ball screen with momentum.', tips: ['Ram the big into the PNR — don’t jog it.'], tags: ['ram', 'pnr'], template: 'genericBallScreen' },
+  { index: 64, name: 'Ram Double', category: 'ball_screen', difficulty: 'advanced', definition: 'Ram Double uses two ram-style screens or a double action to free the ball-screen setter.', tips: ['Second ram is the misdirection.'], tags: ['ram'], template: 'genericBallScreen' },
+  { index: 65, name: 'Re-Screen', category: 'ball_screen', difficulty: 'intermediate', definition: 'A re-screen is a second ball screen after the first is rejected, slipped, or covered.', tips: ['Reset spacing before the second screen.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 66, name: 'Reverse Seal', category: 'post', difficulty: 'advanced', definition: 'A reverse seal flips the post sealing angle to catch on the opposite shoulder or reverse pivot.', tips: ['Feel the defender, then reverse the pin.'], tags: ['post'], template: 'genericPost' },
+  { index: 67, name: 'Rip', category: 'cut', difficulty: 'intermediate', definition: 'A rip is a hard cut off a post or elbow catch, ripping toward the rim or baseline.', tips: ['Rip off the defender’s high side.'], tags: ['cut', 'post'], template: 'genericCut' },
+  { index: 68, name: 'Rip Double', category: 'screen', difficulty: 'advanced', definition: 'Rip Double layers a rip cut with double-screen assistance for the cutter.', tips: ['Screens must land as the rip starts.'], tags: ['cut', 'screen'], template: 'genericScreen' },
+  { index: 69, name: 'Rocket', category: 'set', difficulty: 'advanced', definition: 'Rocket is a named quick-hitting action designed to create an early open look off transition or entry.', tips: ['Play it fast — hesitation kills rocket.'], tags: ['set'], template: 'genericSet' },
+  { index: 70, name: 'Roll/Replace', aliases: ['Trade'], category: 'ball_screen', difficulty: 'intermediate', definition: 'Roll/Replace (trade) has the roller dive while another big or wing replaces behind into space.', tips: ['Replace as soon as the roll clears the paint.'], tags: ['pnr', 'spacing'], template: 'pickRoll' },
+  { index: 71, name: 'Roll/Short Roll', aliases: ['Hoiberg Roll'], category: 'ball_screen', difficulty: 'intermediate', definition: 'A short roll stops above the charge circle as a passer/connector instead of finishing at the rim.', tips: ['Short roll = playmaker — find the kick-out.'], tags: ['pnr'], template: 'pickRoll' },
+  { index: 72, name: 'Rub', category: 'screen', difficulty: 'intermediate', definition: 'A rub is a moving brush screen — light contact used to free a cutter without a full stationary hold.', tips: ['Keep moving legally through the rub.'], tags: ['screen'], template: 'genericScreen' },
+  { index: 73, name: 'Rub Double', category: 'screen', difficulty: 'advanced', definition: 'Rub Double uses two consecutive rub screens to free a cutter into space.', tips: ['Chain the rubs without traveling wide.'], tags: ['screen'], template: 'genericScreen' },
+  { index: 74, name: 'Runner', category: 'cut', difficulty: 'intermediate', definition: 'A runner sprints a designated path (often baseline or slot) into a screen or scoring catch.', tips: ['Full speed — jogging runners get trailed.'], tags: ['cut'], template: 'genericCut' },
+  { index: 75, name: 'Scissor', category: 'cut', difficulty: 'intermediate', definition: 'Scissor cuts are crossing cuts that slice past each other off a post or high stack.', tips: ['Cross tight — leave no gap for a switch.'], tags: ['cut'], template: 'genericCut' },
+  { index: 76, name: 'Shallow Cut', category: 'cut', difficulty: 'intro', definition: 'A shallow cut is a short exchange cut across the perimeter (often slot-to-wing) to relocate the ball handler.', tips: ['Cut shallow, then space deep.'], tags: ['cut', 'spacing'], template: 'genericCut' },
+  { index: 77, name: 'Short Roll', aliases: ['Draymond Roll'], category: 'ball_screen', difficulty: 'intermediate', definition: 'A short roll (Draymond roll) is a playmaking roll to the nail/elbow area to dish rather dunk.', tips: ['Catch, pivot, and find the open man.'], tags: ['pnr', 'pass'], template: 'pickRoll' },
+  { index: 78, name: 'Shuffle', aliases: ['Badger'], category: 'set', difficulty: 'advanced', definition: 'Shuffle/Badger is a continuity-style action with shuffle cuts off post screens and weak-side motion.', tips: ['Cut off the post screener’s hip.'], tags: ['continuity'], template: 'genericSet' },
+  { index: 79, name: 'Slash', aliases: ['Open'], category: 'cut', difficulty: 'intro', definition: 'A slash (open) is an aggressive drive cut toward the rim into open space.', tips: ['Slash when help is late or loaded elsewhere.'], tags: ['cut', 'drive'], template: 'genericCut' },
+  { index: 80, name: 'Slice', category: 'cut', difficulty: 'intermediate', definition: 'A slice is a diagonal cut through the defense, often from wing to opposite block or nail.', tips: ['Slice behind the help, not into it.'], tags: ['cut'], template: 'genericCut' },
+  { index: 81, name: 'Slide', category: 'spacing', difficulty: 'intro', definition: 'A slide is a short lateral relocate to maintain spacing or open a passing lane.', tips: ['Slide as the ball moves — don’t ball-watch.'], tags: ['spacing'], template: 'genericSpacing' },
+  { index: 82, name: 'Slip', aliases: ['Silver'], category: 'ball_screen', difficulty: 'intermediate', definition: 'A slip (silver) is when the screener abandons the screen early and cuts to the rim as the defense overplays.', tips: ['Slip when you feel the switch/hedge early.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 83, name: 'Slot Screen', category: 'screen', difficulty: 'intermediate', definition: 'A slot screen is set in the slot area for a ball handler or cutter coming off the slot.', tips: ['Keep the slot open for the second side.'], tags: ['screen'], template: 'genericScreen' },
+  { index: 84, name: 'Snap', category: 'set', difficulty: 'advanced', definition: 'Snap is a quick-hitting named action designed to create an immediate open catch or drive.', tips: ['Execute on the catch — no extra dribbles.'], tags: ['set'], template: 'genericSet' },
+  { index: 85, name: 'Spain', category: 'ball_screen', difficulty: 'advanced', definition: 'Spain PNR adds a back screen for the roller after the initial ball screen.', tips: ['Back screener times the roll — late screens foul.'], tags: ['spain', 'pnr'], template: 'spain' },
+  { index: 86, name: 'Stack', category: 'set', difficulty: 'intermediate', definition: 'Stack aligns players in a stacked formation (often baseline or elbow) before breaking into cuts and screens.', tips: ['Break the stack on a clear cue.'], tags: ['set'], template: 'genericSet' },
+  { index: 87, name: 'Stagger Screen', category: 'screen', difficulty: 'intro', definition: 'Stagger screens are two (or more) screens set in a staggered line for one cutter.', tips: ['First screen softens, second screen frees.'], tags: ['stagger'], template: 'stagger' },
+  { index: 88, name: 'Stagger Wheel', category: 'screen', difficulty: 'advanced', definition: 'Stagger Wheel combines staggered screens with a wheeling cut path around the perimeter.', tips: ['Wheel keeps you coming to the ball.'], tags: ['stagger'], template: 'stagger' },
+  { index: 89, name: 'Step-Up', aliases: ['Knicks'], category: 'ball_screen', difficulty: 'intermediate', definition: 'A step-up (Knicks) is a ball screen set from below/side so the handler turns downhill toward the rim.', tips: ['Step up into the defender’s path.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 90, name: 'STS', aliases: ['PTP'], category: 'set', difficulty: 'advanced', definition: 'STS (screen-the-screener / PTP variants) screens for a player who just set a screen, creating layered confusion.', tips: ['Second screen is the money action.'], tags: ['sts'], template: 'genericSet' },
+  { index: 91, name: 'Tandem Double', category: 'screen', difficulty: 'advanced', definition: 'Tandem Double uses two screeners working in tandem as a double for one cutter.', tips: ['Stay shoulder-to-shoulder until the cutter clears.'], tags: ['screen'], template: 'elevator' },
+  { index: 92, name: 'Tandem Single', category: 'screen', difficulty: 'intermediate', definition: 'Tandem Single is a single-screen look out of a tandem alignment, keeping a second screener as decoy or next action.', tips: ['Decoy must still sell the fake screen.'], tags: ['screen'], template: 'genericScreen' },
+  { index: 93, name: 'Throw Back', category: 'spacing', difficulty: 'intro', definition: 'A throw back is a pass back opposite the drive or swing to punish overhelping.', tips: ['Throw back early — late skips get tipped.'], tags: ['pass', 'spacing'], template: 'genericSpacing' },
+  { index: 94, name: 'Thunder', category: 'set', difficulty: 'advanced', definition: 'Thunder is a named set built for pace and spaced ball-screen or DHO attacks.', tips: ['Play in transition mentality.'], tags: ['set'], template: 'genericSet' },
+  { index: 95, name: 'Tops', category: 'set', difficulty: 'intermediate', definition: 'Tops initiates action from the top of the key with screening or two-man game options.', tips: ['Keep corners deep for drive-and-kick.'], tags: ['set'], template: 'genericSet' },
+  { index: 96, name: 'Twirl', category: 'cut', difficulty: 'intermediate', definition: 'A twirl is a spinning or curling cut path off a screen into a catch.', tips: ['Twirl tight to the screener.'], tags: ['cut'], template: 'genericCut' },
+  { index: 97, name: 'Twist', category: 'ball_screen', difficulty: 'advanced', definition: 'A twist flips or twists the ball-screen coverage with a second angle or reject-to-rescreen sequence.', tips: ['Twist after reading the first coverage.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 98, name: 'Two Man Action', category: 'ball_screen', difficulty: 'intro', definition: 'Two-man action is any pick-and-roll, DHO, or give-and-go between a pair while others space.', tips: ['Other three must space — don’t crowd two-man.'], tags: ['two-man'], template: 'pickRoll' },
+  { index: 99, name: 'UCLA', aliases: ['Up/Back Screen'], category: 'set', difficulty: 'intermediate', definition: 'UCLA (up/back) features a pass to the wing and a cut off a high-post screen toward the rim.', tips: ['Cut off the screener — don’t loop wide.'], tags: ['ucla'], template: 'ucla' },
+  { index: 100, name: 'Valpo', category: 'set', difficulty: 'advanced', definition: 'Valpo is a named set often associated with screening actions that free a cutter or shooter from stacked alignments.', tips: ['Know the counter cut if denied.'], tags: ['set'], template: 'genericSet' },
+  { index: 101, name: 'Veer', category: 'ball_screen', difficulty: 'intermediate', definition: 'A veer is when the screener slips or veers toward the rim or a new angle instead of finishing the original screen.', tips: ['Veer when the defender jumps the screen early.'], tags: ['pnr', 'slip'], template: 'genericBallScreen' },
+  { index: 102, name: 'Weave', aliases: ['Nova'], category: 'handoff', difficulty: 'intermediate', definition: 'Weave/Nova is continuous handoff action across the perimeter, probing for an open drive or three.', tips: ['Keep the weave tight and on schedule.'], tags: ['dho', 'weave'], template: 'genericHandoff' },
+  { index: 103, name: 'Wheel', category: 'cut', difficulty: 'intermediate', definition: 'A wheel is a continuous cutting path that wheels a player around screens toward the ball.', tips: ['Keep coming — wheel doesn’t stop early.'], tags: ['cut'], template: 'genericCut' },
+  { index: 104, name: 'Wide Pin Down', aliases: ['Wave'], category: 'screen', difficulty: 'intermediate', definition: 'A wide pin down (wave) is a pin-down set from a wider angle to free a shooter coming to the wing.', tips: ['Wide angle creates catch space.'], tags: ['pin-down'], template: 'downScreen' },
+  { index: 105, name: 'Wing Exchange', category: 'spacing', difficulty: 'intro', definition: 'A wing exchange swaps two perimeter players’ spots to relocate defenders and refresh spacing.', tips: ['Exchange with purpose — cut through, don’t stroll.'], tags: ['spacing'], template: 'genericSpacing' },
+  { index: 106, name: 'X', category: 'cut', difficulty: 'intermediate', definition: 'X action features crossing cuts that form an X pattern, often off a post or stack.', tips: ['Cross simultaneously for maximum confusion.'], tags: ['cut'], template: 'genericCut' },
+  { index: 107, name: 'Zaga', category: 'set', difficulty: 'advanced', definition: 'Zaga is a named set using layered screens and cuts to create a primary scoring window.', tips: ['Execute the first action to set up the second.'], tags: ['set'], template: 'genericSet' },
+  { index: 108, name: 'Zipper', category: 'cut', difficulty: 'intro', definition: 'A zipper cut sends a baseline player straight up the lane line (zipping up) to the slot or wing.', tips: ['Zipper hard — use the screener if present.'], tags: ['cut', 'entry'], template: 'zipper' },
+];
+
+function buildPlays(): Play[] {
+  return SEEDS.map((seed) => {
+    const aliases = seed.aliases ?? [];
+    return {
+      id: `play-${String(seed.index).padStart(3, '0')}`,
+      slug: slugify(seed.name),
+      index: seed.index,
+      name: seed.name,
+      aliases,
+      category: seed.category,
+      difficulty: seed.difficulty,
+      definition: seed.definition,
+      coachingTips: seed.tips ?? ['Watch the second action — that’s often the real scoring chance.'],
+      tags: seed.tags ?? [seed.category],
+      frames: templates(seed.template, seed.name),
+    } satisfies Play;
+  });
+}
+
+const plays = buildPlays();
+const outDir = join(__dirname, '..', 'src');
+const jsonPath = join(outDir, 'catalog.json');
+const tsPath = join(outDir, 'catalog.ts');
+
+writeFileSync(jsonPath, JSON.stringify(plays, null, 2));
+writeFileSync(
+  tsPath,
+  `import type { Play } from './types';\n\nexport const PLAYS: Play[] = ${JSON.stringify(plays, null, 2)} as Play[];\n\nexport const PLAY_COUNT = PLAYS.length;\n\nexport function getPlayBySlug(slug: string): Play | undefined {\n  return PLAYS.find((p) => p.slug === slug);\n}\n\nexport function getPlayById(id: string): Play | undefined {\n  return PLAYS.find((p) => p.id === id);\n}\n\nexport function searchPlays(query: string): Play[] {\n  const q = query.trim().toLowerCase();\n  if (!q) return PLAYS;\n  return PLAYS.filter((p) => {\n    const hay = [p.name, p.definition, ...p.aliases, ...p.tags].join(' ').toLowerCase();\n    return hay.includes(q);\n  });\n}\n`,
+);
+
+console.log(`Generated ${plays.length} plays → catalog.ts / catalog.json`);
