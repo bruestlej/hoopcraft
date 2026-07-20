@@ -258,6 +258,24 @@ export function CourtCanvas({ frame, width, replayToken = 0 }: Props) {
     return current;
   }
 
+  /** Who has the ball right now (null while a pass is in flight). */
+  function ballHolderId(): number | null {
+    let holder: number | null = frame.players.find((p) => p.hasBall && !p.isDefense)?.id ?? null;
+    for (let i = 0; i < frame.actions.length; i += 1) {
+      const action = frame.actions[i];
+      if (action.kind !== 'pass' || action.toPlayer == null) continue;
+      const t = actionProgress(i);
+      if (t <= 0) continue;
+      if (t < 1) {
+        holder = null; // in flight
+      } else {
+        holder = action.toPlayer;
+      }
+    }
+    return holder;
+  }
+
+  const holderId = ballHolderId();
   const tokenScale = Math.max(0.95, Math.min(1.4, width / 480));
   const offense = frame.players.filter((p) => !p.isDefense);
   const defense = frame.players.filter((p) => p.isDefense);
@@ -269,9 +287,6 @@ export function CourtCanvas({ frame, width, replayToken = 0 }: Props) {
           <Marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
             <Polygon points="0 0, 7 3, 0 6" fill={colors.chalk} />
           </Marker>
-          <Marker id="arrowPass" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <Polygon points="0 0, 7 3, 0 6" fill={colors.warning} />
-          </Marker>
           <Marker id="arrowDribble" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
             <Polygon points="0 0, 7 3, 0 6" fill={colors.hardwoodSoft} />
           </Marker>
@@ -279,24 +294,37 @@ export function CourtCanvas({ frame, width, replayToken = 0 }: Props) {
 
         <CourtLines width={width} height={height} />
 
-        {frame.actions.map((action, i) => (
-          <ActionStroke
-            key={`${action.kind}-${action.fromPlayer}-${i}-${replayToken}`}
-            action={action}
-            actionIndex={i}
-            players={frame.players}
-            actions={frame.actions}
-            width={width}
-            height={height}
-            progress={actionProgress(i)}
-          />
-        ))}
+        {frame.actions.map((action, i) => {
+          const passer = frame.players.find((p) => p.id === action.fromPlayer);
+          const receiver =
+            action.toPlayer != null ? frame.players.find((p) => p.id === action.toPlayer) : undefined;
+          return (
+            <ActionStroke
+              key={`${action.kind}-${action.fromPlayer}-${i}-${replayToken}`}
+              action={action}
+              actionIndex={i}
+              players={frame.players}
+              actions={frame.actions}
+              width={width}
+              height={height}
+              progress={actionProgress(i)}
+              fromPos={action.kind === 'pass' && passer ? playerPos(passer) : undefined}
+              toPos={action.kind === 'pass' && receiver ? playerPos(receiver) : undefined}
+            />
+          );
+        })}
 
         {defense.map((p) => (
-          <PlayerToken key={`d-${p.id}`} player={p} pos={playerPos(p)} scale={tokenScale} />
+          <PlayerToken key={`d-${p.id}`} player={p} pos={playerPos(p)} scale={tokenScale} hasBall={false} />
         ))}
         {offense.map((p) => (
-          <PlayerToken key={`o-${p.id}`} player={p} pos={playerPos(p)} scale={tokenScale} />
+          <PlayerToken
+            key={`o-${p.id}`}
+            player={p}
+            pos={playerPos(p)}
+            scale={tokenScale}
+            hasBall={holderId === p.id}
+          />
         ))}
       </Svg>
     </View>
@@ -385,9 +413,19 @@ function CourtLines({ width, height }: { width: number; height: number }) {
   );
 }
 
-function PlayerToken({ player, pos, scale }: { player: PlayerMarker; pos: Pt; scale: number }) {
+function PlayerToken({
+  player,
+  pos,
+  scale,
+  hasBall,
+}: {
+  player: PlayerMarker;
+  pos: Pt;
+  scale: number;
+  hasBall: boolean;
+}) {
   const r = (player.isDefense ? 13 : 15) * scale;
-  const fill = player.isDefense ? colors.defense : player.hasBall ? colors.hardwood : colors.chalk;
+  const fill = player.isDefense ? colors.defense : hasBall ? colors.hardwood : colors.chalk;
   const label = player.isDefense ? `x${player.id % 10}` : String(player.id);
 
   return (
@@ -396,14 +434,14 @@ function PlayerToken({ player, pos, scale }: { player: PlayerMarker; pos: Pt; sc
       <SvgText
         x={pos.x}
         y={pos.y + 4 * scale}
-        fill={player.hasBall || player.isDefense ? colors.chalk : colors.bg}
+        fill={hasBall || player.isDefense ? colors.chalk : colors.bg}
         fontSize={11 * scale}
         fontWeight="700"
         textAnchor="middle"
       >
         {label}
       </SvgText>
-      {player.hasBall ? (
+      {hasBall ? (
         <Circle
           cx={pos.x + 12 * scale}
           cy={pos.y - 12 * scale}
@@ -425,6 +463,8 @@ function ActionStroke({
   width,
   height,
   progress,
+  fromPos,
+  toPos,
 }: {
   action: DiagramAction;
   actionIndex: number;
@@ -433,25 +473,29 @@ function ActionStroke({
   width: number;
   height: number;
   progress: number;
+  fromPos?: Pt;
+  toPos?: Pt;
 }) {
   const from = players.find((p) => p.id === action.fromPlayer);
   if (!from) return null;
 
-  let start = courtToPx(from, width, height, INSET);
-  for (let i = 0; i < actionIndex; i += 1) {
-    const prev = actions[i];
-    if ((prev.kind === 'move' || prev.kind === 'dribble') && prev.fromPlayer === action.fromPlayer) {
-      start = resolveEnd(prev, from, players, width, height);
+  let start = fromPos ?? courtToPx(from, width, height, INSET);
+  if (!fromPos) {
+    for (let i = 0; i < actionIndex; i += 1) {
+      const prev = actions[i];
+      if ((prev.kind === 'move' || prev.kind === 'dribble') && prev.fromPlayer === action.fromPlayer) {
+        start = resolveEnd(prev, from, players, width, height);
+      }
     }
   }
-  const end = resolveEnd(action, from, players, width, height);
+  const end = toPos ?? resolveEnd(action, from, players, width, height);
 
   if (action.kind === 'pass') {
-    const length = Math.max(dist(start, end), 1);
     const ball = {
       x: lerp(start.x, end.x, progress),
       y: lerp(start.y, end.y, progress),
     };
+    const inFlight = progress > 0 && progress < 1;
     return (
       <G opacity={progress > 0 ? 1 : 0}>
         <Line
@@ -459,14 +503,20 @@ function ActionStroke({
           y1={start.y}
           x2={end.x}
           y2={end.y}
-          stroke={colors.warning}
-          strokeWidth={2.5}
-          strokeDasharray={`${length}`}
-          strokeDashoffset={length * (1 - progress)}
-          markerEnd="url(#arrowPass)"
+          stroke={colors.chalkMuted}
+          strokeWidth={1.5}
+          strokeDasharray="4 4"
+          opacity={0.45}
         />
-        {progress > 0 && progress < 1 ? (
-          <Circle cx={ball.x} cy={ball.y} r={5} fill={colors.hardwoodSoft} stroke={colors.chalk} strokeWidth={1} />
+        {inFlight ? (
+          <Circle
+            cx={ball.x}
+            cy={ball.y}
+            r={6}
+            fill={colors.hardwoodSoft}
+            stroke={colors.chalk}
+            strokeWidth={1}
+          />
         ) : null}
       </G>
     );
