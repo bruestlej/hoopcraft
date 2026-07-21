@@ -2061,40 +2061,41 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Setup",
         "players": [
           {
             "id": 1,
-            "x": 22,
-            "y": 45,
+            "x": 8,
+            "y": 44,
             "hasBall": true,
             "isDefense": false
           },
           {
-            "id": 2,
-            "x": 78,
-            "y": 42,
+            "id": 5,
+            "x": 34,
+            "y": 40,
             "hasBall": false,
             "isDefense": false
-          },
+          }
+        ],
+        "actions": [],
+        "caption": "1 holds on the left wing — 5 starts at the left elbow."
+      },
+      {
+        "index": 1,
+        "label": "Dive",
+        "players": [
           {
-            "id": 3,
-            "x": 50,
-            "y": 78,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 35,
-            "y": 22,
-            "hasBall": false,
+            "id": 1,
+            "x": 8,
+            "y": 44,
+            "hasBall": true,
             "isDefense": false
           },
           {
             "id": 5,
-            "x": 65,
-            "y": 22,
+            "x": 34,
+            "y": 40,
             "hasBall": false,
             "isDefense": false
           }
@@ -2102,19 +2103,21 @@ export const PLAYS: Play[] = [
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 5,
+            "style": "arc",
+            "via": [
+              {
+                "x": 36,
+                "y": 28
+              }
+            ],
             "to": {
-              "x": 55,
-              "y": 20
+              "x": 38,
+              "y": 16
             }
-          },
-          {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
           }
         ],
-        "caption": "Dive — watch spacing, timing, and the second action."
+        "caption": "5 dives from the left elbow to the left block."
       }
     ]
   },
@@ -2278,40 +2281,83 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Doors open",
+        "label": "Setup",
         "players": [
           {
             "id": 1,
             "x": 50,
-            "y": 78,
+            "y": 68,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
             "x": 50,
-            "y": 18,
+            "y": 10,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 3,
-            "x": 22,
-            "y": 40,
+            "x": 96,
+            "y": 8,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 40,
-            "y": 42,
+            "x": 30,
+            "y": 24,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 5,
-            "x": 60,
-            "y": 42,
+            "x": 40,
+            "y": 30,
+            "hasBall": false,
+            "isDefense": false
+          }
+        ],
+        "actions": [],
+        "caption": "2 starts under the basket — 4 and 5 prepare the double screen."
+      },
+      {
+        "index": 1,
+        "label": "Double screen",
+        "players": [
+          {
+            "id": 1,
+            "x": 50,
+            "y": 68,
+            "hasBall": true,
+            "isDefense": false
+          },
+          {
+            "id": 2,
+            "x": 50,
+            "y": 10,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 3,
+            "x": 96,
+            "y": 8,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 4,
+            "x": 30,
+            "y": 24,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 5,
+            "x": 40,
+            "y": 30,
             "hasBall": false,
             "isDefense": false
           }
@@ -2319,10 +2365,23 @@ export const PLAYS: Play[] = [
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 4,
+            "style": "line",
+            "showArrow": false,
             "to": {
-              "x": 50,
-              "y": 48
+              "x": 34,
+              "y": 18
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 5,
+            "style": "line",
+            "parallel": true,
+            "showArrow": false,
+            "to": {
+              "x": 42,
+              "y": 22
             }
           },
           {
@@ -2330,26 +2389,43 @@ export const PLAYS: Play[] = [
             "fromPlayer": 4,
             "forPlayer": 2,
             "to": {
-              "x": 42,
-              "y": 48
-            }
+              "x": 34,
+              "y": 18
+            },
+            "screenAlign": "baseline"
           },
           {
             "kind": "screen",
             "fromPlayer": 5,
             "forPlayer": 2,
             "to": {
-              "x": 58,
-              "y": 48
-            }
+              "x": 42,
+              "y": 22
+            },
+            "screenAlign": "baseline",
+            "parallel": true
           },
           {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
+            "kind": "move",
+            "fromPlayer": 2,
+            "style": "arc",
+            "via": [
+              {
+                "x": 38,
+                "y": 8
+              },
+              {
+                "x": 20,
+                "y": 16
+              }
+            ],
+            "to": {
+              "x": 8,
+              "y": 44
+            }
           }
         ],
-        "caption": "Cutter runs between two screeners who close the gap."
+        "caption": "4 and 5 screen together — 2 curls baseline-side to the left wing."
       }
     ]
   },
@@ -2374,69 +2450,111 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Pin down",
+        "label": "Setup",
         "players": [
           {
             "id": 1,
-            "x": 50,
-            "y": 78,
+            "x": 30,
+            "y": 64,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 78,
-            "y": 18,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 3,
-            "x": 22,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
             "x": 70,
-            "y": 38,
+            "y": 64,
+            "hasBall": false,
+            "isDefense": false
+          }
+        ],
+        "actions": [],
+        "caption": "1 in the left slot — 3 ready to pin down for 2."
+      },
+      {
+        "index": 1,
+        "label": "Pin down",
+        "players": [
+          {
+            "id": 1,
+            "x": 30,
+            "y": 64,
+            "hasBall": true,
+            "isDefense": false
+          },
+          {
+            "id": 2,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           },
           {
-            "id": 5,
-            "x": 35,
-            "y": 22,
+            "id": 3,
+            "x": 70,
+            "y": 64,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
+            "kind": "move",
+            "fromPlayer": 3,
+            "style": "arc",
+            "showArrow": false,
+            "via": [
+              {
+                "x": 76,
+                "y": 52
+              }
+            ],
+            "to": {
+              "x": 82,
+              "y": 36
+            }
+          },
+          {
             "kind": "screen",
-            "fromPlayer": 4,
+            "fromPlayer": 3,
             "forPlayer": 2,
             "to": {
-              "x": 74,
-              "y": 28
-            }
+              "x": 82,
+              "y": 36
+            },
+            "screenAlign": "baseline"
           },
           {
             "kind": "move",
             "fromPlayer": 2,
+            "style": "arc",
+            "via": [
+              {
+                "x": 90,
+                "y": 32
+              },
+              {
+                "x": 92,
+                "y": 44
+              },
+              {
+                "x": 84,
+                "y": 56
+              }
+            ],
             "to": {
-              "x": 78,
-              "y": 48
+              "x": 70,
+              "y": 64
             }
-          },
-          {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
           }
         ],
-        "caption": "Big screens down for a wing coming up to the ball."
+        "caption": "3 pins down — 2 sets up the cut and wraps to the right slot."
       }
     ]
   },
@@ -2459,51 +2577,65 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Drag",
+        "label": "Setup",
         "players": [
           {
             "id": 1,
-            "x": 50,
-            "y": 88,
+            "x": 72,
+            "y": 76,
             "hasBall": true,
             "isDefense": false
           },
           {
-            "id": 2,
-            "x": 82,
-            "y": 35,
+            "id": 4,
+            "x": 28,
+            "y": 76,
             "hasBall": false,
             "isDefense": false
-          },
+          }
+        ],
+        "actions": [],
+        "caption": "1 brings it up the right slot — 4 trails on the left."
+      },
+      {
+        "index": 1,
+        "label": "Drag",
+        "players": [
           {
-            "id": 3,
-            "x": 18,
-            "y": 35,
-            "hasBall": false,
+            "id": 1,
+            "x": 72,
+            "y": 76,
+            "hasBall": true,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 50,
-            "y": 70,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 50,
-            "y": 22,
+            "x": 28,
+            "y": 76,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
+            "kind": "move",
+            "fromPlayer": 4,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 64,
+              "y": 72
+            }
+          },
+          {
             "kind": "dribble",
             "fromPlayer": 1,
+            "parallel": true,
+            "style": "line",
+            "showArrow": false,
             "to": {
-              "x": 50,
-              "y": 62
+              "x": 80,
+              "y": 72
             }
           },
           {
@@ -2511,12 +2643,28 @@ export const PLAYS: Play[] = [
             "fromPlayer": 4,
             "forPlayer": 1,
             "to": {
+              "x": 64,
+              "y": 72
+            },
+            "screenAlign": "sideline"
+          },
+          {
+            "kind": "dribble",
+            "fromPlayer": 1,
+            "style": "line",
+            "via": [
+              {
+                "x": 74,
+                "y": 82
+              }
+            ],
+            "to": {
               "x": 50,
-              "y": 68
+              "y": 70
             }
           }
         ],
-        "caption": "Trailer sets a ball screen in transition / early offense."
+        "caption": "4 drags into the screen — 1 snakes over the top to the point."
       }
     ]
   },
@@ -2540,40 +2688,19 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "DHO",
+        "label": "Dribble Handoff",
         "players": [
           {
             "id": 1,
-            "x": 35,
-            "y": 55,
+            "x": 50,
+            "y": 70,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 68,
-            "y": 48,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 18,
-            "y": 28,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 50,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 82,
-            "y": 28,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           }
@@ -2582,29 +2709,19 @@ export const PLAYS: Play[] = [
           {
             "kind": "dribble",
             "fromPlayer": 1,
+            "style": "line",
             "to": {
-              "x": 55,
-              "y": 50
+              "x": 84,
+              "y": 36
             }
           },
           {
-            "kind": "move",
-            "fromPlayer": 2,
-            "to": {
-              "x": 55,
-              "y": 50
-            }
-          },
-          {
-            "kind": "dribble",
-            "fromPlayer": 2,
-            "to": {
-              "x": 42,
-              "y": 42
-            }
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "Dribble into a handoff — receiver attacks off the exchange."
+        "caption": "1 dribbles to the upper-left of 2, then delivers the handoff."
       }
     ]
   },
@@ -2626,63 +2743,51 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Dribble Push",
         "players": [
           {
             "id": 1,
-            "x": 50,
-            "y": 70,
+            "x": 72,
+            "y": 76,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 85,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 15,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 72,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 28,
-            "y": 22,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
-            "kind": "move",
-            "fromPlayer": 2,
+            "kind": "dribble",
+            "fromPlayer": 1,
+            "style": "line",
             "to": {
-              "x": 88,
-              "y": 28
+              "x": 93,
+              "y": 42
             }
           },
           {
             "kind": "move",
-            "fromPlayer": 3,
+            "fromPlayer": 2,
+            "parallel": true,
+            "style": "arc",
+            "via": [
+              {
+                "x": 55,
+                "y": 16
+              }
+            ],
             "to": {
-              "x": 12,
-              "y": 28
+              "x": 4,
+              "y": 8
             }
           }
         ],
-        "caption": "Dribble Push — watch spacing, timing, and the second action."
+        "caption": "1 pushes to the right wing as 2 cuts along the baseline to the left corner."
       }
     ]
   },
@@ -2706,40 +2811,26 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Drift",
         "players": [
           {
             "id": 1,
-            "x": 50,
-            "y": 70,
-            "hasBall": true,
+            "x": 60,
+            "y": 67,
+            "hasBall": false,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 85,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 15,
-            "y": 40,
-            "hasBall": false,
+            "x": 93,
+            "y": 42,
+            "hasBall": true,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 72,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 28,
-            "y": 22,
+            "x": 66,
+            "y": 40,
             "hasBall": false,
             "isDefense": false
           }
@@ -2747,22 +2838,25 @@ export const PLAYS: Play[] = [
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 1,
+            "style": "line",
+            "showArrow": false,
             "to": {
-              "x": 88,
-              "y": 28
+              "x": 58,
+              "y": 40
             }
           },
           {
             "kind": "move",
-            "fromPlayer": 3,
+            "fromPlayer": 1,
+            "style": "line",
             "to": {
-              "x": 12,
-              "y": 28
+              "x": 70,
+              "y": 64
             }
           }
         ],
-        "caption": "Drift — watch spacing, timing, and the second action."
+        "caption": "1 drifts into the foul-line gap, then recovers to the right slot."
       }
     ]
   },
@@ -2784,60 +2878,45 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Duck-In",
         "players": [
           {
             "id": 1,
-            "x": 22,
-            "y": 50,
+            "x": 93,
+            "y": 42,
             "hasBall": true,
             "isDefense": false
           },
           {
-            "id": 2,
-            "x": 78,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 82,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 50,
-            "y": 48,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
             "id": 5,
-            "x": 58,
-            "y": 18,
+            "x": 62,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 5
+            "kind": "move",
+            "fromPlayer": 5,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 53,
+              "y": 11
+            }
           },
           {
             "kind": "move",
-            "fromPlayer": 4,
+            "fromPlayer": 5,
+            "style": "line",
             "to": {
-              "x": 48,
-              "y": 28
+              "x": 62,
+              "y": 24
             }
           }
         ],
-        "caption": "Duck-In — watch spacing, timing, and the second action."
+        "caption": "5 ducks in toward the rim, then works back to the high post."
       }
     ]
   },
@@ -2861,40 +2940,40 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Pin & lift",
         "players": [
           {
-            "id": 1,
-            "x": 50,
-            "y": 70,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 85,
-            "y": 40,
+            "id": 4,
+            "x": 30,
+            "y": 64,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 3,
-            "x": 15,
-            "y": 40,
-            "hasBall": false,
+            "x": 8,
+            "y": 44,
+            "hasBall": true,
             "isDefense": false
           },
           {
-            "id": 4,
-            "x": 72,
-            "y": 22,
+            "id": 1,
+            "x": 50,
+            "y": 50,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 5,
-            "x": 28,
-            "y": 22,
+            "x": 62,
+            "y": 16,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 2,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           }
@@ -2902,22 +2981,140 @@ export const PLAYS: Play[] = [
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 1,
+            "style": "line",
+            "showArrow": false,
             "to": {
-              "x": 88,
-              "y": 28
+              "x": 30,
+              "y": 58
+            }
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 1,
+            "forPlayer": 4,
+            "to": {
+              "x": 30,
+              "y": 58
+            },
+            "screenAlign": "baseline"
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 4,
+            "style": "arc",
+            "via": [
+              {
+                "x": 20,
+                "y": 40
+              }
+            ],
+            "to": {
+              "x": 38,
+              "y": 16
             }
           },
           {
             "kind": "move",
-            "fromPlayer": 3,
+            "fromPlayer": 5,
+            "parallel": true,
+            "style": "line",
             "to": {
-              "x": 12,
-              "y": 28
+              "x": 70,
+              "y": 64
             }
           }
         ],
-        "caption": "Elevate — watch spacing, timing, and the second action."
+        "caption": "1 pins down for 4 — 5 lifts to the right slot while 2 holds the wing."
+      },
+      {
+        "index": 1,
+        "label": "Elevate",
+        "players": [
+          {
+            "id": 3,
+            "x": 8,
+            "y": 44,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 1,
+            "x": 28,
+            "y": 76,
+            "hasBall": true,
+            "isDefense": false
+          },
+          {
+            "id": 4,
+            "x": 56,
+            "y": 62,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 5,
+            "x": 62,
+            "y": 16,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 2,
+            "x": 96,
+            "y": 8,
+            "hasBall": false,
+            "isDefense": false
+          }
+        ],
+        "actions": [
+          {
+            "kind": "move",
+            "fromPlayer": 4,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 40,
+              "y": 72
+            }
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 4,
+            "forPlayer": 1,
+            "to": {
+              "x": 40,
+              "y": 72
+            },
+            "screenAlign": "sideline"
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 2,
+            "style": "line",
+            "to": {
+              "x": 93,
+              "y": 42
+            }
+          },
+          {
+            "kind": "dribble",
+            "fromPlayer": 1,
+            "parallel": true,
+            "style": "arc",
+            "via": [
+              {
+                "x": 44,
+                "y": 80
+              }
+            ],
+            "to": {
+              "x": 70,
+              "y": 40
+            }
+          }
+        ],
+        "caption": "4 screens for 1 — 1 elevates around it to the right elbow area."
       }
     ]
   },
@@ -2944,40 +3141,33 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Doors open",
+        "label": "Elevator",
         "players": [
           {
             "id": 1,
             "x": 50,
-            "y": 78,
+            "y": 50,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
             "x": 50,
-            "y": 18,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 22,
-            "y": 40,
+            "y": 12,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 40,
-            "y": 42,
+            "x": 26,
+            "y": 40,
             "hasBall": false,
             "isDefense": false
           },
           {
-            "id": 5,
-            "x": 60,
-            "y": 42,
+            "id": 3,
+            "x": 18,
+            "y": 32,
             "hasBall": false,
             "isDefense": false
           }
@@ -2986,36 +3176,62 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 2,
+            "style": "arc",
+            "via": [
+              {
+                "x": 22,
+                "y": 36
+              }
+            ],
             "to": {
-              "x": 50,
-              "y": 48
+              "x": 8,
+              "y": 44
             }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 3,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 20,
+              "y": 36
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 4,
+            "parallel": true,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 26,
+              "y": 36
+            }
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 3,
+            "forPlayer": 2,
+            "to": {
+              "x": 20,
+              "y": 36
+            },
+            "screenAlign": "sideline"
           },
           {
             "kind": "screen",
             "fromPlayer": 4,
             "forPlayer": 2,
+            "parallel": true,
             "to": {
-              "x": 42,
-              "y": 48
-            }
-          },
-          {
-            "kind": "screen",
-            "fromPlayer": 5,
-            "forPlayer": 2,
-            "to": {
-              "x": 58,
-              "y": 48
-            }
-          },
-          {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
+              "x": 26,
+              "y": 36
+            },
+            "screenAlign": "sideline"
           }
         ],
-        "caption": "Cutter runs between two screeners who close the gap."
+        "caption": "2 runs through the open doors to the left wing, then 3 and 4 close the gap."
       }
     ]
   },
@@ -3038,40 +3254,26 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Fade",
         "players": [
           {
             "id": 1,
-            "x": 22,
-            "y": 45,
+            "x": 30,
+            "y": 64,
             "hasBall": true,
             "isDefense": false
           },
           {
-            "id": 2,
-            "x": 78,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 50,
-            "y": 78,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
             "id": 4,
-            "x": 35,
-            "y": 22,
+            "x": 70,
+            "y": 64,
             "hasBall": false,
             "isDefense": false
           },
           {
-            "id": 5,
-            "x": 65,
-            "y": 22,
+            "id": 2,
+            "x": 90,
+            "y": 34,
             "hasBall": false,
             "isDefense": false
           }
@@ -3079,19 +3281,55 @@ export const PLAYS: Play[] = [
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 4,
+            "style": "line",
+            "showArrow": false,
             "to": {
-              "x": 55,
-              "y": 20
+              "x": 85,
+              "y": 38
             }
           },
           {
-            "kind": "pass",
+            "kind": "screen",
+            "fromPlayer": 4,
+            "forPlayer": 2,
+            "to": {
+              "x": 85,
+              "y": 38
+            },
+            "screenAlign": "baseline"
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 2,
+            "style": "arc",
+            "via": [
+              {
+                "x": 88,
+                "y": 42
+              },
+              {
+                "x": 96,
+                "y": 34
+              }
+            ],
+            "to": {
+              "x": 96,
+              "y": 8
+            }
+          },
+          {
+            "kind": "dribble",
             "fromPlayer": 1,
-            "toPlayer": 2
+            "parallel": true,
+            "style": "line",
+            "to": {
+              "x": 70,
+              "y": 64
+            }
           }
         ],
-        "caption": "Fade — watch spacing, timing, and the second action."
+        "caption": "4 pins below — 2 fades off it to the corner as 1 slides over."
       }
     ]
   },
@@ -3114,40 +3352,33 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Fill Cut",
         "players": [
           {
             "id": 1,
-            "x": 22,
-            "y": 45,
+            "x": 8,
+            "y": 44,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 78,
-            "y": 42,
+            "x": 70,
+            "y": 64,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 3,
-            "x": 50,
-            "y": 78,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 35,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 65,
-            "y": 22,
+            "x": 62,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           }
@@ -3156,18 +3387,34 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 2,
+            "style": "line",
             "to": {
-              "x": 55,
-              "y": 20
+              "x": 30,
+              "y": 64
             }
           },
           {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
+            "kind": "move",
+            "fromPlayer": 3,
+            "parallel": true,
+            "style": "line",
+            "to": {
+              "x": 70,
+              "y": 64
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 4,
+            "parallel": true,
+            "style": "line",
+            "to": {
+              "x": 93,
+              "y": 42
+            }
           }
         ],
-        "caption": "Fill Cut — watch spacing, timing, and the second action."
+        "caption": "2, 3, and 4 fill the open perimeter spots together."
       }
     ]
   },
@@ -3196,65 +3443,64 @@ export const PLAYS: Play[] = [
         "players": [
           {
             "id": 1,
-            "x": 50,
-            "y": 78,
+            "x": 30,
+            "y": 64,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 55,
-            "y": 48,
+            "x": 70,
+            "y": 64,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 3,
-            "x": 22,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 62,
+            "x": 93,
             "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 35,
-            "y": 22,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
+            "kind": "move",
+            "fromPlayer": 3,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 70,
+              "y": 61
+            }
+          },
+          {
             "kind": "screen",
-            "fromPlayer": 4,
+            "fromPlayer": 3,
             "forPlayer": 2,
             "to": {
-              "x": 62,
-              "y": 48
-            }
+              "x": 70,
+              "y": 61
+            },
+            "screenAlign": "baseline"
           },
           {
             "kind": "move",
             "fromPlayer": 2,
+            "style": "arc",
+            "via": [
+              {
+                "x": 84,
+                "y": 58
+              }
+            ],
             "to": {
-              "x": 82,
+              "x": 93,
               "y": 42
             }
-          },
-          {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
           }
         ],
-        "caption": "Screener faces away — cutter flares to the perimeter."
+        "caption": "3 flare screens — 2 angles off it to the right wing."
       }
     ]
   },
@@ -3276,60 +3522,35 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Flash",
         "players": [
           {
-            "id": 1,
-            "x": 22,
-            "y": 45,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 78,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 50,
-            "y": 78,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
             "id": 4,
-            "x": 35,
-            "y": 22,
+            "x": 38,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           },
           {
-            "id": 5,
-            "x": 65,
-            "y": 22,
-            "hasBall": false,
+            "id": 1,
+            "x": 70,
+            "y": 64,
+            "hasBall": true,
             "isDefense": false
           }
         ],
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 4,
+            "style": "line",
             "to": {
-              "x": 55,
-              "y": 20
+              "x": 62,
+              "y": 40
             }
-          },
-          {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
           }
         ],
-        "caption": "Flash — watch spacing, timing, and the second action."
+        "caption": "4 flashes hard from the left block to the right elbow."
       }
     ]
   },
@@ -3351,64 +3572,65 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Flat",
         "players": [
           {
             "id": 1,
-            "x": 48,
-            "y": 68,
+            "x": 28,
+            "y": 76,
             "hasBall": true,
             "isDefense": false
           },
           {
-            "id": 2,
-            "x": 82,
-            "y": 35,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 18,
-            "y": 35,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 55,
-            "y": 58,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
             "id": 5,
-            "x": 40,
-            "y": 22,
+            "x": 62,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
+            "kind": "move",
+            "fromPlayer": 5,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 50,
+              "y": 63
+            }
+          },
+          {
             "kind": "screen",
-            "fromPlayer": 4,
+            "fromPlayer": 5,
             "forPlayer": 1,
             "to": {
-              "x": 52,
-              "y": 62
-            }
+              "x": 50,
+              "y": 63
+            },
+            "screenAlign": "baseline"
           },
           {
             "kind": "dribble",
             "fromPlayer": 1,
+            "style": "arc",
+            "via": [
+              {
+                "x": 50,
+                "y": 71
+              },
+              {
+                "x": 40,
+                "y": 58
+              }
+            ],
             "to": {
-              "x": 62,
-              "y": 50
+              "x": 38,
+              "y": 40
             }
           }
         ],
-        "caption": "Flat — watch spacing, timing, and the second action."
+        "caption": "5 sets the flat screen — 1 loops below it and curls to the left elbow."
       }
     ]
   },
@@ -3430,77 +3652,117 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Flex",
         "players": [
           {
-            "id": 1,
-            "x": 50,
-            "y": 75,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 80,
-            "y": 40,
+            "id": 5,
+            "x": 62,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 3,
-            "x": 20,
-            "y": 40,
+            "x": 96,
+            "y": 8,
             "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 2,
+            "x": 8,
+            "y": 44,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 1,
+            "x": 30,
+            "y": 64,
+            "hasBall": true,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 60,
-            "y": 55,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 40,
-            "y": 22,
+            "x": 70,
+            "y": 64,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
-            "kind": "screen",
-            "fromPlayer": 4,
-            "forPlayer": 1,
+            "kind": "move",
+            "fromPlayer": 5,
+            "style": "line",
+            "showArrow": false,
             "to": {
-              "x": 52,
-              "y": 62
+              "x": 68,
+              "y": 16
             }
           },
           {
-            "kind": "dribble",
-            "fromPlayer": 1,
+            "kind": "screen",
+            "fromPlayer": 5,
+            "forPlayer": 3,
             "to": {
-              "x": 62,
-              "y": 55
+              "x": 68,
+              "y": 16
+            },
+            "screenAlign": "sideline"
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 3,
+            "style": "arc",
+            "via": [
+              {
+                "x": 78,
+                "y": 24
+              }
+            ],
+            "to": {
+              "x": 38,
+              "y": 16
             }
           },
           {
             "kind": "move",
-            "fromPlayer": 5,
+            "fromPlayer": 4,
+            "style": "line",
+            "showArrow": false,
             "to": {
-              "x": 55,
-              "y": 18
+              "x": 68,
+              "y": 30
             }
           },
           {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 5
+            "kind": "screen",
+            "fromPlayer": 4,
+            "forPlayer": 5,
+            "to": {
+              "x": 68,
+              "y": 30
+            },
+            "screenAlign": "baseline"
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 5,
+            "style": "arc",
+            "via": [
+              {
+                "x": 86,
+                "y": 42
+              }
+            ],
+            "to": {
+              "x": 70,
+              "y": 64
+            }
           }
         ],
-        "caption": "Flex — watch spacing, timing, and the second action."
+        "caption": "5 flex screens for 3, then uses 4’s screen to curl into the right slot."
       }
     ]
   },
@@ -5382,40 +5644,19 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "DHO",
+        "label": "Dribble Handoff",
         "players": [
           {
             "id": 1,
-            "x": 35,
-            "y": 55,
+            "x": 50,
+            "y": 70,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 68,
-            "y": 48,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 18,
-            "y": 28,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 50,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 82,
-            "y": 28,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           }
@@ -5424,29 +5665,19 @@ export const PLAYS: Play[] = [
           {
             "kind": "dribble",
             "fromPlayer": 1,
+            "style": "line",
             "to": {
-              "x": 55,
-              "y": 50
+              "x": 84,
+              "y": 36
             }
           },
           {
-            "kind": "move",
-            "fromPlayer": 2,
-            "to": {
-              "x": 55,
-              "y": 50
-            }
-          },
-          {
-            "kind": "dribble",
-            "fromPlayer": 2,
-            "to": {
-              "x": 42,
-              "y": 42
-            }
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "Dribble into a handoff — receiver attacks off the exchange."
+        "caption": "1 dribbles to the upper-left of 2, then delivers the handoff."
       }
     ]
   },
@@ -5563,40 +5794,19 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "DHO",
+        "label": "Dribble Handoff",
         "players": [
           {
             "id": 1,
-            "x": 35,
-            "y": 55,
+            "x": 50,
+            "y": 70,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 68,
-            "y": 48,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 18,
-            "y": 28,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 50,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 82,
-            "y": 28,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           }
@@ -5605,29 +5815,19 @@ export const PLAYS: Play[] = [
           {
             "kind": "dribble",
             "fromPlayer": 1,
+            "style": "line",
             "to": {
-              "x": 55,
-              "y": 50
+              "x": 84,
+              "y": 36
             }
           },
           {
-            "kind": "move",
-            "fromPlayer": 2,
-            "to": {
-              "x": 55,
-              "y": 50
-            }
-          },
-          {
-            "kind": "dribble",
-            "fromPlayer": 2,
-            "to": {
-              "x": 42,
-              "y": 42
-            }
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "Dribble into a handoff — receiver attacks off the exchange."
+        "caption": "1 dribbles to the upper-left of 2, then delivers the handoff."
       }
     ]
   },
@@ -9463,40 +9663,33 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Doors open",
+        "label": "Elevator",
         "players": [
           {
             "id": 1,
             "x": 50,
-            "y": 78,
+            "y": 50,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
             "x": 50,
-            "y": 18,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 22,
-            "y": 40,
+            "y": 12,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 40,
-            "y": 42,
+            "x": 26,
+            "y": 40,
             "hasBall": false,
             "isDefense": false
           },
           {
-            "id": 5,
-            "x": 60,
-            "y": 42,
+            "id": 3,
+            "x": 18,
+            "y": 32,
             "hasBall": false,
             "isDefense": false
           }
@@ -9505,36 +9698,62 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 2,
+            "style": "arc",
+            "via": [
+              {
+                "x": 22,
+                "y": 36
+              }
+            ],
             "to": {
-              "x": 50,
-              "y": 48
+              "x": 8,
+              "y": 44
             }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 3,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 20,
+              "y": 36
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 4,
+            "parallel": true,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 26,
+              "y": 36
+            }
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 3,
+            "forPlayer": 2,
+            "to": {
+              "x": 20,
+              "y": 36
+            },
+            "screenAlign": "sideline"
           },
           {
             "kind": "screen",
             "fromPlayer": 4,
             "forPlayer": 2,
+            "parallel": true,
             "to": {
-              "x": 42,
-              "y": 48
-            }
-          },
-          {
-            "kind": "screen",
-            "fromPlayer": 5,
-            "forPlayer": 2,
-            "to": {
-              "x": 58,
-              "y": 48
-            }
-          },
-          {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
+              "x": 26,
+              "y": 36
+            },
+            "screenAlign": "sideline"
           }
         ],
-        "caption": "Cutter runs between two screeners who close the gap."
+        "caption": "2 runs through the open doors to the left wing, then 3 and 4 close the gap."
       }
     ]
   },
@@ -10668,69 +10887,111 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Pin down",
+        "label": "Setup",
         "players": [
           {
             "id": 1,
-            "x": 50,
-            "y": 78,
+            "x": 30,
+            "y": 64,
             "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 78,
-            "y": 18,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 3,
-            "x": 22,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
             "x": 70,
-            "y": 38,
+            "y": 64,
+            "hasBall": false,
+            "isDefense": false
+          }
+        ],
+        "actions": [],
+        "caption": "1 in the left slot — 3 ready to pin down for 2."
+      },
+      {
+        "index": 1,
+        "label": "Pin down",
+        "players": [
+          {
+            "id": 1,
+            "x": 30,
+            "y": 64,
+            "hasBall": true,
+            "isDefense": false
+          },
+          {
+            "id": 2,
+            "x": 93,
+            "y": 42,
             "hasBall": false,
             "isDefense": false
           },
           {
-            "id": 5,
-            "x": 35,
-            "y": 22,
+            "id": 3,
+            "x": 70,
+            "y": 64,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
+            "kind": "move",
+            "fromPlayer": 3,
+            "style": "arc",
+            "showArrow": false,
+            "via": [
+              {
+                "x": 76,
+                "y": 52
+              }
+            ],
+            "to": {
+              "x": 82,
+              "y": 36
+            }
+          },
+          {
             "kind": "screen",
-            "fromPlayer": 4,
+            "fromPlayer": 3,
             "forPlayer": 2,
             "to": {
-              "x": 74,
-              "y": 28
-            }
+              "x": 82,
+              "y": 36
+            },
+            "screenAlign": "baseline"
           },
           {
             "kind": "move",
             "fromPlayer": 2,
+            "style": "arc",
+            "via": [
+              {
+                "x": 90,
+                "y": 32
+              },
+              {
+                "x": 92,
+                "y": 44
+              },
+              {
+                "x": 84,
+                "y": 56
+              }
+            ],
             "to": {
-              "x": 78,
-              "y": 48
+              "x": 70,
+              "y": 64
             }
-          },
-          {
-            "kind": "pass",
-            "fromPlayer": 1,
-            "toPlayer": 2
           }
         ],
-        "caption": "Big screens down for a wing coming up to the ball."
+        "caption": "3 pins down — 2 sets up the cut and wraps to the right slot."
       }
     ]
   },

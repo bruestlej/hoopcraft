@@ -31,12 +31,23 @@ type TemplateKind =
   | 'crossScreen'
   | 'cyclone'
   | 'diamond'
+  | 'dive'
   | 'doubleDrag'
+  | 'doubleScreen'
   | 'downScreen'
   | 'drag'
   | 'dho'
+  | 'dribblePush'
+  | 'drift'
+  | 'duckIn'
+  | 'elevate'
   | 'elevator'
+  | 'fade'
+  | 'fillCut'
   | 'flare'
+  | 'flash'
+  | 'flat'
+  | 'flex'
   | 'flood'
   | 'floppy'
   | 'hiLo'
@@ -748,14 +759,54 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
       return [
         {
           index: 0,
-          label: 'Pin down',
-          players: [P(1, 50, 78, true), P(2, 78, 18), P(3, 22, 40), P(4, 70, 38), P(5, 35, 22)],
-          actions: [
-            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 74, y: 28 } },
-            { kind: 'move', fromPlayer: 2, to: { x: 78, y: 48 } },
-            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          label: 'Setup',
+          players: [
+            P(1, 30, 64, true), // left slot with the ball
+            P(2, 93, 42), // right wing
+            P(3, 70, 64), // right slot
           ],
-          caption: 'Big screens down for a wing coming up to the ball.',
+          actions: [],
+          caption: '1 in the left slot — 3 ready to pin down for 2.',
+        },
+        {
+          index: 1,
+          label: 'Pin down',
+          players: [
+            P(1, 30, 64, true),
+            P(2, 93, 42),
+            P(3, 70, 64),
+          ],
+          actions: [
+            // 3 drops to screen 2's defender on the lower left
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 76, y: 52 }],
+              to: { x: 82, y: 36 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 2,
+              to: { x: 82, y: 36 },
+              screenAlign: 'baseline',
+            },
+            // 2 sets up the defender toward the rim, then wraps around 3 to the right slot
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [
+                { x: 90, y: 32 },
+                { x: 92, y: 44 },
+                { x: 84, y: 56 },
+              ],
+              to: { x: 70, y: 64 },
+            },
+          ],
+          caption: '3 pins down — 2 sets up the cut and wraps to the right slot.',
         },
       ];
     case 'crossScreen':
@@ -997,47 +1048,495 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
           caption: 'Elbows screen together — 2 and 3 flare to opposite wings.',
         },
       ];
+    case 'dive':
+      return [
+        {
+          index: 0,
+          label: 'Setup',
+          players: [
+            P(1, 8, 44, true), // left wing with the ball
+            P(5, 34, 40), // left elbow
+          ],
+          actions: [],
+          caption: '1 holds on the left wing — 5 starts at the left elbow.',
+        },
+        {
+          index: 1,
+          label: 'Dive',
+          players: [
+            P(1, 8, 44, true),
+            P(5, 34, 40),
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              via: [{ x: 36, y: 28 }],
+              to: { x: 38, y: 16 }, // left block
+            },
+          ],
+          caption: '5 dives from the left elbow to the left block.',
+        },
+      ];
+    case 'doubleScreen':
+      return [
+        {
+          index: 0,
+          label: 'Setup',
+          players: [
+            P(1, 50, 68, true), // top of the 3 with the ball
+            P(2, 50, 10), // under the basket
+            P(3, 96, 8), // right corner
+            P(4, 30, 24), // upper-left of 5
+            P(5, 40, 30), // left mid-post
+          ],
+          actions: [],
+          caption: '2 starts under the basket — 4 and 5 prepare the double screen.',
+        },
+        {
+          index: 1,
+          label: 'Double screen',
+          players: [
+            P(1, 50, 68, true),
+            P(2, 50, 10),
+            P(3, 96, 8),
+            P(4, 30, 24),
+            P(5, 40, 30),
+          ],
+          actions: [
+            // 4 and 5 set the double screen together on 2's lower-left side
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 34, y: 18 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              parallel: true,
+              showArrow: false,
+              to: { x: 42, y: 22 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 34, y: 18 },
+              screenAlign: 'baseline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 2,
+              to: { x: 42, y: 22 },
+              screenAlign: 'baseline',
+              parallel: true,
+            },
+            // 2 comes off baseline-side on an angle to the left wing
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [
+                { x: 38, y: 8 },
+                { x: 20, y: 16 },
+              ],
+              to: { x: 8, y: 44 },
+            },
+          ],
+          caption: '4 and 5 screen together — 2 curls baseline-side to the left wing.',
+        },
+      ];
     case 'drag':
       return [
         {
           index: 0,
-          label: 'Drag',
-          players: [P(1, 50, 88, true), P(2, 82, 35), P(3, 18, 35), P(4, 50, 70), P(5, 50, 22)],
-          actions: [
-            { kind: 'dribble', fromPlayer: 1, to: { x: 50, y: 62 } },
-            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 50, y: 68 } },
+          label: 'Setup',
+          players: [
+            P(1, 72, 76, true), // deep right slot with the ball
+            P(4, 28, 76), // deep left slot
           ],
-          caption: 'Trailer sets a ball screen in transition / early offense.',
+          actions: [],
+          caption: '1 brings it up the right slot — 4 trails on the left.',
+        },
+        {
+          index: 1,
+          label: 'Drag',
+          players: [
+            P(1, 72, 76, true),
+            P(4, 28, 76),
+          ],
+          actions: [
+            // 4 sprints across to screen left of 1 as 1 drifts right
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 64, y: 72 },
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 80, y: 72 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 64, y: 72 },
+              screenAlign: 'sideline',
+            },
+            // After 4 arrives, 1 angles toward half court to clear the screen
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'line',
+              via: [{ x: 74, y: 82 }],
+              to: { x: 50, y: 70 },
+            },
+          ],
+          caption: '4 drags into the screen — 1 snakes over the top to the point.',
         },
       ];
     case 'dho':
       return [
         {
           index: 0,
-          label: 'DHO',
-          players: [P(1, 35, 55, true), P(2, 68, 48), P(3, 18, 28), P(4, 50, 22), P(5, 82, 28)],
+          label: 'Dribble Handoff',
+          players: [
+            P(1, 50, 70, true), // top of the three-point line
+            P(2, 93, 42), // right wing
+          ],
           actions: [
-            { kind: 'dribble', fromPlayer: 1, to: { x: 55, y: 50 } },
-            { kind: 'handoff' as never, fromPlayer: 1, toPlayer: 2 },
-            { kind: 'move', fromPlayer: 2, to: { x: 55, y: 50 } },
-            { kind: 'dribble', fromPlayer: 2, to: { x: 42, y: 42 } },
-          ].filter((a) => a.kind !== ('handoff' as never)) as PlayFrame['actions'],
-          caption: 'Dribble into a handoff — receiver attacks off the exchange.',
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'line',
+              to: { x: 84, y: 36 },
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: '1 dribbles to the upper-left of 2, then delivers the handoff.',
+        },
+      ];
+    case 'dribblePush':
+      return [
+        {
+          index: 0,
+          label: 'Dribble Push',
+          players: [
+            P(1, 72, 76, true), // deep right slot with the ball
+            P(2, 93, 42), // right wing
+          ],
+          actions: [
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'line',
+              to: { x: 93, y: 42 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              parallel: true,
+              style: 'arc',
+              via: [{ x: 55, y: 16 }],
+              to: { x: 4, y: 8 }, // angled baseline cut to the left corner
+            },
+          ],
+          caption: '1 pushes to the right wing as 2 cuts along the baseline to the left corner.',
+        },
+      ];
+    case 'drift':
+      return [
+        {
+          index: 0,
+          label: 'Drift',
+          players: [
+            P(1, 60, 67), // between the right slot and top of the three
+            P(2, 93, 42, true), // right wing with the ball
+            P(4, 66, 40), // right elbow
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              showArrow: false,
+              to: { x: 58, y: 40 }, // between the nail and right elbow
+            },
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              to: { x: 70, y: 64 }, // return to the right slot
+            },
+          ],
+          caption: '1 drifts into the foul-line gap, then recovers to the right slot.',
+        },
+      ];
+    case 'duckIn':
+      return [
+        {
+          index: 0,
+          label: 'Duck-In',
+          players: [
+            P(1, 93, 42, true), // right wing with the ball
+            P(5, 62, 16), // right block
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 53, y: 11 }, // duck in toward the basket
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              to: { x: 62, y: 24 }, // seal and pop just above the starting block
+            },
+          ],
+          caption: '5 ducks in toward the rim, then works back to the high post.',
+        },
+      ];
+    case 'elevate':
+      return [
+        {
+          index: 0,
+          label: 'Pin & lift',
+          players: [
+            P(4, 30, 64), // left slot
+            P(3, 8, 44, true), // left wing with the ball
+            P(1, 50, 50), // top of the key
+            P(5, 62, 16), // right block
+            P(2, 93, 42), // right wing
+          ],
+          actions: [
+            // 1 steps down to screen above 4's defender
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              showArrow: false,
+              to: { x: 30, y: 58 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 1,
+              forPlayer: 4,
+              to: { x: 30, y: 58 },
+              screenAlign: 'baseline',
+            },
+            // 4 angles left off the screen to the left block
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'arc',
+              via: [{ x: 20, y: 40 }],
+              to: { x: 38, y: 16 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              parallel: true,
+              style: 'line',
+              to: { x: 70, y: 64 }, // 5 lifts to the right slot
+            },
+          ],
+          caption: '1 pins down for 4 — 5 lifts to the right slot while 2 holds the wing.',
+        },
+        {
+          index: 1,
+          label: 'Elevate',
+          players: [
+            P(3, 8, 44), // left wing
+            P(1, 28, 76, true), // deep left slot with the ball
+            P(4, 56, 62), // a step inside the 3, between the right elbow and the nail
+            P(5, 62, 16), // right block
+            P(2, 96, 8), // right corner
+          ],
+          actions: [
+            // 4 walks over to set the screen first
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 40, y: 72 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 40, y: 72 }, // right of 1's defender
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              to: { x: 93, y: 42 }, // 2 lifts to the right wing
+            },
+            // 1 angles right around 4's screen to just outside the right elbow
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'arc',
+              via: [{ x: 44, y: 80 }],
+              to: { x: 70, y: 40 },
+            },
+          ],
+          caption: '4 screens for 1 — 1 elevates around it to the right elbow area.',
         },
       ];
     case 'elevator':
       return [
         {
           index: 0,
-          label: 'Doors open',
-          players: [P(1, 50, 78, true), P(2, 50, 18), P(3, 22, 40), P(4, 40, 42), P(5, 60, 42)],
-          actions: [
-            { kind: 'move', fromPlayer: 2, to: { x: 50, y: 48 } },
-            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 42, y: 48 } },
-            { kind: 'screen', fromPlayer: 5, forPlayer: 2, to: { x: 58, y: 48 } },
-            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          label: 'Elevator',
+          players: [
+            P(1, 50, 50, true), // top of the key
+            P(2, 50, 12), // under the basket
+            P(4, 26, 40), // left of the left elbow
+            P(3, 18, 32), // diagonally upper-left of 4
           ],
-          caption: 'Cutter runs between two screeners who close the gap.',
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 22, y: 36 }],
+              to: { x: 8, y: 44 }, // through the open doors to the left wing
+            },
+            // Once 2 clears the gap, 3 and 4 close together
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              showArrow: false,
+              to: { x: 20, y: 36 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 26, y: 36 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 2,
+              to: { x: 20, y: 36 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              parallel: true,
+              to: { x: 26, y: 36 },
+              screenAlign: 'sideline',
+            },
+          ],
+          caption: '2 runs through the open doors to the left wing, then 3 and 4 close the gap.',
+        },
+      ];
+    case 'fade':
+      return [
+        {
+          index: 0,
+          label: 'Fade',
+          players: [
+            P(1, 30, 64, true), // left slot with the ball
+            P(4, 70, 64), // right slot
+            P(2, 90, 34), // low right wing
+          ],
+          actions: [
+            // 4 drops in to screen below and left of 2's defender
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 85, y: 38 }, // just inside the arc on the right wing
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 85, y: 38 },
+              screenAlign: 'baseline',
+            },
+            // 2 dips toward the screen, then fades to the right corner
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [
+                { x: 88, y: 42 }, // first move toward the right wing
+                { x: 96, y: 34 }, // turn toward the right sideline
+              ],
+              to: { x: 96, y: 8 },
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              to: { x: 70, y: 64 }, // 1 fills the right slot
+            },
+          ],
+          caption: '4 pins below — 2 fades off it to the corner as 1 slides over.',
+        },
+      ];
+    case 'fillCut':
+      return [
+        {
+          index: 0,
+          label: 'Fill Cut',
+          players: [
+            P(1, 8, 44, true), // left wing with the ball
+            P(2, 70, 64), // right slot
+            P(3, 93, 42), // right wing
+            P(4, 62, 16), // right block
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              to: { x: 30, y: 64 }, // fill the left slot
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'line',
+              to: { x: 70, y: 64 }, // fill the right slot
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              to: { x: 93, y: 42 }, // fill the right wing
+            },
+          ],
+          caption: '2, 3, and 4 fill the open perimeter spots together.',
         },
       ];
     case 'flare':
@@ -1045,13 +1544,154 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
         {
           index: 0,
           label: 'Flare',
-          players: [P(1, 50, 78, true), P(2, 55, 48), P(3, 22, 40), P(4, 62, 42), P(5, 35, 22)],
-          actions: [
-            { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 62, y: 48 } },
-            { kind: 'move', fromPlayer: 2, to: { x: 82, y: 42 } },
-            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          players: [
+            P(1, 30, 64, true), // left slot with the ball
+            P(2, 70, 64), // right slot
+            P(3, 93, 42), // right wing
           ],
-          caption: 'Screener faces away — cutter flares to the perimeter.',
+          actions: [
+            // 3 steps up to screen on the arc in the right slot
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              showArrow: false,
+              to: { x: 70, y: 61 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 2,
+              to: { x: 70, y: 61 },
+              screenAlign: 'baseline',
+            },
+            // 2 flares off the screen, curving toward the right sideline
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 84, y: 58 }],
+              to: { x: 93, y: 42 },
+            },
+          ],
+          caption: '3 flare screens — 2 angles off it to the right wing.',
+        },
+      ];
+    case 'flash':
+      return [
+        {
+          index: 0,
+          label: 'Flash',
+          players: [
+            P(4, 38, 16), // left block
+            P(1, 70, 64, true), // right slot with the ball
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              to: { x: 62, y: 40 }, // flash to the right elbow
+            },
+          ],
+          caption: '4 flashes hard from the left block to the right elbow.',
+        },
+      ];
+    case 'flat':
+      return [
+        {
+          index: 0,
+          label: 'Flat',
+          players: [
+            P(1, 28, 76, true), // deep left slot with the ball
+            P(5, 62, 16), // right block
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 50, y: 63 }, // right on the arc at the top
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 1,
+              to: { x: 50, y: 63 },
+              screenAlign: 'baseline',
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [
+                { x: 50, y: 71 }, // directly below the screen
+                { x: 40, y: 58 }, // curve out toward the left sideline
+              ],
+              to: { x: 38, y: 40 }, // left elbow
+            },
+          ],
+          caption: '5 sets the flat screen — 1 loops below it and curls to the left elbow.',
+        },
+      ];
+    case 'flex':
+      return [
+        {
+          index: 0,
+          label: 'Flex',
+          players: [
+            P(5, 62, 16), // right block
+            P(3, 96, 8), // right corner
+            P(2, 8, 44), // left wing
+            P(1, 30, 64, true), // left slot with the ball
+            P(4, 70, 64), // right slot
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 68, y: 16 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 3,
+              to: { x: 68, y: 16 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              via: [{ x: 78, y: 24 }], // angle toward half court
+              to: { x: 38, y: 16 }, // left block
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 68, y: 30 }, // below 5's screening position
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 5,
+              to: { x: 68, y: 30 },
+              screenAlign: 'baseline',
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              via: [{ x: 86, y: 42 }], // bow toward the right sideline
+              to: { x: 70, y: 64 }, // right slot
+            },
+          ],
+          caption: '5 flex screens for 3, then uses 4’s screen to curl into the right slot.',
         },
       ];
     case 'flood':
@@ -1576,23 +2216,23 @@ const SEEDS: Seed[] = [
   { index: 10, name: 'Cross Screen', category: 'screen', difficulty: 'intro', definition: 'A cross screen is set horizontally across the lane to free a post or cutter to the opposite block.', tips: ['Screen the body, not the air.'], tags: ['screen', 'post'], template: 'crossScreen' },
   { index: 11, name: 'Cyclone', category: 'set', difficulty: 'advanced', definition: 'Cyclone is a rotating screening action that whirls cutters through multiple screen angles.', tips: ['Keep spacing while rotating.'], tags: ['set'], template: 'cyclone' },
   { index: 12, name: 'Diamond', category: 'set', difficulty: 'intermediate', definition: 'Diamond aligns four players in a diamond shape around the ball to create cut and handoff options.', tips: ['Hold shape until the read triggers.'], tags: ['set', 'spacing'], template: 'diamond' },
-  { index: 13, name: 'Dive', category: 'cut', difficulty: 'intro', definition: 'A dive is a hard cut to the rim, often by a screener or big after an initial action.', tips: ['Dive with hands ready — expect the bounce pass.'], tags: ['cut', 'rim'], template: 'genericCut' },
+  { index: 13, name: 'Dive', category: 'cut', difficulty: 'intro', definition: 'A dive is a hard cut to the rim, often by a screener or big after an initial action.', tips: ['Dive with hands ready — expect the bounce pass.'], tags: ['cut', 'rim'], template: 'dive' },
   { index: 14, name: 'Double Drag', category: 'ball_screen', difficulty: 'intermediate', definition: 'A double drag is when two trailing players set a ball screen.', tips: ['First screen sets up the second — don’t bunch.'], tags: ['drag', 'pnr'], template: 'doubleDrag' },
-  { index: 15, name: 'Double Screen', category: 'screen', difficulty: 'intermediate', definition: 'A double screen uses two screeners together (side-by-side or stacked) to free a cutter.', tips: ['Communicate which door the cutter wants.'], tags: ['screen'], template: 'elevator' },
+  { index: 15, name: 'Double Screen', category: 'screen', difficulty: 'intermediate', definition: 'A double screen uses two screeners together (side-by-side or stacked) to free a cutter.', tips: ['Communicate which door the cutter wants.'], tags: ['screen'], template: 'doubleScreen' },
   { index: 16, name: 'Down Screen', aliases: ['Pin Down'], category: 'screen', difficulty: 'intro', definition: 'A down screen (pin down) is set toward the baseline so a player can come up to catch on the perimeter.', tips: ['Set it at an angle the defender can’t squeeze through.'], tags: ['pin-down', 'screen'], template: 'downScreen' },
   { index: 17, name: 'Drag', category: 'ball_screen', difficulty: 'intro', definition: 'A drag is a ball screen set by a trailer in transition or early offense.', tips: ['Set it early before the defense loads the paint.'], tags: ['transition', 'pnr'], template: 'drag' },
   { index: 18, name: 'Dribble Handoff', aliases: ['DHO'], category: 'handoff', difficulty: 'intro', definition: 'A dribble handoff is an exchange where the ball handler dribbles to a teammate and hands the ball off for an attack.', tips: ['Hand off on the move — freeze frames get tipped.'], tags: ['dho'], template: 'dho' },
-  { index: 19, name: 'Dribble Push', category: 'spacing', difficulty: 'intro', definition: 'A dribble push advances the ball quickly up the floor to force early advantage before the defense sets.', tips: ['Push middle — force help decisions.'], tags: ['transition'], template: 'genericSpacing' },
-  { index: 20, name: 'Drift', aliases: ['Stunt'], category: 'spacing', difficulty: 'intermediate', definition: 'A drift (or stunt) is a short move toward the ball or help gap to occupy a defender, then recover to space.', tips: ['Drift with purpose — fake help, then space.'], tags: ['spacing'], template: 'genericSpacing' },
-  { index: 21, name: 'Duck-In', category: 'post', difficulty: 'intermediate', definition: 'A duck-in is a post sealing move where the big drops a shoulder and establishes deep position for a catch.', tips: ['Seal first, then show hands.'], tags: ['post'], template: 'genericPost' },
-  { index: 22, name: 'Elevate', aliases: ['Lift'], category: 'spacing', difficulty: 'intro', definition: 'Elevate (lift) means relocating up the floor or to a higher spot to create driving space or a catch-and-shoot lane.', tips: ['Lift as the ball penetrates.'], tags: ['spacing'], template: 'genericSpacing' },
+  { index: 19, name: 'Dribble Push', category: 'spacing', difficulty: 'intro', definition: 'A dribble push advances the ball quickly up the floor to force early advantage before the defense sets.', tips: ['Push middle — force help decisions.'], tags: ['transition'], template: 'dribblePush' },
+  { index: 20, name: 'Drift', aliases: ['Stunt'], category: 'spacing', difficulty: 'intermediate', definition: 'A drift (or stunt) is a short move toward the ball or help gap to occupy a defender, then recover to space.', tips: ['Drift with purpose — fake help, then space.'], tags: ['spacing'], template: 'drift' },
+  { index: 21, name: 'Duck-In', category: 'post', difficulty: 'intermediate', definition: 'A duck-in is a post sealing move where the big drops a shoulder and establishes deep position for a catch.', tips: ['Seal first, then show hands.'], tags: ['post'], template: 'duckIn' },
+  { index: 22, name: 'Elevate', aliases: ['Lift'], category: 'spacing', difficulty: 'intro', definition: 'Elevate (lift) means relocating up the floor or to a higher spot to create driving space or a catch-and-shoot lane.', tips: ['Lift as the ball penetrates.'], tags: ['spacing'], template: 'elevate' },
   { index: 23, name: 'Elevator', aliases: ['Gate', 'Fence', 'Gator'], category: 'screen', difficulty: 'intermediate', definition: 'An elevator (gate/fence) has a cutter run between two screeners who close together like elevator doors.', tips: ['Doors close on the defender’s hips.'], tags: ['screen', 'shooter'], template: 'elevator' },
-  { index: 24, name: 'Fade', category: 'cut', difficulty: 'intro', definition: 'A fade is a cut or relocate away from the ball into space, often for a three after a drive.', tips: ['Fade to your shot pocket.'], tags: ['spacing', '3pt'], template: 'genericCut' },
-  { index: 25, name: 'Fill Cut', category: 'cut', difficulty: 'intro', definition: 'A fill cut replaces an empty spot on the perimeter after a teammate cuts or drives.', tips: ['Fill behind the ball — keep the floor balanced.'], tags: ['cut', 'spacing'], template: 'genericCut' },
+  { index: 24, name: 'Fade', category: 'cut', difficulty: 'intro', definition: 'A fade is a cut or relocate away from the ball into space, often for a three after a drive.', tips: ['Fade to your shot pocket.'], tags: ['spacing', '3pt'], template: 'fade' },
+  { index: 25, name: 'Fill Cut', category: 'cut', difficulty: 'intro', definition: 'A fill cut replaces an empty spot on the perimeter after a teammate cuts or drives.', tips: ['Fill behind the ball — keep the floor balanced.'], tags: ['cut', 'spacing'], template: 'fillCut' },
   { index: 26, name: 'Flare', aliases: ['Fan Screen'], category: 'screen', difficulty: 'intermediate', definition: 'A flare (fan) screen is set so the cutter moves away from the ball to the perimeter for a catch-and-shoot.', tips: ['Screener’s back faces the ball.'], tags: ['screen', '3pt'], template: 'flare' },
-  { index: 27, name: 'Flash', category: 'cut', difficulty: 'intro', definition: 'A flash is a hard cut from the weak side or baseline into the middle (often the elbow or nail) to catch and attack.', tips: ['Flash with hands high — present a target.'], tags: ['cut'], template: 'genericCut' },
-  { index: 28, name: 'Flat', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flat ball screen is set more horizontally (parallel to the baseline) to force a specific coverage or middle drive.', tips: ['Angle forces the defender over or under.'], tags: ['pnr'], template: 'genericBallScreen' },
-  { index: 29, name: 'Flex', category: 'set', difficulty: 'intermediate', definition: 'Flex is a continuity offense built on down screens and flex (baseline) cuts off screens away from the ball.', tips: ['Cut off the screener’s shoulder.'], tags: ['continuity'], template: 'genericSet' },
+  { index: 27, name: 'Flash', category: 'cut', difficulty: 'intro', definition: 'A flash is a hard cut from the weak side or baseline into the middle (often the elbow or nail) to catch and attack.', tips: ['Flash with hands high — present a target.'], tags: ['cut'], template: 'flash' },
+  { index: 28, name: 'Flat', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flat ball screen is set more horizontally (parallel to the baseline) to force a specific coverage or middle drive.', tips: ['Angle forces the defender over or under.'], tags: ['pnr'], template: 'flat' },
+  { index: 29, name: 'Flex', category: 'set', difficulty: 'intermediate', definition: 'Flex is a continuity offense built on down screens and flex (baseline) cuts off screens away from the ball.', tips: ['Cut off the screener’s shoulder.'], tags: ['continuity'], template: 'flex' },
   { index: 30, name: 'Flip', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flip reverses the ball-screen angle — the screener resets to the opposite side to attack a new coverage.', tips: ['Communicate the flip before you reset.'], tags: ['pnr'], template: 'genericBallScreen' },
   { index: 31, name: 'Flip Ball Screen', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flip ball screen is the re-angled screen after an initial rejected or covered pick-and-roll.', tips: ['Reject first, then flip if help loads.'], tags: ['pnr'], template: 'genericBallScreen' },
   { index: 32, name: 'Flood', category: 'spacing', difficulty: 'intermediate', definition: 'Flood overloads one side of the floor with multiple players, opening the weak side for drives or skips.', tips: ['Don’t clog the strong-side drive lane.'], tags: ['spacing', 'overload'], template: 'flood' },
