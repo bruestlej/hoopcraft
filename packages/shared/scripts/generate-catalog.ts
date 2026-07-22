@@ -48,14 +48,46 @@ type TemplateKind =
   | 'flash'
   | 'flat'
   | 'flex'
+  | 'flip'
+  | 'flipBallScreen'
   | 'flood'
   | 'floppy'
+  | 'gaggle'
+  | 'gagglePost'
+  | 'hammer'
+  | 'hawk'
   | 'hiLo'
+  | 'hook'
+  | 'hookDouble'
+  | 'hoosier'
   | 'iso'
+  | 'jayhawk'
+  | 'jazz'
+  | 'lob'
+  | 'lobo'
+  | 'logoPnr'
+  | 'loop'
+  | 'miami'
+  | 'moon'
+  | 'orlando'
+  | 'phoenix'
   | 'pickRoll'
   | 'pickPop'
   | 'pinchPost'
   | 'pistol'
+  | 'piston'
+  | 'pitch'
+  | 'point'
+  | 'postCutting'
+  | 'power'
+  | 'powerRam'
+  | 'ram'
+  | 'ramDouble'
+  | 'reScreen'
+  | 'reverseSeal'
+  | 'rip'
+  | 'ripDouble'
+  | 'rocket'
   | 'stagger'
   | 'spain'
   | 'ucla'
@@ -1694,14 +1726,141 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
           caption: '5 flex screens for 3, then uses 4’s screen to curl into the right slot.',
         },
       ];
+    case 'flip':
+      return [
+        {
+          index: 0,
+          label: 'Flip',
+          players: [
+            P(1, 8, 44, true), // left wing with the ball
+            P(2, 30, 64), // left slot
+            P(4, 38, 40), // left elbow
+          ],
+          actions: [
+            // 2 curves toward the left sideline into the mid-post
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 18, y: 48 }],
+              to: { x: 28, y: 28 }, // slightly left, between left block and left elbow
+            },
+            // then steps to the baseline side of 4 to set the screen
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              showArrow: false,
+              to: { x: 38, y: 34 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 2,
+              forPlayer: 4,
+              to: { x: 38, y: 34 },
+              screenAlign: 'baseline',
+            },
+            // 4 curls around 2 toward the right, finishing at the left block
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'arc',
+              via: [{ x: 52, y: 30 }],
+              to: { x: 38, y: 16 },
+            },
+          ],
+          caption: '2 flips into the screen above 4 — 4 curls off it to the left block.',
+        },
+      ];
+    case 'flipBallScreen':
+      return [
+        {
+          index: 0,
+          label: 'Flip Ball Screen',
+          players: [
+            P(1, 82, 70, true), // between deep right slot and right wing, closer to half court
+            P(4, 62, 16), // right block
+          ],
+          actions: [
+            // 4 first sets a vertical screen left of 1's defender
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 74, y: 64 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 74, y: 64 },
+              screenAlign: 'sideline',
+            },
+            // then flips on a slight curve toward the baseline to the right of 1
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 78, y: 50 }],
+              to: { x: 84, y: 56 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 84, y: 56 },
+              screenAlign: 'sideline',
+            },
+            // 1 steps slightly left, then curves toward the right sideline into the wing
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'line',
+              showArrow: false,
+              to: { x: 76, y: 68 },
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 88, y: 58 }],
+              to: { x: 84, y: 32 }, // inside the right wing, closer to the basket
+            },
+          ],
+          caption: '4 flips the ball screen from left to right — 1 attacks the wing off the second angle.',
+        },
+      ];
     case 'flood':
       return [
         {
           index: 0,
-          label: 'Flood side',
-          players: [P(1, 38, 70, true), P(2, 72, 48), P(3, 88, 28), P(4, 68, 28), P(5, 58, 38)],
-          actions: [],
-          caption: 'Overload one side — open the weak side for attack.',
+          label: 'Flood',
+          players: [
+            P(2, 8, 44), // left wing
+            P(1, 30, 64, true), // left slot with the ball
+            P(4, 38, 40), // left elbow
+            P(5, 62, 40), // right elbow
+            P(3, 93, 42), // right wing
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              to: { x: 80, y: 12 }, // between the right block and right corner
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              parallel: true,
+              style: 'line',
+              to: { x: 96, y: 8 }, // right corner
+            },
+          ],
+          caption: '4 and 2 flood the right baseline together.',
         },
       ];
     case 'floppy':
@@ -1780,28 +1939,1199 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
           caption: '5 steps in for the screen — 2 curls to the right wing.',
         },
       ];
+    case 'gaggle':
+      return [
+        {
+          index: 0,
+          label: 'Gaggle',
+          players: [
+            P(2, 8, 44, true), // left wing with the ball
+            P(4, 30, 64), // left slot
+            P(1, 70, 64), // right slot
+            P(3, 93, 42), // right wing
+            P(5, 38, 16), // left block
+          ],
+          actions: [
+            // 1 screens slightly above and left of 3's start
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              showArrow: false,
+              to: { x: 80, y: 46 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 1,
+              forPlayer: 3,
+              to: { x: 80, y: 46 },
+              screenAlign: 'baseline',
+            },
+            // 4 sets a vertical screen slightly above the right elbow
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 62, y: 48 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 3,
+              to: { x: 62, y: 48 },
+              screenAlign: 'sideline',
+            },
+            // 3 dips inside the arc, then curves up to the top of the 3
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              via: [
+                { x: 78, y: 52 }, // slightly below the three-point line
+                { x: 62, y: 72 },
+              ],
+              to: { x: 50, y: 70 },
+            },
+            // 1 fades to the left corner, curling baseline-side under 5
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'arc',
+              via: [{ x: 42, y: 8 }],
+              to: { x: 4, y: 8 },
+            },
+          ],
+          caption: '1 and 4 gaggle the screens — 3 loops to the top, 1 clears to the corner.',
+        },
+      ];
+    case 'gagglePost':
+      return [
+        {
+          index: 0,
+          label: 'Gaggle Post',
+          players: [
+            P(2, 8, 44), // left wing
+            P(4, 30, 64), // left slot
+            P(1, 70, 64), // right slot
+            P(3, 93, 42, true), // right wing with the ball
+            P(5, 62, 16), // right block
+          ],
+          actions: [
+            // 4 and 1 walk into their screens together
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 20, y: 46 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 38, y: 48 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 20, y: 46 },
+              screenAlign: 'baseline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 1,
+              forPlayer: 2,
+              parallel: true,
+              to: { x: 38, y: 48 },
+              screenAlign: 'sideline',
+            },
+            // 2 dips inside the arc, then curves up to the top of the 3
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [
+                { x: 22, y: 52 },
+                { x: 38, y: 72 },
+              ],
+              to: { x: 50, y: 70 },
+            },
+            // 4 fades to the right corner, curling baseline-side under 5's start
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'arc',
+              via: [{ x: 58, y: 8 }],
+              to: { x: 96, y: 8 },
+            },
+            // 5 crosses to the left block with 2's cut
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              parallel: true,
+              style: 'line',
+              to: { x: 38, y: 16 },
+            },
+          ],
+          caption: '4 and 1 gaggle the screens — 2 loops to the top as 4 clears and 5 posts opposite.',
+        },
+      ];
+    case 'hammer':
+      return [
+        {
+          index: 0,
+          label: 'Hammer',
+          players: [
+            P(1, 18, 54, true), // between left wing and left slot
+            P(2, 93, 42), // right wing
+            P(4, 62, 16), // right block
+          ],
+          actions: [
+            // 4 steps up to screen below 2's defender
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 88, y: 28 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 88, y: 28 },
+              screenAlign: 'baseline',
+            },
+            // 2 fades to the right corner around the screen
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 96, y: 30 }],
+              to: { x: 96, y: 8 },
+            },
+            // 1 clears to the left corner
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              to: { x: 4, y: 8 },
+            },
+          ],
+          caption: '4 hammers the corner screen — 2 fades off it as 1 clears weak.',
+        },
+      ];
+    case 'hawk':
+      return [
+        {
+          index: 0,
+          label: 'Hawk',
+          players: [
+            P(1, 6, 72, true), // super deep left wing, closer to half court
+            P(4, 28, 76), // deep left slot
+            P(5, 38, 40), // left elbow
+          ],
+          actions: [
+            // 5 steps toward half court and sets a horizontal screen
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 38, y: 48 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 4,
+              to: { x: 38, y: 48 },
+              screenAlign: 'baseline',
+            },
+            // 1 fills the left wing
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'line',
+              to: { x: 8, y: 44 },
+            },
+            // 4 curls around 5 to the left block
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'arc',
+              via: [{ x: 24, y: 48 }],
+              to: { x: 38, y: 16 },
+            },
+          ],
+          caption: '5 steps up to screen — 1 fills the wing as 4 curls to the block.',
+        },
+      ];
     case 'hiLo':
       return [
         {
           index: 0,
           label: 'Hi/Lo',
-          players: [P(1, 22, 48, true), P(2, 82, 40), P(3, 78, 22), P(4, 50, 48), P(5, 55, 18)],
+          players: [
+            P(4, 50, 70), // top of the three-point line
+            P(5, 62, 16), // right block
+            P(15, 68, 19, false, true), // 5's defender, bottom-right of 5, toward half court
+            P(1, 93, 42, true), // right wing with the ball
+          ],
           actions: [
             { kind: 'pass', fromPlayer: 1, toPlayer: 4 },
-            { kind: 'pass', fromPlayer: 4, toPlayer: 5 },
-            { kind: 'move', fromPlayer: 5, to: { x: 58, y: 14 } },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              to: { x: 55, y: 10 }, // duck toward the basket
+            },
           ],
-          caption: 'High post feeds the sealed low post.',
+          caption: '1 hits 4 at the top — 5 seals and ducks in toward the rim.',
+        },
+      ];
+    case 'hook':
+      return [
+        {
+          index: 0,
+          label: 'Hook',
+          players: [
+            P(1, 50, 78, true), // same top spot with the ball
+            P(3, 70, 64), // right slot
+            P(2, 94, 18), // high right corner
+          ],
+          actions: [
+            // 3 sets a horizontal screen on 2's defender
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              showArrow: false,
+              to: { x: 86, y: 28 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 2,
+              to: { x: 86, y: 28 },
+              screenAlign: 'baseline',
+            },
+            // 2 curls toward half court around 3, finishing below the left elbow
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 78, y: 48 }],
+              to: { x: 38, y: 28 },
+            },
+            // 3 curves toward the right sideline back to the starting slot for the ball screen
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 82, y: 58 }],
+              to: { x: 70, y: 64 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 1,
+              to: { x: 70, y: 64 },
+              screenAlign: 'sideline',
+            },
+            // 1 attacks to the right wing, slight curve toward half court
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 68, y: 78 }],
+              to: { x: 93, y: 42 },
+            },
+          ],
+          caption: '3 hooks for 2 to the elbow, then flips into a ball screen for 1.',
+        },
+      ];
+    case 'hookDouble':
+      return [
+        {
+          index: 0,
+          label: 'Hook Double',
+          players: [
+            P(1, 50, 78, true), // same top spot with the ball
+            P(3, 70, 64), // right slot
+            P(2, 94, 18), // high right corner
+            P(4, 96, 8), // right corner
+          ],
+          actions: [
+            // 3 sets a horizontal screen on 2's defender
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              showArrow: false,
+              to: { x: 86, y: 28 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 2,
+              to: { x: 86, y: 28 },
+              screenAlign: 'baseline',
+            },
+            // 2 curls toward half court around 3, finishing below the left elbow
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 78, y: 48 }],
+              to: { x: 38, y: 28 },
+            },
+            // 3 curves back to the starting slot — 4 stacks behind at the same time
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 82, y: 58 }],
+              to: { x: 70, y: 64 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 76, y: 54 }, // behind 3, slightly right
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 1,
+              to: { x: 70, y: 64 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              parallel: true,
+              to: { x: 76, y: 54 },
+              screenAlign: 'sideline',
+            },
+            // 1 attacks to the right wing, slight curve toward half court
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 68, y: 78 }],
+              to: { x: 93, y: 42 },
+            },
+          ],
+          caption: 'Same hook action — 4 stacks behind 3 for the double ball screen.',
+        },
+      ];
+    case 'hoosier':
+      return [
+        {
+          index: 0,
+          label: 'Hoosier',
+          players: [
+            P(1, 30, 64, true), // left slot with the ball
+            P(4, 70, 64), // right slot
+            P(3, 38, 16), // left block
+          ],
+          actions: [
+            // 4 screens to the right of 1's defender
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 40, y: 64 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 40, y: 64 },
+              screenAlign: 'sideline',
+            },
+            // 1 angles toward half court around 4 into the right slot
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 46, y: 74 }],
+              to: { x: 70, y: 64 },
+            },
+            // 4 drops two steps basket-side of the left elbow for a horizontal screen
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 38, y: 28 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 3,
+              to: { x: 38, y: 28 },
+              screenAlign: 'baseline',
+            },
+            // 3 tight-angles toward the left sideline around 4 into the left slot
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              via: [{ x: 24, y: 32 }],
+              to: { x: 30, y: 64 },
+            },
+          ],
+          caption: '4 screens for 1 across, then pins for 3 up the slot.',
         },
       ];
     case 'iso':
       return [
         {
           index: 0,
-          label: 'Clear out',
-          players: [P(1, 68, 48, true), P(2, 18, 28), P(3, 12, 48), P(4, 22, 68), P(5, 35, 22)],
-          actions: [{ kind: 'dribble', fromPlayer: 1, to: { x: 58, y: 32 } }],
-          caption: 'Space cleared — one-on-one attack.',
+          label: 'Iso',
+          players: [
+            P(4, 4, 8), // left corner
+            P(3, 8, 44), // left wing
+            P(1, 30, 64), // left slot
+            P(5, 38, 16), // left block
+            P(2, 93, 42, true), // right wing with the ball
+          ],
+          actions: [
+            {
+              kind: 'dribble',
+              fromPlayer: 2,
+              style: 'line',
+              showArrow: false,
+              to: { x: 84, y: 42 }, // slight step left
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 2,
+              style: 'line',
+              to: { x: 62, y: 16 }, // right block
+            },
+          ],
+          caption: 'Floor cleared left — 2 attacks off the right wing.',
+        },
+      ];
+    case 'jayhawk':
+      return [
+        {
+          index: 0,
+          label: 'Jayhawk',
+          players: [
+            P(1, 72, 76, true), // deep right slot with the ball
+            P(2, 94, 18), // high right corner
+          ],
+          actions: [
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 70, y: 52 }], // slight curve left
+              to: { x: 82, y: 38 }, // right high mid post, closer to 2
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              parallel: true,
+              style: 'line',
+              to: { x: 93, y: 42 }, // right wing
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: '1 works to the high mid post as 2 lifts — then the kick-out.',
+        },
+      ];
+    case 'jazz':
+      return [
+        {
+          index: 0,
+          label: 'Jazz',
+          players: [
+            P(2, 8, 44), // left wing
+            P(1, 50, 78, true), // deep top of the three with the ball
+            P(4, 38, 40), // left elbow
+            P(5, 62, 40), // right elbow
+            P(3, 93, 42), // right wing
+          ],
+          actions: [
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+            // 4 steps toward half court for a horizontal screen
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 38, y: 48 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 38, y: 48 },
+              screenAlign: 'baseline',
+            },
+            // 1 cuts to the left block, angled toward the left sideline
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 28, y: 40 }],
+              to: { x: 38, y: 16 },
+            },
+            // 1 flashes to the middle of the lane and sets a vertical screen
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              showArrow: false,
+              to: { x: 50, y: 26 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 1,
+              forPlayer: 5,
+              to: { x: 50, y: 26 },
+              screenAlign: 'sideline',
+            },
+            // 5 cuts to the left block, slightly right of 1's screen
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              via: [{ x: 56, y: 28 }],
+              to: { x: 38, y: 16 },
+            },
+            // 4 relocates to the free-throw line for a horizontal screen
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 50, y: 40 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 50, y: 40 },
+              screenAlign: 'baseline',
+            },
+            // 1 takes one path to the left slot, angled slightly toward the right sideline
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 58, y: 48 }],
+              to: { x: 30, y: 64 },
+            },
+          ],
+          caption: 'Point-to-post Jazz — screens cascade into the left-side finish.',
+        },
+      ];
+    case 'lob':
+      return [
+        {
+          index: 0,
+          label: 'Lob',
+          players: [
+            P(2, 8, 44), // left wing
+            P(1, 88, 68, true), // deep high right wing
+          ],
+          actions: [
+            // V-cut toward half court, then dive to the basket
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              showArrow: false,
+              to: { x: 12, y: 50 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              to: { x: 50, y: 12 },
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: '2 V-cuts, then dives for the lob from 1.',
+        },
+      ];
+    case 'lobo':
+      return [
+        {
+          index: 0,
+          label: 'Lobo',
+          players: [
+            P(2, 30, 64), // left slot
+            P(1, 70, 64, true), // right slot with the ball
+            P(4, 50, 40), // middle of the foul line
+          ],
+          actions: [
+            // 4 screens 2's defender
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 30, y: 56 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 30, y: 56 },
+              screenAlign: 'baseline',
+            },
+            // 2 cuts to the basket on a left angle around 4
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 20, y: 40 }],
+              to: { x: 50, y: 12 },
+            },
+            // 4 resets to screen left of 1's defender
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 60, y: 64 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 60, y: 64 },
+              screenAlign: 'sideline',
+            },
+            // 1 attacks to the high left elbow around 4
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 58, y: 74 }],
+              to: { x: 38, y: 48 },
+            },
+          ],
+          caption: '4 pins for 2’s dive, then ballscreens 1 to the high left elbow.',
+        },
+      ];
+    case 'logoPnr':
+      return [
+        {
+          index: 0,
+          label: 'Logo PNR',
+          players: [
+            P(5, 4, 8), // left corner
+            P(2, 8, 44), // left wing
+            P(4, 70, 64), // right slot
+            P(1, 93, 42, true), // right wing with the ball
+            P(3, 62, 16), // right block
+          ],
+          actions: [
+            // 3 lifts slightly toward the high right corner
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              to: { x: 74, y: 18 },
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 3 },
+            // 4 screens 1's defender
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 84, y: 42 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 84, y: 42 },
+              screenAlign: 'sideline',
+            },
+            // 1 cuts to the right slot around 4, angled toward the right sideline
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 96, y: 52 }],
+              to: { x: 70, y: 64 },
+            },
+            // 4 screens 3's defender as 3 attacks middle
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 68, y: 24 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 3,
+              to: { x: 68, y: 24 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 3,
+              style: 'arc',
+              via: [{ x: 62, y: 30 }],
+              to: { x: 50, y: 32 }, // middle of the key
+            },
+            // 4 rolls to the basket with 3's drive
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              to: { x: 55, y: 14 },
+            },
+          ],
+          caption: '3 catches, 1 relocates off 4, then 3 attacks middle as 4 rolls.',
+        },
+      ];
+    case 'loop':
+      return [
+        {
+          index: 0,
+          label: 'Loop',
+          players: [
+            P(2, 8, 44), // left wing
+            P(4, 38, 16), // left block
+            P(5, 70, 64), // right slot
+            P(3, 93, 42), // right wing
+            P(1, 50, 82, true), // logo with the ball
+          ],
+          actions: [
+            // Triple stagger screens set together
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 30, y: 16 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 50, y: 14 }, // just above the basket
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 58, y: 16 }, // slightly left of the right block
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 30, y: 16 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 2,
+              parallel: true,
+              to: { x: 50, y: 14 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 2,
+              parallel: true,
+              to: { x: 58, y: 16 },
+              screenAlign: 'sideline',
+            },
+            // 2 starts the baseline loop; 1 fills the left wing
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 28, y: 8 }],
+              to: { x: 50, y: 10 }, // reaches the basket
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 8, y: 44 },
+            },
+            // Once 2 hits the basket: finish to the right wing as 1/3 relocate
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 78, y: 8 }],
+              to: { x: 93, y: 42 },
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              to: { x: 30, y: 64 }, // left slot
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'arc',
+              via: [{ x: 24, y: 10 }], // below and around 4's screen
+              to: { x: 8, y: 44 }, // left wing
+            },
+          ],
+          caption: 'Triple stagger along the baseline — 2 loops, then 1 and 3 relocate.',
+        },
+      ];
+    case 'miami':
+      return [
+        {
+          index: 0,
+          label: 'Miami',
+          players: [
+            P(2, 8, 44, true), // left wing with the ball
+            P(5, 38, 40), // left elbow
+            P(1, 38, 16), // left block
+            P(3, 93, 42), // right wing
+            P(4, 70, 64), // right slot
+          ],
+          actions: [
+            { kind: 'pass', fromPlayer: 2, toPlayer: 5 },
+            // 1 screens for 2 while 3/4 set the weak-side stagger
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              showArrow: false,
+              to: { x: 14, y: 34 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 62, y: 16 }, // right block
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 72, y: 26 }, // behind 3, more right
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 1,
+              forPlayer: 2,
+              to: { x: 14, y: 34 },
+              screenAlign: 'baseline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 2,
+              parallel: true,
+              to: { x: 62, y: 16 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              parallel: true,
+              to: { x: 72, y: 26 },
+              screenAlign: 'sideline',
+            },
+            // 2 loops baseline to the right wing under the screens
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [
+                { x: 30, y: 8 },
+                { x: 55, y: 8 },
+                { x: 78, y: 16 },
+              ],
+              to: { x: 93, y: 42 },
+            },
+            // 5 pins above 1
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 22, y: 38 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 1,
+              to: { x: 22, y: 38 },
+              screenAlign: 'baseline',
+            },
+            // 1 comes to the left wing around 5's left side
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 10, y: 36 }],
+              to: { x: 8, y: 44 },
+            },
+            { kind: 'pass', fromPlayer: 5, toPlayer: 1 },
+          ],
+          caption: '2 loops weak after the entry — 5 pins for 1 and hits the catch.',
+        },
+      ];
+    case 'moon':
+      return [
+        {
+          index: 0,
+          label: 'Moon',
+          players: [
+            P(2, 8, 44, true), // left wing with the ball
+            P(5, 38, 40), // left elbow
+            P(1, 38, 16), // left block
+            P(3, 93, 42), // right wing
+            P(4, 70, 64), // right slot
+          ],
+          actions: [
+            // 3 and 4 set the same weak-side stagger as Miami
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              showArrow: false,
+              to: { x: 62, y: 16 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 72, y: 26 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 1,
+              to: { x: 62, y: 16 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              parallel: true,
+              to: { x: 72, y: 26 },
+              screenAlign: 'sideline',
+            },
+            // 1 loops to the right wing below 3 and 4
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [
+                { x: 30, y: 8 },
+                { x: 55, y: 8 },
+                { x: 78, y: 16 },
+              ],
+              to: { x: 93, y: 42 },
+            },
+            // 5 screens right of 2's defender
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 20, y: 44 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 2,
+              to: { x: 20, y: 44 },
+              screenAlign: 'sideline',
+            },
+            // 2 attacks to the left slot around 5 as 5 rolls
+            {
+              kind: 'dribble',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 22, y: 56 }],
+              to: { x: 30, y: 64 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              parallel: true,
+              style: 'line',
+              to: { x: 50, y: 12 },
+            },
+          ],
+          caption: '1 loops weak — 5 ballscreens 2 and rolls to the rim.',
+        },
+      ];
+    case 'orlando':
+      return [
+        {
+          index: 0,
+          label: 'Orlando',
+          players: [
+            P(3, 30, 64), // left slot
+            P(1, 70, 64, true), // right slot with the ball
+            P(2, 93, 42), // right wing
+          ],
+          actions: [
+            // 3 pins while 1 dribbles into the handoff
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              showArrow: false,
+              to: { x: 72, y: 56 },
+            },
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              to: { x: 84, y: 36 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 2,
+              to: { x: 72, y: 56 },
+              screenAlign: 'baseline',
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+            // 2 comes off 3 to the top of the three
+            {
+              kind: 'dribble',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 78, y: 58 }],
+              to: { x: 50, y: 70 },
+            },
+          ],
+          caption: '3 pins at the elbow — 1 hands off to 2, who comes over the top.',
+        },
+      ];
+    case 'phoenix':
+      return [
+        {
+          index: 0,
+          label: 'Phoenix',
+          players: [
+            P(2, 8, 44), // left wing
+            P(4, 30, 64, true), // left slot with the ball
+            P(1, 70, 64), // right slot
+            P(3, 93, 42), // right wing
+            P(5, 62, 16), // right block
+          ],
+          actions: [
+            // 5 screens for 3
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 84, y: 32 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 3,
+              to: { x: 84, y: 32 },
+              screenAlign: 'baseline',
+            },
+            // 3 cuts to the left block below 5's screen
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              via: [{ x: 70, y: 12 }],
+              to: { x: 38, y: 16 },
+            },
+            // 5 resets to screen right of 1's defender on the three-point line
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 74, y: 58 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 1,
+              to: { x: 74, y: 58 },
+              screenAlign: 'sideline',
+            },
+            // 1 angles right around 5 to the right block
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 86, y: 48 }],
+              to: { x: 62, y: 16 },
+            },
+            { kind: 'pass', fromPlayer: 4, toPlayer: 5 },
+            // 5 and 1 meet at the right wing for the handoff
+            {
+              kind: 'dribble',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 86, y: 42 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              to: { x: 93, y: 42 },
+            },
+            { kind: 'pass', fromPlayer: 5, toPlayer: 1 },
+          ],
+          caption: '5 screens both sides, then hands off to 1 on the right wing.',
         },
       ];
     case 'pickRoll':
@@ -1880,29 +3210,93 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
       return [
         {
           index: 0,
-          label: 'Pop',
-          players: [P(1, 50, 68, true), P(2, 82, 35), P(3, 18, 35), P(4, 58, 58), P(5, 35, 22)],
-          actions: [
-            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 52, y: 62 } },
-            { kind: 'dribble', fromPlayer: 1, to: { x: 62, y: 52 } },
-            { kind: 'move', fromPlayer: 4, to: { x: 72, y: 55 } },
-            { kind: 'pass', fromPlayer: 1, toPlayer: 4 },
+          label: 'Setup',
+          players: [
+            P(1, 18, 48, true), // left wing with the ball
+            P(2, 93, 42), // right wing, FT line extended, just outside the 3
+            P(3, 96, 8), // right corner, further out
+            P(4, 70, 64), // right slot, a bit closer
+            P(5, 38, 16), // left block
           ],
-          caption: 'Screener pops to space instead of rolling.',
+          actions: [],
+          caption: '1 on the left wing — 5 starts on the left block.',
+        },
+        {
+          index: 1,
+          label: 'Pick & pop',
+          players: [
+            P(1, 18, 48, true),
+            P(2, 93, 42),
+            P(3, 96, 8),
+            P(4, 70, 64),
+            P(5, 38, 16),
+          ],
+          actions: [
+            // 5 curves up from the block — bow right, then into the screen (no mid-path arrow)
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              showArrow: false,
+              via: [
+                { x: 50, y: 24 },
+                { x: 42, y: 38 },
+              ],
+              to: { x: 26, y: 48 },
+            },
+            { kind: 'screen', fromPlayer: 5, forPlayer: 1, to: { x: 26, y: 48 }, screenAlign: 'sideline' },
+            // 1 turns the corner and clears the screen first
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              parallel: true,
+              showArrow: false,
+              via: [{ x: 24, y: 50 }],
+              to: { x: 34, y: 48 },
+            },
+            // once 1 is past the screen, continue to the nail as 5 pops
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 42, y: 46 }],
+              to: { x: 50, y: 40 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              parallel: true,
+              via: [{ x: 16, y: 36 }],
+              to: { x: 8, y: 32 }, // pop to the left low wing
+            },
+          ],
+          caption: 'Same ball-screen action — 5 pops to the left low wing instead of rolling.',
         },
       ];
     case 'pinchPost':
       return [
         {
           index: 0,
-          label: 'Pinch',
-          players: [P(1, 28, 55, true), P(2, 82, 40), P(3, 18, 28), P(4, 48, 48), P(5, 65, 22)],
-          actions: [
-            { kind: 'pass', fromPlayer: 1, toPlayer: 4 },
-            { kind: 'move', fromPlayer: 1, to: { x: 42, y: 42 } },
-            { kind: 'dribble', fromPlayer: 1, to: { x: 55, y: 28 } },
+          label: 'Pinch Post',
+          players: [
+            P(2, 4, 8), // left corner
+            P(3, 8, 44), // left wing
+            P(4, 38, 16), // left block
+            P(5, 62, 16), // right block
+            P(1, 50, 82, true), // logo with the ball
           ],
-          caption: 'Feed the elbow — cutter or handoff next.',
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              to: { x: 62, y: 40 }, // right elbow
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 5 },
+          ],
+          caption: '5 flashes to the right elbow — 1 hits the entry pass.',
         },
       ];
     case 'pistol':
@@ -1910,13 +3304,907 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
         {
           index: 0,
           label: 'Pistol',
-          players: [P(1, 35, 72, true), P(2, 68, 55), P(3, 18, 30), P(4, 50, 78), P(5, 82, 28)],
-          actions: [
-            { kind: 'dribble', fromPlayer: 1, to: { x: 55, y: 58 } },
-            { kind: 'move', fromPlayer: 2, to: { x: 55, y: 58 } },
-            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 52, y: 65 } },
+          players: [
+            P(3, 8, 30), // low left wing
+            P(4, 30, 64), // left slot
+            P(2, 93, 42), // right wing
+            P(5, 62, 16), // right block
+            P(1, 10, 78, true), // deep left, closer to the left sideline
           ],
-          caption: 'Side ball-screen / DHO family out of early offense.',
+          actions: [
+            // 3 steps in front of the left wing for the handoff
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              to: { x: 18, y: 44 },
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 3 },
+            // 1 comes to 3 for the handoff
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              to: { x: 14, y: 48 },
+            },
+            { kind: 'pass', fromPlayer: 3, toPlayer: 1 },
+            // 1 drives left-side to the basket off the handoff
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 22, y: 28 }],
+              to: { x: 42, y: 12 },
+            },
+          ],
+          caption: '3 steps in front of the wing — DHO to 1, who attacks the rim.',
+        },
+      ];
+    case 'piston':
+      return [
+        {
+          index: 0,
+          label: 'Piston',
+          players: [
+            P(3, 8, 44), // left wing
+            P(5, 38, 40), // left elbow
+            P(4, 62, 40), // right elbow
+            P(2, 93, 42), // right wing
+            P(1, 50, 82, true), // logo with the ball
+          ],
+          actions: [
+            // 5 and 4 step up into vertical screens
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 38, y: 48 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 62, y: 48 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 3,
+              to: { x: 38, y: 48 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 3,
+              parallel: true,
+              to: { x: 62, y: 48 },
+              screenAlign: 'sideline',
+            },
+            // 3 Iversons across above the screens as 2 clears to the left corner
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              via: [{ x: 50, y: 56 }],
+              to: { x: 93, y: 42 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              parallel: true,
+              style: 'line',
+              to: { x: 4, y: 8 },
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 3 },
+          ],
+          caption: '4 and 5 step up — 3 comes over the top as 2 clears, then the skip.',
+        },
+      ];
+    case 'pitch':
+      return [
+        {
+          index: 0,
+          label: 'Pitch',
+          players: [
+            P(1, 50, 82, true), // logo with the ball
+            P(2, 96, 8), // right corner
+          ],
+          actions: [
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 72, y: 48 }],
+              to: { x: 62, y: 16 }, // right block
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              parallel: true,
+              style: 'line',
+              to: { x: 93, y: 42 }, // right wing
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+          ],
+          caption: '1 attacks the right block as 2 lifts — then the pitch.',
+        },
+      ];
+    case 'point':
+      return [
+        {
+          index: 0,
+          label: 'Point',
+          players: [
+            P(3, 8, 44), // left wing
+            P(1, 30, 64, true), // left slot with the ball
+            P(4, 70, 64), // right slot
+            P(5, 38, 16), // left block
+            P(2, 93, 42), // right wing
+          ],
+          actions: [
+            // 4 screens above and slightly right of 5
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 44, y: 24 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 5,
+              to: { x: 44, y: 24 },
+              screenAlign: 'baseline',
+            },
+            // 5 comes off the right side of 4 to the right elbow
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              via: [{ x: 52, y: 22 }],
+              to: { x: 62, y: 40 },
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 5 },
+          ],
+          caption: '4 pins for 5 — 5 flashes to the right elbow for the entry.',
+        },
+      ];
+    case 'postCutting':
+      return [
+        {
+          index: 0,
+          label: 'First cutter',
+          players: [
+            P(5, 62, 16, true), // right block with the ball
+            P(2, 93, 42), // right wing
+            P(1, 70, 64), // right slot
+            P(4, 30, 64), // left slot
+            P(3, 8, 44), // left wing
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              showArrow: false,
+              to: { x: 62, y: 40 }, // right elbow
+            },
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              to: { x: 93, y: 42 }, // right wing
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              to: { x: 70, y: 64 }, // right slot
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'line',
+              to: { x: 30, y: 64 }, // left slot
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              to: { x: 38, y: 16 }, // left block
+            },
+          ],
+          caption: '2 cuts elbow-to-block — 1, 4, and 3 fill behind.',
+        },
+        {
+          index: 1,
+          label: 'Second cutter',
+          players: [
+            P(5, 62, 16, true),
+            P(2, 93, 42),
+            P(1, 70, 64),
+            P(4, 30, 64),
+            P(3, 8, 44),
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              to: { x: 96, y: 8 }, // right corner
+            },
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 62, y: 40 }, // right elbow
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              to: { x: 70, y: 64 }, // right slot
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'line',
+              to: { x: 30, y: 64 }, // left slot
+            },
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              to: { x: 38, y: 16 }, // left block
+            },
+          ],
+          caption: '2 spaces to the corner — 1 cuts elbow-to-block as 4 and 3 fill.',
+        },
+        {
+          index: 2,
+          label: 'Third cutter',
+          players: [
+            P(5, 62, 16, true),
+            P(2, 93, 42),
+            P(1, 70, 64),
+            P(4, 30, 64),
+            P(3, 8, 44),
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              to: { x: 96, y: 8 }, // right corner
+            },
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              parallel: true,
+              style: 'line',
+              to: { x: 93, y: 42 }, // right wing
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              to: { x: 38, y: 16 }, // left block
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'line',
+              to: { x: 50, y: 70 }, // top
+            },
+          ],
+          caption: '2 to the corner — 4 cuts to the block as 1 and 3 refill.',
+        },
+        {
+          index: 3,
+          label: 'Screen & cut',
+          players: [
+            P(5, 62, 16, true),
+            P(2, 93, 42),
+            P(1, 70, 64),
+            P(4, 30, 64),
+            P(3, 8, 44),
+          ],
+          actions: [
+            // 2 screens 1's defender
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              showArrow: false,
+              to: { x: 78, y: 58 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 2,
+              forPlayer: 1,
+              to: { x: 78, y: 58 },
+              screenAlign: 'sideline',
+            },
+            // 1 comes to the right wing around 2
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 88, y: 56 }],
+              to: { x: 93, y: 42 },
+            },
+            // 2 continues to the left block as slots fill
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'line',
+              to: { x: 38, y: 16 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'line',
+              to: { x: 70, y: 64 }, // right slot
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'line',
+              to: { x: 30, y: 64 }, // left slot
+            },
+          ],
+          caption: '2 screens for 1 to the wing, then cuts to the block as 4 and 3 fill.',
+        },
+      ];
+    case 'power':
+      return [
+        {
+          index: 0,
+          label: 'Power',
+          players: [
+            P(3, 8, 44), // left wing
+            P(1, 50, 82, true), // logo with the ball
+            P(2, 93, 42), // right wing
+            P(5, 38, 16), // left block
+            P(4, 62, 16), // right block
+          ],
+          actions: [
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+            // 4 screens for 5
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 44, y: 18 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 5,
+              to: { x: 44, y: 18 },
+              screenAlign: 'sideline',
+            },
+            // 5 crosses above 4 to the right block
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              via: [{ x: 50, y: 28 }],
+              to: { x: 62, y: 16 },
+            },
+          ],
+          caption: '1 hits 2 — 4 cross-screens for 5 to the right block.',
+        },
+      ];
+    case 'powerRam':
+      return [
+        {
+          index: 0,
+          label: 'Power Ram',
+          players: [
+            P(3, 8, 44), // left wing
+            P(1, 50, 82), // logo
+            P(2, 93, 42, true), // right wing with the ball
+            P(5, 38, 16), // left block
+            P(4, 62, 16), // right block
+          ],
+          actions: [
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'line',
+              to: { x: 30, y: 64 }, // left slot
+            },
+            // 4 screens for 5 (same as Power)
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 44, y: 18 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 5,
+              to: { x: 44, y: 18 },
+              screenAlign: 'sideline',
+            },
+            // 5 rams above 4 into a ball screen on 2
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              showArrow: false,
+              via: [
+                { x: 50, y: 28 },
+                { x: 70, y: 36 },
+              ],
+              to: { x: 82, y: 42 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 2,
+              to: { x: 82, y: 42 },
+              screenAlign: 'sideline',
+            },
+            // 2 attacks to the right elbow above 5 as 5 rolls
+            {
+              kind: 'dribble',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 78, y: 52 }],
+              to: { x: 62, y: 40 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              parallel: true,
+              style: 'line',
+              to: { x: 55, y: 14 },
+            },
+          ],
+          caption: '4 rams 5 into the ball screen — 2 turns the corner to the right elbow as 5 rolls.',
+        },
+      ];
+    case 'ram':
+      return [
+        {
+          index: 0,
+          label: 'Ram',
+          players: [
+            P(3, 4, 8), // left corner
+            P(4, 38, 40), // left elbow
+            P(5, 62, 40), // right elbow
+            P(1, 50, 82, true), // logo with the ball
+            P(2, 96, 8), // right corner
+          ],
+          actions: [
+            // 4 screens for 3
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 22, y: 28 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 3,
+              to: { x: 22, y: 28 },
+              screenAlign: 'sideline',
+            },
+            // 3 rams left around 4 into a ball screen for 1
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 14, y: 40 }],
+              to: { x: 38, y: 76 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 1,
+              to: { x: 38, y: 76 },
+              screenAlign: 'sideline',
+            },
+            // 1 attacks to the left wing left of 3's screen
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 28, y: 78 }],
+              to: { x: 8, y: 44 },
+            },
+          ],
+          caption: '4 rams 3 into the ball screen — 1 turns the corner to the left wing.',
+        },
+      ];
+    case 'ramDouble':
+      return [
+        {
+          index: 0,
+          label: 'Ram Double',
+          players: [
+            P(3, 4, 8), // left corner
+            P(4, 38, 40), // left elbow
+            P(5, 62, 40), // right elbow
+            P(1, 50, 82, true), // logo with the ball
+            P(2, 96, 8), // right corner
+          ],
+          actions: [
+            // 4 screens for 3
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 22, y: 28 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 3,
+              to: { x: 22, y: 28 },
+              screenAlign: 'baseline',
+            },
+            // 3 rams left around 4 into a ball screen for 1
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 14, y: 40 }],
+              to: { x: 38, y: 76 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 1,
+              to: { x: 38, y: 76 },
+              screenAlign: 'baseline',
+            },
+            // 4 trails only after 3 is set
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 28, y: 68 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 28, y: 68 },
+              screenAlign: 'baseline',
+            },
+            // 1 attacks to the left wing left of the double
+            {
+              kind: 'dribble',
+              fromPlayer: 1,
+              style: 'arc',
+              via: [{ x: 28, y: 78 }],
+              to: { x: 8, y: 44 },
+            },
+          ],
+          caption: 'Same ram — 4 trails behind 3 for the double ball screen.',
+        },
+      ];
+    case 'reScreen':
+      return [
+        {
+          index: 0,
+          label: 'Re-Screen',
+          players: [
+            P(3, 4, 8), // left corner
+            P(4, 30, 64), // left slot
+            P(1, 93, 42, true), // right wing with the ball
+            P(2, 96, 8), // right corner
+            P(5, 62, 16), // right block
+          ],
+          actions: [
+            // 4 screens for 3
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 18, y: 36 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 3,
+              to: { x: 18, y: 36 },
+              screenAlign: 'baseline',
+            },
+            // 3 comes left around 4 into the left slot
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              via: [{ x: 10, y: 40 }],
+              to: { x: 30, y: 64 },
+            },
+            // Flipped: 3 screens for 4, short of 4's spot
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              showArrow: false,
+              to: { x: 22, y: 44 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 4,
+              to: { x: 22, y: 44 },
+              screenAlign: 'baseline',
+            },
+            // 4 comes left around 3 into the left slot
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'arc',
+              via: [{ x: 12, y: 48 }],
+              to: { x: 30, y: 64 },
+            },
+          ],
+          caption: '4 pins for 3 to the slot — then they flip and re-screen.',
+        },
+      ];
+    case 'reverseSeal':
+      return [
+        {
+          index: 0,
+          label: 'Reverse Seal',
+          players: [
+            P(3, 8, 44), // left wing
+            P(4, 30, 64), // left slot
+            P(1, 70, 64), // right slot
+            P(2, 93, 42, true), // right wing with the ball
+            P(5, 62, 16), // right block
+            P(15, 66, 20, false, true), // 5's defender, closer and slightly right
+          ],
+          actions: [
+            { kind: 'pass', fromPlayer: 2, toPlayer: 1 },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              to: { x: 55, y: 10 }, // duck toward the basket
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 5 },
+          ],
+          caption: '2 reverses to 1 — 5 seals to the rim for the post entry.',
+        },
+      ];
+    case 'rip':
+      return [
+        {
+          index: 0,
+          label: 'Rip',
+          players: [
+            P(2, 4, 8), // left corner
+            P(4, 30, 64), // left slot
+            P(1, 70, 64, true), // right slot with the ball
+            P(3, 96, 8), // right corner
+            P(5, 62, 16), // right block
+          ],
+          actions: [
+            // 4 screens for 2
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 18, y: 36 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 18, y: 36 },
+              screenAlign: 'baseline',
+            },
+            // 2 comes left around 4 into the left slot
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 10, y: 40 }],
+              to: { x: 30, y: 64 },
+            },
+            // 5 screens for 4, closer and horizontal
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 28, y: 34 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 4,
+              to: { x: 28, y: 34 },
+              screenAlign: 'sideline',
+            },
+            // 4 rips to the right block below 5
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'arc',
+              via: [{ x: 42, y: 14 }],
+              to: { x: 62, y: 16 },
+            },
+          ],
+          caption: '4 pins for 2 — then 5 screens for 4’s rip to the block.',
+        },
+      ];
+    case 'ripDouble':
+      return [
+        {
+          index: 0,
+          label: 'Rip Double',
+          players: [
+            P(2, 4, 8), // left corner
+            P(4, 30, 64), // left slot
+            P(1, 70, 64, true), // right slot with the ball
+            P(3, 96, 8), // right corner
+            P(5, 62, 16), // right block
+          ],
+          actions: [
+            // 4 screens for 2
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 18, y: 36 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 18, y: 36 },
+              screenAlign: 'baseline',
+            },
+            // 2 comes left around 4 into the left slot
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 10, y: 40 }],
+              to: { x: 30, y: 64 },
+            },
+            // 5 screens for 4 — 3 trails behind along 5's path at the same time
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 28, y: 34 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 42, y: 26 }, // behind 5 along the path
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 4,
+              to: { x: 28, y: 34 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 3,
+              forPlayer: 4,
+              parallel: true,
+              to: { x: 42, y: 26 },
+              screenAlign: 'sideline',
+            },
+            // 4 rips to the right block below the double
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'arc',
+              via: [{ x: 42, y: 14 }],
+              to: { x: 62, y: 16 },
+            },
+          ],
+          caption: 'Same rip — 3 doubles behind 5 as 4 cuts to the block.',
+        },
+      ];
+    case 'rocket':
+      return [
+        {
+          index: 0,
+          label: 'Rocket',
+          players: [
+            P(5, 38, 16), // left block
+            P(2, 8, 44, true), // left wing with the ball
+            P(4, 70, 64), // right slot
+            P(3, 93, 42), // right wing
+            P(1, 96, 8), // right corner
+            P(15, 42, 20, false, true), // 5's defender
+          ],
+          actions: [
+            // 5 sets a vertical ball screen — defender follows
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              showArrow: false,
+              to: { x: 22, y: 48 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 15,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 28, y: 48 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 2,
+              to: { x: 22, y: 48 },
+              screenAlign: 'sideline',
+            },
+            // 2 turns above the screen to the left slot — defender hedges
+            {
+              kind: 'dribble',
+              fromPlayer: 2,
+              style: 'arc',
+              via: [{ x: 24, y: 58 }],
+              to: { x: 30, y: 64 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 15,
+              parallel: true,
+              style: 'line',
+              to: { x: 32, y: 56 }, // hedge to cut off 2
+            },
+            { kind: 'pass', fromPlayer: 2, toPlayer: 4 },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'line',
+              to: { x: 48, y: 18 }, // roll toward the basket (shortened)
+            },
+            { kind: 'pass', fromPlayer: 4, toPlayer: 5 },
+          ],
+          caption: '2 comes off the screen, kicks to 4 — 5 rolls for the pocket pass.',
         },
       ];
     case 'stagger':
@@ -2233,46 +4521,46 @@ const SEEDS: Seed[] = [
   { index: 27, name: 'Flash', category: 'cut', difficulty: 'intro', definition: 'A flash is a hard cut from the weak side or baseline into the middle (often the elbow or nail) to catch and attack.', tips: ['Flash with hands high — present a target.'], tags: ['cut'], template: 'flash' },
   { index: 28, name: 'Flat', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flat ball screen is set more horizontally (parallel to the baseline) to force a specific coverage or middle drive.', tips: ['Angle forces the defender over or under.'], tags: ['pnr'], template: 'flat' },
   { index: 29, name: 'Flex', category: 'set', difficulty: 'intermediate', definition: 'Flex is a continuity offense built on down screens and flex (baseline) cuts off screens away from the ball.', tips: ['Cut off the screener’s shoulder.'], tags: ['continuity'], template: 'flex' },
-  { index: 30, name: 'Flip', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flip reverses the ball-screen angle — the screener resets to the opposite side to attack a new coverage.', tips: ['Communicate the flip before you reset.'], tags: ['pnr'], template: 'genericBallScreen' },
-  { index: 31, name: 'Flip Ball Screen', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flip ball screen is the re-angled screen after an initial rejected or covered pick-and-roll.', tips: ['Reject first, then flip if help loads.'], tags: ['pnr'], template: 'genericBallScreen' },
+  { index: 30, name: 'Flip', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flip reverses the ball-screen angle — the screener resets to the opposite side to attack a new coverage.', tips: ['Communicate the flip before you reset.'], tags: ['pnr'], template: 'flip' },
+  { index: 31, name: 'Flip Ball Screen', category: 'ball_screen', difficulty: 'intermediate', definition: 'A flip ball screen is the re-angled screen after an initial rejected or covered pick-and-roll.', tips: ['Reject first, then flip if help loads.'], tags: ['pnr'], template: 'flipBallScreen' },
   { index: 32, name: 'Flood', category: 'spacing', difficulty: 'intermediate', definition: 'Flood overloads one side of the floor with multiple players, opening the weak side for drives or skips.', tips: ['Don’t clog the strong-side drive lane.'], tags: ['spacing', 'overload'], template: 'flood' },
   { index: 33, name: 'Floppy', aliases: ['Single Double'], category: 'set', difficulty: 'advanced', definition: 'Floppy (single-double) sends a baseline runner into either a single screen or a double screen based on the read.', tips: ['Call your side early with a hand signal.'], tags: ['shooter', 'set'], template: 'floppy' },
-  { index: 34, name: 'Gaggle', category: 'set', difficulty: 'advanced', definition: 'Gaggle clusters multiple screeners together to create chaos and free a designated shooter or cutter.', tips: ['Stay connected — gaps kill the gaggle.'], tags: ['set'], template: 'genericSet' },
-  { index: 35, name: 'Gaggle Post', category: 'post', difficulty: 'advanced', definition: 'Gaggle Post uses clustered screening action to free a post catch or duck-in near the rim.', tips: ['Seal after the scramble.'], tags: ['post', 'set'], template: 'genericPost' },
-  { index: 36, name: 'Hammer', category: 'set', difficulty: 'advanced', definition: 'Hammer is a backdoor / weak-side action often triggered after a drive or skip, hitting a cutter behind the help.', tips: ['Weak-side cutter times the help collapse.'], tags: ['backdoor', 'set'], template: 'genericSet' },
-  { index: 37, name: 'Hawk', category: 'set', difficulty: 'advanced', definition: 'Hawk is a named set typically featuring wing ball-screen or handoff actions with weak-side screening.', tips: ['Second side is often the cleanest look.'], tags: ['set'], template: 'genericSet' },
+  { index: 34, name: 'Gaggle', category: 'set', difficulty: 'advanced', definition: 'Gaggle clusters multiple screeners together to create chaos and free a designated shooter or cutter.', tips: ['Stay connected — gaps kill the gaggle.'], tags: ['set'], template: 'gaggle' },
+  { index: 35, name: 'Gaggle Post', category: 'post', difficulty: 'advanced', definition: 'Gaggle Post uses clustered screening action to free a post catch or duck-in near the rim.', tips: ['Seal after the scramble.'], tags: ['post', 'set'], template: 'gagglePost' },
+  { index: 36, name: 'Hammer', category: 'set', difficulty: 'advanced', definition: 'Hammer is a backdoor / weak-side action often triggered after a drive or skip, hitting a cutter behind the help.', tips: ['Weak-side cutter times the help collapse.'], tags: ['backdoor', 'set'], template: 'hammer' },
+  { index: 37, name: 'Hawk', category: 'set', difficulty: 'advanced', definition: 'Hawk is a named set typically featuring wing ball-screen or handoff actions with weak-side screening.', tips: ['Second side is often the cleanest look.'], tags: ['set'], template: 'hawk' },
   { index: 38, name: 'Hi/Lo', category: 'post', difficulty: 'intro', definition: 'Hi/Lo is high-post to low-post passing after a seal, creating an interior scoring chance.', tips: ['High post must see the seal before feeding.'], tags: ['post'], template: 'hiLo' },
-  { index: 39, name: 'Hook', category: 'screen', difficulty: 'intermediate', definition: 'A hook screen is angled to “hook” a defender and free a cutter curling or fading to space.', tips: ['Wide base, hold the contact legally.'], tags: ['screen'], template: 'genericScreen' },
-  { index: 40, name: 'Hook Double', category: 'screen', difficulty: 'advanced', definition: 'Hook Double pairs two hook-style screens in sequence or together for a primary cutter.', tips: ['Stagger the timing so the second screen bites.'], tags: ['screen'], template: 'genericScreen' },
-  { index: 41, name: 'Hoosier', category: 'set', difficulty: 'advanced', definition: 'Hoosier is a named set emphasizing motion cutting, screening, and reading help defense.', tips: ['Play out of reads, not memorized spots only.'], tags: ['set'], template: 'genericSet' },
+  { index: 39, name: 'Hook', category: 'screen', difficulty: 'intermediate', definition: 'A hook screen is angled to “hook” a defender and free a cutter curling or fading to space.', tips: ['Wide base, hold the contact legally.'], tags: ['screen'], template: 'hook' },
+  { index: 40, name: 'Hook Double', category: 'screen', difficulty: 'advanced', definition: 'Hook Double pairs two hook-style screens in sequence or together for a primary cutter.', tips: ['Stagger the timing so the second screen bites.'], tags: ['screen'], template: 'hookDouble' },
+  { index: 41, name: 'Hoosier', category: 'set', difficulty: 'advanced', definition: 'Hoosier is a named set emphasizing motion cutting, screening, and reading help defense.', tips: ['Play out of reads, not memorized spots only.'], tags: ['set'], template: 'hoosier' },
   { index: 42, name: 'Iso', category: 'spacing', difficulty: 'intro', definition: 'Iso clears space for a one-on-one attack by a designated scorer.', tips: ['Corners stay deep — don’t help the help.'], tags: ['iso'], template: 'iso' },
-  { index: 43, name: 'Jayhawk', category: 'set', difficulty: 'advanced', definition: 'Jayhawk is a named action/set often built around ball-screen entries and weak-side lifts.', tips: ['Lift opposite the screen to open the pocket.'], tags: ['set'], template: 'genericSet' },
-  { index: 44, name: 'Jazz', aliases: ['Utah PTP'], category: 'set', difficulty: 'advanced', definition: 'Jazz (Utah PTP) is point-to-post action: feed the post, then cut or screen around the catch.', tips: ['Cut with purpose after the entry pass.'], tags: ['ptp', 'post'], template: 'genericPost' },
-  { index: 45, name: 'Lob', category: 'cut', difficulty: 'intermediate', definition: 'A lob is an alley-oop style pass to a diving cutter or roller above the rim.', tips: ['Throw it where only your teammate can finish.'], tags: ['rim', 'pnr'], template: 'genericCut' },
-  { index: 46, name: 'Lobo', category: 'set', difficulty: 'advanced', definition: 'Lobo is a named set featuring screening sequences designed to free a cutter toward the rim or perimeter.', tips: ['Know the counter if the lob is taken away.'], tags: ['set'], template: 'genericSet' },
-  { index: 47, name: 'Logo PNR', category: 'ball_screen', difficulty: 'intermediate', definition: 'Logo PNR is a pick-and-roll initiated near the logo / high perimeter for space and pull-up threes.', tips: ['Big must sprint into the screen from deep.'], tags: ['pnr'], template: 'pickRoll' },
-  { index: 48, name: 'Loop', aliases: ['Triple Stagger'], category: 'screen', difficulty: 'advanced', definition: 'Loop (triple stagger) sends a cutter around three staggered screens into a catch.', tips: ['Patience — let each screen develop.'], tags: ['stagger', 'shooter'], template: 'stagger' },
-  { index: 49, name: 'Miami', category: 'set', difficulty: 'advanced', definition: 'Miami is a named DHO / pin-down family used to get shooters downhill or into catch-and-shoot rhythm.', tips: ['Attack the handoff downhill.'], tags: ['dho', 'set'], template: 'dho' },
-  { index: 50, name: 'Moon', category: 'set', difficulty: 'advanced', definition: 'Moon is a named set that typically creates a looping cut or screen path for a primary option.', tips: ['Maintain spacing on the weak side.'], tags: ['set'], template: 'genericSet' },
-  { index: 51, name: 'Orlando', aliases: ['DHO Pin Down'], category: 'handoff', difficulty: 'intermediate', definition: 'Orlando pairs a dribble handoff with a pin-down, combining two actions into one scoring sequence.', tips: ['Pin-down first, then flow into the DHO.'], tags: ['dho', 'pin-down'], template: 'dho' },
-  { index: 52, name: 'Phoenix', category: 'set', difficulty: 'advanced', definition: 'Phoenix is a named set emphasizing pace, spacing, and sequential screening for open threes.', tips: ['Sprint transitions into the set.'], tags: ['set'], template: 'genericSet' },
+  { index: 43, name: 'Jayhawk', category: 'set', difficulty: 'advanced', definition: 'Jayhawk is a named action/set often built around ball-screen entries and weak-side lifts.', tips: ['Lift opposite the screen to open the pocket.'], tags: ['set'], template: 'jayhawk' },
+  { index: 44, name: 'Jazz', aliases: ['Utah PTP'], category: 'set', difficulty: 'advanced', definition: 'Jazz (Utah PTP) is point-to-post action: feed the post, then cut or screen around the catch.', tips: ['Cut with purpose after the entry pass.'], tags: ['ptp', 'post'], template: 'jazz' },
+  { index: 45, name: 'Lob', category: 'cut', difficulty: 'intermediate', definition: 'A lob is an alley-oop style pass to a diving cutter or roller above the rim.', tips: ['Throw it where only your teammate can finish.'], tags: ['rim', 'pnr'], template: 'lob' },
+  { index: 46, name: 'Lobo', category: 'set', difficulty: 'advanced', definition: 'Lobo is a named set featuring screening sequences designed to free a cutter toward the rim or perimeter.', tips: ['Know the counter if the lob is taken away.'], tags: ['set'], template: 'lobo' },
+  { index: 47, name: 'Logo PNR', category: 'ball_screen', difficulty: 'intermediate', definition: 'Logo PNR is a pick-and-roll initiated near the logo / high perimeter for space and pull-up threes.', tips: ['Big must sprint into the screen from deep.'], tags: ['pnr'], template: 'logoPnr' },
+  { index: 48, name: 'Loop', aliases: ['Triple Stagger'], category: 'screen', difficulty: 'advanced', definition: 'Loop (triple stagger) sends a cutter around three staggered screens into a catch.', tips: ['Patience — let each screen develop.'], tags: ['stagger', 'shooter'], template: 'loop' },
+  { index: 49, name: 'Miami', category: 'set', difficulty: 'advanced', definition: 'Miami is a named DHO / pin-down family used to get shooters downhill or into catch-and-shoot rhythm.', tips: ['Attack the handoff downhill.'], tags: ['dho', 'set'], template: 'miami' },
+  { index: 50, name: 'Moon', category: 'set', difficulty: 'advanced', definition: 'Moon is a named set that typically creates a looping cut or screen path for a primary option.', tips: ['Maintain spacing on the weak side.'], tags: ['set'], template: 'moon' },
+  { index: 51, name: 'Orlando', aliases: ['DHO Pin Down'], category: 'handoff', difficulty: 'intermediate', definition: 'Orlando pairs a dribble handoff with a pin-down, combining two actions into one scoring sequence.', tips: ['Pin-down first, then flow into the DHO.'], tags: ['dho', 'pin-down'], template: 'orlando' },
+  { index: 52, name: 'Phoenix', category: 'set', difficulty: 'advanced', definition: 'Phoenix is a named set emphasizing pace, spacing, and sequential screening for open threes.', tips: ['Sprint transitions into the set.'], tags: ['set'], template: 'phoenix' },
   { index: 53, name: 'Pick & Pop', category: 'ball_screen', difficulty: 'intro', definition: 'Pick & pop is a ball screen where the screener relocates to space for a jump shot instead of rolling.', tips: ['Pop to your range immediately after contact.'], tags: ['pnr', '3pt'], template: 'pickPop' },
   { index: 54, name: 'Pick & Roll', category: 'ball_screen', difficulty: 'intro', definition: 'Pick & roll is a ball screen followed by the screener rolling to the rim while the handler attacks.', tips: ['Read the coverage: reject, split, or pocket pass.'], tags: ['pnr'], template: 'pickRoll' },
   { index: 55, name: 'Pinch Post', category: 'post', difficulty: 'intermediate', definition: 'Pinch post feeds the elbow/high post, then plays two-man game (cut, handoff, or rip) from there.', tips: ['Elbow catch must see both sides.'], tags: ['post', 'two-man'], template: 'pinchPost' },
   { index: 56, name: 'Pistol', category: 'set', difficulty: 'intermediate', definition: 'Pistol is early-offense side action combining a wing catch with a drag/DHO or ball screen.', tips: ['Keep it early — don’t let the defense set.'], tags: ['early', 'dho'], template: 'pistol' },
-  { index: 57, name: 'Piston', aliases: ['Iverson'], category: 'set', difficulty: 'advanced', definition: 'Piston (Iverson) cuts a player across staggered screens along the free-throw line extended.', tips: ['Come off tight — no looping wide.'], tags: ['iverson', 'stagger'], template: 'stagger' },
-  { index: 58, name: 'Pitch', category: 'handoff', difficulty: 'intro', definition: 'A pitch is a quick handoff or short pass exchange, often in transition or as a pitch-ahead.', tips: ['Pitch ahead before the defense loads.'], tags: ['handoff', 'transition'], template: 'genericHandoff' },
-  { index: 59, name: 'Point', category: 'set', difficulty: 'intermediate', definition: 'Point is a named entry/set that starts with the point initiating screening or cutting sequences.', tips: ['Point must dictate tempo with the first pass.'], tags: ['set'], template: 'genericSet' },
-  { index: 60, name: 'Post Cutting', category: 'post', difficulty: 'intermediate', definition: 'Post cutting uses the post as a hub — cutters move off the post catch for layups, kick-outs, or reseals.', tips: ['Cut after the catch, not before.'], tags: ['post', 'cut'], template: 'genericPost' },
-  { index: 61, name: 'Power', category: 'ball_screen', difficulty: 'intermediate', definition: 'Power is a strong-side ball-screen attack designed to create a downhill drive or dump-off.', tips: ['Big seals the roller lane after the screen.'], tags: ['pnr'], template: 'genericBallScreen' },
-  { index: 62, name: 'Power Ram', category: 'ball_screen', difficulty: 'advanced', definition: 'Power Ram combines a ram screen into a power ball-screen look for a downhill advantage.', tips: ['Ram timing must arrive as the handler commits.'], tags: ['ram', 'pnr'], template: 'genericBallScreen' },
-  { index: 63, name: 'Ram', category: 'ball_screen', difficulty: 'intermediate', definition: 'A ram is a screen set for the screener — freeing the big to sprint into a ball screen with momentum.', tips: ['Ram the big into the PNR — don’t jog it.'], tags: ['ram', 'pnr'], template: 'genericBallScreen' },
-  { index: 64, name: 'Ram Double', category: 'ball_screen', difficulty: 'advanced', definition: 'Ram Double uses two ram-style screens or a double action to free the ball-screen setter.', tips: ['Second ram is the misdirection.'], tags: ['ram'], template: 'genericBallScreen' },
-  { index: 65, name: 'Re-Screen', category: 'ball_screen', difficulty: 'intermediate', definition: 'A re-screen is a second ball screen after the first is rejected, slipped, or covered.', tips: ['Reset spacing before the second screen.'], tags: ['pnr'], template: 'genericBallScreen' },
-  { index: 66, name: 'Reverse Seal', category: 'post', difficulty: 'advanced', definition: 'A reverse seal flips the post sealing angle to catch on the opposite shoulder or reverse pivot.', tips: ['Feel the defender, then reverse the pin.'], tags: ['post'], template: 'genericPost' },
-  { index: 67, name: 'Rip', category: 'cut', difficulty: 'intermediate', definition: 'A rip is a hard cut off a post or elbow catch, ripping toward the rim or baseline.', tips: ['Rip off the defender’s high side.'], tags: ['cut', 'post'], template: 'genericCut' },
-  { index: 68, name: 'Rip Double', category: 'screen', difficulty: 'advanced', definition: 'Rip Double layers a rip cut with double-screen assistance for the cutter.', tips: ['Screens must land as the rip starts.'], tags: ['cut', 'screen'], template: 'genericScreen' },
-  { index: 69, name: 'Rocket', category: 'set', difficulty: 'advanced', definition: 'Rocket is a named quick-hitting action designed to create an early open look off transition or entry.', tips: ['Play it fast — hesitation kills rocket.'], tags: ['set'], template: 'genericSet' },
+  { index: 57, name: 'Piston', aliases: ['Iverson'], category: 'set', difficulty: 'advanced', definition: 'Piston (Iverson) cuts a player across staggered screens along the free-throw line extended.', tips: ['Come off tight — no looping wide.'], tags: ['iverson', 'stagger'], template: 'piston' },
+  { index: 58, name: 'Pitch', category: 'handoff', difficulty: 'intro', definition: 'A pitch is a quick handoff or short pass exchange, often in transition or as a pitch-ahead.', tips: ['Pitch ahead before the defense loads.'], tags: ['handoff', 'transition'], template: 'pitch' },
+  { index: 59, name: 'Point', category: 'set', difficulty: 'intermediate', definition: 'Point is a named entry/set that starts with the point initiating screening or cutting sequences.', tips: ['Point must dictate tempo with the first pass.'], tags: ['set'], template: 'point' },
+  { index: 60, name: 'Post Cutting', category: 'post', difficulty: 'intermediate', definition: 'Post cutting uses the post as a hub — cutters move off the post catch for layups, kick-outs, or reseals.', tips: ['Cut after the catch, not before.'], tags: ['post', 'cut'], template: 'postCutting' },
+  { index: 61, name: 'Power', category: 'ball_screen', difficulty: 'intermediate', definition: 'Power is a strong-side ball-screen attack designed to create a downhill drive or dump-off.', tips: ['Big seals the roller lane after the screen.'], tags: ['pnr'], template: 'power' },
+  { index: 62, name: 'Power Ram', category: 'ball_screen', difficulty: 'advanced', definition: 'Power Ram combines a ram screen into a power ball-screen look for a downhill advantage.', tips: ['Ram timing must arrive as the handler commits.'], tags: ['ram', 'pnr'], template: 'powerRam' },
+  { index: 63, name: 'Ram', category: 'ball_screen', difficulty: 'intermediate', definition: 'A ram is a screen set for the screener — freeing the big to sprint into a ball screen with momentum.', tips: ['Ram the big into the PNR — don’t jog it.'], tags: ['ram', 'pnr'], template: 'ram' },
+  { index: 64, name: 'Ram Double', category: 'ball_screen', difficulty: 'advanced', definition: 'Ram Double uses two ram-style screens or a double action to free the ball-screen setter.', tips: ['Second ram is the misdirection.'], tags: ['ram'], template: 'ramDouble' },
+  { index: 65, name: 'Re-Screen', category: 'ball_screen', difficulty: 'intermediate', definition: 'A re-screen is a second ball screen after the first is rejected, slipped, or covered.', tips: ['Reset spacing before the second screen.'], tags: ['pnr'], template: 'reScreen' },
+  { index: 66, name: 'Reverse Seal', category: 'post', difficulty: 'advanced', definition: 'A reverse seal flips the post sealing angle to catch on the opposite shoulder or reverse pivot.', tips: ['Feel the defender, then reverse the pin.'], tags: ['post'], template: 'reverseSeal' },
+  { index: 67, name: 'Rip', category: 'cut', difficulty: 'intermediate', definition: 'A rip is a hard cut off a post or elbow catch, ripping toward the rim or baseline.', tips: ['Rip off the defender’s high side.'], tags: ['cut', 'post'], template: 'rip' },
+  { index: 68, name: 'Rip Double', category: 'screen', difficulty: 'advanced', definition: 'Rip Double layers a rip cut with double-screen assistance for the cutter.', tips: ['Screens must land as the rip starts.'], tags: ['cut', 'screen'], template: 'ripDouble' },
+  { index: 69, name: 'Rocket', category: 'set', difficulty: 'advanced', definition: 'Rocket is a named quick-hitting action designed to create an early open look off transition or entry.', tips: ['Play it fast — hesitation kills rocket.'], tags: ['set'], template: 'rocket' },
   { index: 70, name: 'Roll/Replace', aliases: ['Trade'], category: 'ball_screen', difficulty: 'intermediate', definition: 'Roll/Replace (trade) has the roller dive while another big or wing replaces behind into space.', tips: ['Replace as soon as the roll clears the paint.'], tags: ['pnr', 'spacing'], template: 'pickRoll' },
   { index: 71, name: 'Roll/Short Roll', aliases: ['Hoiberg Roll'], category: 'ball_screen', difficulty: 'intermediate', definition: 'A short roll stops above the charge circle as a passer/connector instead of finishing at the rim.', tips: ['Short roll = playmaker — find the kick-out.'], tags: ['pnr'], template: 'pickRoll' },
   { index: 72, name: 'Rub', category: 'screen', difficulty: 'intermediate', definition: 'A rub is a moving brush screen — light contact used to free a cutter without a full stationary hold.', tips: ['Keep moving legally through the rub.'], tags: ['screen'], template: 'genericScreen' },
