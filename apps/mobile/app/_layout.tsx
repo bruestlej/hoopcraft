@@ -8,6 +8,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView as GestureHandlerRootViewRaw } from 'react-native-gesture-handler';
 import { asComponent } from '../src/lib/asComponent';
 import { AuthProvider } from '../src/providers/AuthProvider';
+import { DiagramSettingsProvider } from '../src/providers/DiagramSettingsProvider';
 import { QueryProvider } from '../src/providers/QueryProvider';
 import { colors } from '../src/theme';
 
@@ -39,19 +40,22 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryProvider>
         <AuthProvider>
-          <StatusBar style="light" />
-          <Stack
-            screenOptions={{
-              headerStyle: { backgroundColor: colors.bg },
-              headerTintColor: colors.chalk,
-              headerTitleStyle: { fontFamily: 'DMSans_700Bold' },
-              contentStyle: { backgroundColor: colors.bg },
-            }}
-          >
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="play/[slug]" options={{ title: 'Learn' }} />
-            <Stack.Screen name="auth" options={{ title: 'Account', presentation: 'modal' }} />
-          </Stack>
+          <DiagramSettingsProvider>
+            <StatusBar style="light" />
+            <Stack
+              screenOptions={{
+                headerStyle: { backgroundColor: colors.bg },
+                headerTintColor: colors.chalk,
+                headerTitleStyle: { fontFamily: 'DMSans_700Bold' },
+                contentStyle: { backgroundColor: colors.bg },
+              }}
+            >
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="play/[slug]" options={{ title: 'Learn' }} />
+              <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+              <Stack.Screen name="auth" options={{ title: 'Account', presentation: 'modal' }} />
+            </Stack>
+          </DiagramSettingsProvider>
         </AuthProvider>
       </QueryProvider>
     </GestureHandlerRootView>

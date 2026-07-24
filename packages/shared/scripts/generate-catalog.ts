@@ -176,7 +176,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             P(5, 38, 16),
           ],
           actions: [
-            // 4 & 2 set screens at the same time (right of 1 and right of 5)
+            // 4 & 2 set vertical screens at the same time (right of 1 and right of 5)
             {
               kind: 'move',
               fromPlayer: 4,
@@ -200,6 +200,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 1,
               to: { x: 38, y: 64 },
               screenAlign: 'sideline',
+              parallel: true,
             },
             {
               kind: 'screen',
@@ -233,8 +234,15 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               ],
               to: { x: 62, y: 16 },
             },
+            // Continued: 1 hits 5 on the block
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 5,
+            },
           ],
-          caption: '4 screens for 1 as 2 screens for 5 — both attack off the screens together.',
+          caption:
+            '4 and 2 set vertical screens together — 1 and 5 attack off them, then 1 passes to 5.',
         }
       ];
     case 'bump':
@@ -250,7 +258,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             P(5, 62, 16),
           ],
           actions: [
-            // 5 steps up from the right block into a down screen in the right mid post
+            // 5 steps up into a horizontal screen in the right mid post
             {
               kind: 'move',
               fromPlayer: 5,
@@ -265,18 +273,9 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 2,
               to: { x: 68, y: 30 },
               screenAlign: 'baseline',
-            },
-            // 2 comes toward 5's screen
-            {
-              kind: 'move',
-              fromPlayer: 2,
-              style: 'arc',
               parallel: true,
-              showArrow: false,
-              via: [{ x: 82, y: 36 }],
-              to: { x: 72, y: 32 },
             },
-            // 1 sets at the right elbow first…
+            // 1 and 2's first movements together — 1 sets a horizontal bump, 2 into 5's screen
             {
               kind: 'move',
               fromPlayer: 1,
@@ -286,13 +285,23 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               to: { x: 68, y: 40 },
             },
             {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              parallel: true,
+              showArrow: false,
+              via: [{ x: 82, y: 36 }],
+              to: { x: 72, y: 32 },
+            },
+            {
               kind: 'screen',
               fromPlayer: 1,
               forPlayer: 2,
               to: { x: 68, y: 40 },
               screenAlign: 'baseline',
+              parallel: true,
             },
-            // …then 2 curves right off 1's screen to the top of the 3 as 5 rolls
+            // 2 curves right off 1's bump to the top of the 3 as 5 rolls
             {
               kind: 'move',
               fromPlayer: 2,
@@ -313,7 +322,8 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               to: { x: 38, y: 16 }, // left block
             },
           ],
-          caption: '5 downs for 2 — 1 bumps at the elbow as 2 flares to the top and 5 rolls.',
+          caption:
+            '5 sets a horizontal screen for 2 — 1 sets a horizontal bump as 2 comes off, then 2 flares and 5 rolls.',
         }
       ];
     case 'carolina':
@@ -347,13 +357,13 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 4,
               to: { x: 50, y: 58 },
               screenAlign: 'baseline',
+              parallel: true,
             },
             // 4 angles right off the screen to the right block
             {
               kind: 'move',
               fromPlayer: 4,
               style: 'arc',
-              parallel: true,
               via: [
                 { x: 58, y: 52 },
                 { x: 64, y: 36 },
@@ -362,7 +372,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               to: { x: 62, y: 16 },
             },
           ],
-          caption: '3 screens above 4 — 4 cuts angled right to the right block.',
+          caption: '3 sets a horizontal screen above 4 — 4 cuts angled right to the right block.',
         }
       ];
     case 'celtic':
@@ -376,7 +386,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             P(3, 62, 16),
           ],
           actions: [
-            // 3 sets a horizontal down screen above 1
+            // 3's first movement: horizontal down screen above 1
             {
               kind: 'move',
               fromPlayer: 3,
@@ -391,13 +401,13 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 1,
               to: { x: 72, y: 62 },
               screenAlign: 'baseline',
+              parallel: true,
             },
             // 1 angles right off the screen to the right block
             {
               kind: 'move',
               fromPlayer: 1,
               style: 'arc',
-              parallel: true,
               via: [
                 { x: 80, y: 58 },
                 { x: 78, y: 40 },
@@ -405,7 +415,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               ],
               to: { x: 62, y: 16 },
             },
-            // then 3 sets a vertical ball screen left of 2
+            // 3's second movement: vertical ball screen left of 2
             {
               kind: 'move',
               fromPlayer: 3,
@@ -420,13 +430,13 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 2,
               to: { x: 84, y: 44 },
               screenAlign: 'sideline',
+              parallel: true,
             },
             // 2 angles left off the screen to just above the free throw line
             {
               kind: 'dribble',
               fromPlayer: 2,
               style: 'arc',
-              parallel: true,
               via: [
                 { x: 76, y: 52 },
                 { x: 62, y: 54 },
@@ -435,7 +445,8 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               to: { x: 50, y: 46 },
             },
           ],
-          caption: '3 downs for 1 to the block, then ballscreens for 2 into the middle.',
+          caption:
+            '3 sets a horizontal screen for 1 to the block, then a vertical ball screen for 2 into the middle.',
         }
       ];
     case 'chicago':
@@ -464,6 +475,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 2,
               to: { x: 16, y: 24 },
               screenAlign: 'baseline',
+              parallel: true,
             },
             // 1 dribbles to the left wing (inside the 3) as 2 comes off the pin for the DHO
             {
@@ -484,8 +496,15 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               ],
               to: { x: 20, y: 42 }, // meet 1 inside the 3 on the left wing
             },
+            // Continued: 1 hands/passes to 2
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 2,
+            },
           ],
-          caption: '5 pins for 2 — 1 and 2 meet on the left wing for the DHO.',
+          caption:
+            '5 sets a horizontal pin for 2 — 1 and 2 meet on the left wing for the DHO, then 1 passes to 2.',
         }
       ];
     case 'chin':
@@ -501,7 +520,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             P(5, 50, 40),
           ],
           actions: [
-            // 5 sets a horizontal screen above 4
+            // 5's first movement: horizontal screen above 4
             {
               kind: 'move',
               fromPlayer: 5,
@@ -515,6 +534,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 4,
               to: { x: 30, y: 52 },
               screenAlign: 'baseline',
+              parallel: true,
             },
             // 1 passes to 2
             { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
@@ -530,7 +550,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               ],
               to: { x: 62, y: 16 },
             },
-            // …then 5 moves into the ball screen for 1
+            // 5's second movement: vertical ball screen for 1
             {
               kind: 'move',
               fromPlayer: 5,
@@ -545,6 +565,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 1,
               to: { x: 62, y: 64 },
               screenAlign: 'sideline',
+              parallel: true,
             },
             // 1 cuts once 5 has arrived and set the screen
             {
@@ -557,8 +578,15 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               ],
               to: { x: 30, y: 64 },
             },
+            // Continued: 2 hits 1 after the cut
+            {
+              kind: 'pass',
+              fromPlayer: 2,
+              toPlayer: 1,
+            },
           ],
-          caption: '5 screens for 4 to the block, then ballscreens 1 into the left slot.',
+          caption:
+            '5 sets a horizontal screen for 4 to the block, then a vertical ball screen for 1 — 2 passes to 1.',
         }
       ];
     case 'chop':
@@ -574,7 +602,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             P(5, 62, 16),
           ],
           actions: [
-            // 4 sets a horizontal screen left of 1
+            // 4's first movement: vertical screen left of 1
             {
               kind: 'move',
               fromPlayer: 4,
@@ -588,6 +616,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 1,
               to: { x: 50, y: 74 },
               screenAlign: 'sideline',
+              parallel: true,
             },
             // 1 angles left to the left wing as 4 starts cutting to the left block
             {
@@ -628,8 +657,15 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               ],
               to: { x: 62, y: 40 }, // right elbow
             },
+            // Continued: 1 hits 2 at the elbow
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 2,
+            },
           ],
-          caption: '4 chops for 1, then dives — 2 fills the elbow as 4 clears the nail.',
+          caption:
+            '4 sets a vertical chop screen for 1, then dives — 2 fills the elbow, then 1 passes to 2.',
         }
       ];
     case 'clear':
@@ -665,8 +701,14 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               parallel: true,
               to: { x: 70, y: 40 },
             },
+            // Continued: 1 hits 5
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 5,
+            },
           ],
-          caption: '2 clears to the left corner as 5 slides to the right elbow.',
+          caption: '2 clears to the left corner as 5 slides to the right elbow — 1 passes to 5.',
         }
       ];
     case 'doubleDrag':
@@ -684,8 +726,21 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             { kind: 'move', fromPlayer: 4, to: { x: 74, y: 72 } },
             { kind: 'move', fromPlayer: 5, to: { x: 66, y: 68 }, parallel: true },
             // Screens + 1's full path start together — one continuous arrow
-            { kind: 'screen', fromPlayer: 4, forPlayer: 1, to: { x: 74, y: 72 } },
-            { kind: 'screen', fromPlayer: 5, forPlayer: 1, to: { x: 66, y: 68 }, parallel: true },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 74, y: 72 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 1,
+              to: { x: 66, y: 68 },
+              screenAlign: 'sideline',
+              parallel: true,
+            },
             {
               kind: 'dribble',
               fromPlayer: 1,
@@ -701,7 +756,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               to: { x: 40, y: 40 },
             },
           ],
-          caption: '4 sets the first drag; 5 trails with the second screen.',
+          caption: '4 and 5 set vertical drag screens — 1 turns the corner off both.',
         }
       ];
     case 'downScreen':
@@ -771,13 +826,13 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 5,
               to: { x: 48, y: 16 },
               screenAlign: 'sideline',
+              parallel: true,
             },
             // 5 uses it on a right angle toward half court into the right block
             {
               kind: 'move',
               fromPlayer: 5,
               style: 'arc',
-              parallel: true,
               via: [
                 { x: 48, y: 28 },
                 { x: 58, y: 24 },
@@ -785,7 +840,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               to: { x: 62, y: 16 },
             },
           ],
-          caption: '1 crosses for 5 — 5 cuts right-angled to the right block.',
+          caption: '1 sets a vertical cross screen for 5 — 5 cuts right-angled to the right block.',
         }
       ];
     case 'cyclone':
@@ -915,6 +970,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               forPlayer: 2,
               to: { x: 40, y: 18 },
               screenAlign: 'sideline',
+              parallel: true,
             },
             {
               kind: 'screen',
@@ -947,7 +1003,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               to: { x: 93, y: 42 },
             },
           ],
-          caption: 'Elbows screen together — 2 and 3 flare to opposite wings.',
+          caption: '4 and 5 set vertical screens together — 2 and 3 flare to opposite wings.',
         }
       ];
     case 'dive':
@@ -967,8 +1023,14 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               via: [{ x: 36, y: 28 }],
               to: { x: 38, y: 16 }, // left block
             },
+            // Continued: 1 hits 5
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 5,
+            },
           ],
-          caption: '5 dives from the left elbow to the left block.',
+          caption: '5 dives from the left elbow to the left block — 1 passes to 5.',
         }
       ];
     case 'doubleScreen':
@@ -1148,8 +1210,14 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               style: 'line',
               to: { x: 70, y: 64 }, // return to the right slot
             },
+            // Continued: 2 hits 1 after the recover
+            {
+              kind: 'pass',
+              fromPlayer: 2,
+              toPlayer: 1,
+            },
           ],
-          caption: '1 drifts into the foul-line gap, then recovers to the right slot.',
+          caption: '1 drifts into the foul-line gap, recovers to the right slot — 2 passes to 1.',
         },
       ];
     case 'duckIn':
@@ -1175,8 +1243,14 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               style: 'line',
               to: { x: 62, y: 24 }, // seal and pop just above the starting block
             },
+            // Continued: 1 hits 5
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 5,
+            },
           ],
-          caption: '5 ducks in toward the rim, then works back to the high post.',
+          caption: '5 ducks in toward the rim, works back to the high post — 1 passes to 5.',
         },
       ];
     case 'elevate':
@@ -1368,8 +1442,14 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               style: 'line',
               to: { x: 70, y: 64 }, // 1 fills the right slot
             },
+            // Continued: 1 hits 2 in the corner
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 2,
+            },
           ],
-          caption: '4 pins below — 2 fades off it to the corner as 1 slides over.',
+          caption: '4 pins below — 2 fades to the corner as 1 slides over, then 1 passes to 2.',
         },
       ];
     case 'fillCut':
@@ -1442,8 +1522,14 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               via: [{ x: 84, y: 58 }],
               to: { x: 93, y: 42 },
             },
+            // Continued: 1 hits 2 on the wing
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 2,
+            },
           ],
-          caption: '3 flare screens — 2 angles off it to the right wing.',
+          caption: '3 flare screens — 2 angles off it to the right wing, then 1 passes to 2.',
         },
       ];
     case 'flash':
@@ -1462,8 +1548,14 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               style: 'line',
               to: { x: 62, y: 40 }, // flash to the right elbow
             },
+            // Continued: 1 hits 4
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 4,
+            },
           ],
-          caption: '4 flashes hard from the left block to the right elbow.',
+          caption: '4 flashes hard from the left block to the right elbow — 1 passes to 4.',
         },
       ];
     case 'flat':
@@ -1606,8 +1698,14 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               via: [{ x: 52, y: 30 }],
               to: { x: 38, y: 16 },
             },
+            // Continued: 1 hits 4
+            {
+              kind: 'pass',
+              fromPlayer: 1,
+              toPlayer: 4,
+            },
           ],
-          caption: '2 flips into the screen above 4 — 4 curls off it to the left block.',
+          caption: '2 flips into the screen above 4 — 4 curls to the left block, then 1 passes to 4.',
         },
       ];
     case 'flipBallScreen':
@@ -1715,7 +1813,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
           actions: [
             // 3 & 4 step toward 2 to set the staggered screens
             { kind: 'move', fromPlayer: 4, style: 'line', to: { x: 40, y: 20 } },
-            { kind: 'move', fromPlayer: 3, style: 'line', to: { x: 34, y: 30 } },
+            { kind: 'move', fromPlayer: 3, style: 'line', to: { x: 34, y: 30 }, parallel: true },
             { kind: 'screen', fromPlayer: 4, forPlayer: 2, to: { x: 40, y: 20 } },
             { kind: 'screen', fromPlayer: 3, forPlayer: 2, to: { x: 34, y: 30 }, parallel: true },
             {
@@ -1731,7 +1829,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               to: { x: 16, y: 48 }, // left wing
             },
           ],
-          caption: '3 & 4 step in for the stagger — 2 curls to the left wing.',
+          caption: '3 & 4 step in together for the stagger — 2 curls to the left wing.',
         },
         {
           index: 1,

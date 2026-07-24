@@ -139,7 +139,7 @@ export default function LibraryScreen() {
               <Text style={styles.sectionCount}> · {section.data.length}</Text>
             </Text>
           )}
-          renderItem={({ item }) => <PlayRow play={item} hideDifficulty />}
+          renderItem={({ item }) => <PlayRow play={item} hideDifficulty category={category} />}
         />
       ) : (
         <FlatList
@@ -156,9 +156,26 @@ export default function LibraryScreen() {
   );
 }
 
-function PlayRow({ play, hideDifficulty = false }: { play: Play; hideDifficulty?: boolean }) {
+function PlayRow({
+  play,
+  hideDifficulty = false,
+  category,
+}: {
+  play: Play;
+  hideDifficulty?: boolean;
+  category?: string;
+}) {
   return (
-    <Pressable style={styles.row} onPress={() => router.push(`/play/${play.slug}`)}>
+    <Pressable
+      style={styles.row}
+      onPress={() =>
+        router.push(
+          category && category !== ALL
+            ? { pathname: '/play/[slug]', params: { slug: play.slug, category } }
+            : { pathname: '/play/[slug]', params: { slug: play.slug } },
+        )
+      }
+    >
       <View style={styles.indexBadge}>
         <Text style={styles.indexText}>{play.index}</Text>
       </View>

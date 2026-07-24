@@ -25,6 +25,11 @@ type Props = {
    * (Play/Replay). Defaults to true for spotlight/quiz.
    */
   autoPlay?: boolean;
+  /**
+   * full = leave every stroke on the board (whiteboard).
+   * current = only the active action wave stays visible.
+   */
+  pathDisplay?: 'full' | 'current';
 };
 
 type Pt = { x: number; y: number };
@@ -180,7 +185,23 @@ function buildTimeline(actions: DiagramAction[]): { startMs: number; endMs: numb
   for (let i = 0; i < actions.length; i += 1) {
     const action = actions[i];
     const duration = action.durationMs ?? ACTION_MS;
-    const startMs = action.parallel && i > 0 ? windows[i - 1].startMs : time;
+    let startMs = action.parallel && i > 0 ? windows[i - 1].startMs : time;
+
+    // Attach screens to that player's approach move so Current action shows the
+    // screen mark while they set (Cyclone-style), without catalog parallel flags.
+    if (action.kind === 'screen') {
+      for (let j = i - 1; j >= 0; j -= 1) {
+        const prev = actions[j];
+        if (
+          (prev.kind === 'move' || prev.kind === 'dribble') &&
+          prev.fromPlayer === action.fromPlayer
+        ) {
+          startMs = windows[j].startMs;
+          break;
+        }
+      }
+    }
+
     const endMs = startMs + duration;
     windows.push({ startMs, endMs });
 
@@ -188,6 +209,19 @@ function buildTimeline(actions: DiagramAction[]): { startMs: number; endMs: numb
     if (!nextIsParallel) {
       let groupStart = i;
       while (groupStart > 0 && actions[groupStart]?.parallel) groupStart -= 1;
+      // Include auto-attached screens in the approach group when closing timing.
+      if (action.kind === 'screen') {
+        for (let j = i - 1; j >= 0; j -= 1) {
+          const prev = actions[j];
+          if (
+            (prev.kind === 'move' || prev.kind === 'dribble') &&
+            prev.fromPlayer === action.fromPlayer
+          ) {
+            groupStart = Math.min(groupStart, j);
+            break;
+          }
+        }
+      }
       let maxEnd = 0;
       for (let j = groupStart; j <= i; j += 1) maxEnd = Math.max(maxEnd, windows[j].endMs);
       time = maxEnd + GAP_MS;
@@ -203,7 +237,29 @@ function totalDuration(actions: DiagramAction[]) {
   return windows[windows.length - 1].endMs + 200;
 }
 
-export function CourtCanvas({ frame, width, replayToken = 0, autoPlay = true }: Props) {
+/** Visible wave = actions that share the latest startMs that has begun. */
+function isCurrentWaveAction(
+  actionIndex: number,
+  elapsedMs: number,
+  timeline: { startMs: number; endMs: number }[],
+): boolean {
+  const window = timeline[actionIndex];
+  if (!window || elapsedMs < window.startMs) return false;
+
+  let currentStart = -1;
+  for (const w of timeline) {
+    if (elapsedMs >= w.startMs) currentStart = Math.max(currentStart, w.startMs);
+  }
+  return currentStart >= 0 && window.startMs === currentStart;
+}
+
+export function CourtCanvas({
+  frame,
+  width,
+  replayToken = 0,
+  autoPlay = true,
+  pathDisplay = 'full',
+}: Props) {
   const height = width * COURT_ASPECT;
   const [elapsedMs, setElapsedMs] = useState(0);
   const timeline = buildTimeline(frame.actions);
@@ -231,6 +287,30 @@ export function CourtCanvas({ frame, width, replayToken = 0, autoPlay = true }: 
     if (elapsedMs <= startMs) return 0;
     if (elapsedMs >= endMs) return 1;
     return easeInOut((elapsedMs - startMs) / (endMs - startMs));
+  }
+
+  function strokeVisible(index: number) {
+    const progress = actionProgress(index);
+    if (progress <= 0) return false;
+    if (pathDisplay === 'full') return true;
+
+    const action = frame.actions[index];
+    // Screens stay once set (Cyclone-style) until that player leaves the spot.
+    if (action?.kind === 'screen') {
+      for (let i = index + 1; i < frame.actions.length; i += 1) {
+        const later = frame.actions[i];
+        if (
+          (later.kind === 'move' || later.kind === 'dribble') &&
+          later.fromPlayer === action.fromPlayer &&
+          actionProgress(i) > 0
+        ) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    return isCurrentWaveAction(index, elapsedMs, timeline);
   }
 
   function playerPos(player: PlayerMarker): Pt {
@@ -315,6 +395,7 @@ export function CourtCanvas({ frame, width, replayToken = 0, autoPlay = true }: 
               width={width}
               height={height}
               progress={actionProgress(i)}
+              visible={strokeVisible(i)}
               fromPos={action.kind === 'pass' && passer ? playerPos(passer) : undefined}
               toPos={action.kind === 'pass' && receiver ? playerPos(receiver) : undefined}
             />
@@ -470,6 +551,7 @@ function ActionStroke({
   width,
   height,
   progress,
+  visible,
   fromPos,
   toPos,
 }: {
@@ -480,11 +562,12 @@ function ActionStroke({
   width: number;
   height: number;
   progress: number;
+  visible: boolean;
   fromPos?: Pt;
   toPos?: Pt;
 }) {
   const from = players.find((p) => p.id === action.fromPlayer);
-  if (!from) return null;
+  if (!from || !visible) return null;
 
   let start = fromPos ?? courtToPx(from, width, height, INSET);
   if (!fromPos) {

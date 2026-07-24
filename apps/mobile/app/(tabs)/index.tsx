@@ -111,9 +111,15 @@ export default function HomeScreen() {
               : 'Sign in to sync mastery across devices'
             : 'Offline mode — add Supabase keys to sync progress'}
         </Text>
-        <Link href="/auth" style={styles.accountLink}>
-          Account
-        </Link>
+        <View style={styles.accountLinks}>
+          <Link href="/settings" style={styles.accountLink}>
+            Settings
+          </Link>
+          <Text style={styles.accountSep}>·</Text>
+          <Link href="/auth" style={styles.accountLink}>
+            Account
+          </Link>
+        </View>
       </View>
     </ScrollView>
   );
@@ -204,5 +210,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   accountText: { fontFamily: 'DMSans_400Regular', color: colors.chalkMuted, fontSize: 13 },
+  accountLinks: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  accountSep: { fontFamily: 'DMSans_400Regular', color: colors.chalkMuted },
   accountLink: { fontFamily: 'DMSans_700Bold', color: colors.hardwoodSoft },
 });

@@ -169,7 +169,8 @@ export const PLAYS: Play[] = [
               "x": 38,
               "y": 64
             },
-            "screenAlign": "sideline"
+            "screenAlign": "sideline",
+            "parallel": true
           },
           {
             "kind": "screen",
@@ -224,9 +225,14 @@ export const PLAYS: Play[] = [
               "x": 62,
               "y": 16
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 5
           }
         ],
-        "caption": "4 screens for 1 as 2 screens for 5 — both attack off the screens together."
+        "caption": "4 and 2 set vertical screens together — 1 and 5 attack off them, then 1 passes to 5."
       }
     ]
   },
@@ -311,7 +317,24 @@ export const PLAYS: Play[] = [
               "x": 68,
               "y": 30
             },
-            "screenAlign": "baseline"
+            "screenAlign": "baseline",
+            "parallel": true
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 1,
+            "style": "arc",
+            "showArrow": false,
+            "via": [
+              {
+                "x": 66,
+                "y": 52
+              }
+            ],
+            "to": {
+              "x": 68,
+              "y": 40
+            }
           },
           {
             "kind": "move",
@@ -331,22 +354,6 @@ export const PLAYS: Play[] = [
             }
           },
           {
-            "kind": "move",
-            "fromPlayer": 1,
-            "style": "arc",
-            "showArrow": false,
-            "via": [
-              {
-                "x": 66,
-                "y": 52
-              }
-            ],
-            "to": {
-              "x": 68,
-              "y": 40
-            }
-          },
-          {
             "kind": "screen",
             "fromPlayer": 1,
             "forPlayer": 2,
@@ -354,7 +361,8 @@ export const PLAYS: Play[] = [
               "x": 68,
               "y": 40
             },
-            "screenAlign": "baseline"
+            "screenAlign": "baseline",
+            "parallel": true
           },
           {
             "kind": "move",
@@ -396,7 +404,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "5 downs for 2 — 1 bumps at the elbow as 2 flares to the top and 5 rolls."
+        "caption": "5 sets a horizontal screen for 2 — 1 sets a horizontal bump as 2 comes off, then 2 flares and 5 rolls."
       }
     ]
   },
@@ -485,13 +493,13 @@ export const PLAYS: Play[] = [
               "x": 50,
               "y": 58
             },
-            "screenAlign": "baseline"
+            "screenAlign": "baseline",
+            "parallel": true
           },
           {
             "kind": "move",
             "fromPlayer": 4,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 58,
@@ -512,7 +520,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "3 screens above 4 — 4 cuts angled right to the right block."
+        "caption": "3 sets a horizontal screen above 4 — 4 cuts angled right to the right block."
       }
     ]
   },
@@ -584,13 +592,13 @@ export const PLAYS: Play[] = [
               "x": 72,
               "y": 62
             },
-            "screenAlign": "baseline"
+            "screenAlign": "baseline",
+            "parallel": true
           },
           {
             "kind": "move",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 80,
@@ -634,13 +642,13 @@ export const PLAYS: Play[] = [
               "x": 84,
               "y": 44
             },
-            "screenAlign": "sideline"
+            "screenAlign": "sideline",
+            "parallel": true
           },
           {
             "kind": "dribble",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 76,
@@ -661,7 +669,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "3 downs for 1 to the block, then ballscreens for 2 into the middle."
+        "caption": "3 sets a horizontal screen for 1 to the block, then a vertical ball screen for 2 into the middle."
       }
     ]
   },
@@ -735,7 +743,8 @@ export const PLAYS: Play[] = [
               "x": 16,
               "y": 24
             },
-            "screenAlign": "baseline"
+            "screenAlign": "baseline",
+            "parallel": true
           },
           {
             "kind": "dribble",
@@ -771,9 +780,14 @@ export const PLAYS: Play[] = [
               "x": 20,
               "y": 42
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "5 pins for 2 — 1 and 2 meet on the left wing for the DHO."
+        "caption": "5 sets a horizontal pin for 2 — 1 and 2 meet on the left wing for the DHO, then 1 passes to 2."
       }
     ]
   },
@@ -853,7 +867,8 @@ export const PLAYS: Play[] = [
               "x": 30,
               "y": 52
             },
-            "screenAlign": "baseline"
+            "screenAlign": "baseline",
+            "parallel": true
           },
           {
             "kind": "pass",
@@ -907,7 +922,8 @@ export const PLAYS: Play[] = [
               "x": 62,
               "y": 64
             },
-            "screenAlign": "sideline"
+            "screenAlign": "sideline",
+            "parallel": true
           },
           {
             "kind": "move",
@@ -927,9 +943,14 @@ export const PLAYS: Play[] = [
               "x": 30,
               "y": 64
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 2,
+            "toPlayer": 1
           }
         ],
-        "caption": "5 screens for 4 to the block, then ballscreens 1 into the left slot."
+        "caption": "5 sets a horizontal screen for 4 to the block, then a vertical ball screen for 1 — 2 passes to 1."
       }
     ]
   },
@@ -1008,7 +1029,8 @@ export const PLAYS: Play[] = [
               "x": 50,
               "y": 74
             },
-            "screenAlign": "sideline"
+            "screenAlign": "sideline",
+            "parallel": true
           },
           {
             "kind": "dribble",
@@ -1080,9 +1102,14 @@ export const PLAYS: Play[] = [
               "x": 62,
               "y": 40
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "4 chops for 1, then dives — 2 fills the elbow as 4 clears the nail."
+        "caption": "4 sets a vertical chop screen for 1, then dives — 2 fills the elbow, then 1 passes to 2."
       }
     ]
   },
@@ -1176,9 +1203,14 @@ export const PLAYS: Play[] = [
               "x": 70,
               "y": 40
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 5
           }
         ],
-        "caption": "2 clears to the left corner as 5 slides to the right elbow."
+        "caption": "2 clears to the left corner as 5 slides to the right elbow — 1 passes to 5."
       }
     ]
   },
@@ -1237,13 +1269,13 @@ export const PLAYS: Play[] = [
               "x": 48,
               "y": 16
             },
-            "screenAlign": "sideline"
+            "screenAlign": "sideline",
+            "parallel": true
           },
           {
             "kind": "move",
             "fromPlayer": 5,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 48,
@@ -1260,7 +1292,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "1 crosses for 5 — 5 cuts right-angled to the right block."
+        "caption": "1 sets a vertical cross screen for 5 — 5 cuts right-angled to the right block."
       }
     ]
   },
@@ -1540,7 +1572,8 @@ export const PLAYS: Play[] = [
               "x": 40,
               "y": 18
             },
-            "screenAlign": "sideline"
+            "screenAlign": "sideline",
+            "parallel": true
           },
           {
             "kind": "screen",
@@ -1593,7 +1626,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "Elbows screen together — 2 and 3 flare to opposite wings."
+        "caption": "4 and 5 set vertical screens together — 2 and 3 flare to opposite wings."
       }
     ]
   },
@@ -1648,9 +1681,14 @@ export const PLAYS: Play[] = [
               "x": 38,
               "y": 16
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 5
           }
         ],
-        "caption": "5 dives from the left elbow to the left block."
+        "caption": "5 dives from the left elbow to the left block — 1 passes to 5."
       }
     ]
   },
@@ -1722,7 +1760,8 @@ export const PLAYS: Play[] = [
             "to": {
               "x": 74,
               "y": 72
-            }
+            },
+            "screenAlign": "sideline"
           },
           {
             "kind": "screen",
@@ -1732,6 +1771,7 @@ export const PLAYS: Play[] = [
               "x": 66,
               "y": 68
             },
+            "screenAlign": "sideline",
             "parallel": true
           },
           {
@@ -1763,7 +1803,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "4 sets the first drag; 5 trails with the second screen."
+        "caption": "4 and 5 set vertical drag screens — 1 turns the corner off both."
       }
     ]
   },
@@ -2264,9 +2304,14 @@ export const PLAYS: Play[] = [
               "x": 70,
               "y": 64
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 2,
+            "toPlayer": 1
           }
         ],
-        "caption": "1 drifts into the foul-line gap, then recovers to the right slot."
+        "caption": "1 drifts into the foul-line gap, recovers to the right slot — 2 passes to 1."
       }
     ]
   },
@@ -2324,9 +2369,14 @@ export const PLAYS: Play[] = [
               "x": 62,
               "y": 24
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 5
           }
         ],
-        "caption": "5 ducks in toward the rim, then works back to the high post."
+        "caption": "5 ducks in toward the rim, works back to the high post — 1 passes to 5."
       }
     ]
   },
@@ -2737,9 +2787,14 @@ export const PLAYS: Play[] = [
               "x": 70,
               "y": 64
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "4 pins below — 2 fades off it to the corner as 1 slides over."
+        "caption": "4 pins below — 2 fades to the corner as 1 slides over, then 1 passes to 2."
       }
     ]
   },
@@ -2908,9 +2963,14 @@ export const PLAYS: Play[] = [
               "x": 93,
               "y": 42
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "3 flare screens — 2 angles off it to the right wing."
+        "caption": "3 flare screens — 2 angles off it to the right wing, then 1 passes to 2."
       }
     ]
   },
@@ -2958,9 +3018,14 @@ export const PLAYS: Play[] = [
               "x": 62,
               "y": 40
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 4
           }
         ],
-        "caption": "4 flashes hard from the left block to the right elbow."
+        "caption": "4 flashes hard from the left block to the right elbow — 1 passes to 4."
       }
     ]
   },
@@ -3269,9 +3334,14 @@ export const PLAYS: Play[] = [
               "x": 38,
               "y": 16
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 4
           }
         ],
-        "caption": "2 flips into the screen above 4 — 4 curls off it to the left block."
+        "caption": "2 flips into the screen above 4 — 4 curls to the left block, then 1 passes to 4."
       }
     ]
   },
@@ -3545,7 +3615,8 @@ export const PLAYS: Play[] = [
             "to": {
               "x": 34,
               "y": 30
-            }
+            },
+            "parallel": true
           },
           {
             "kind": "screen",
@@ -3591,7 +3662,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "3 & 4 step in for the stagger — 2 curls to the left wing."
+        "caption": "3 & 4 step in together for the stagger — 2 curls to the left wing."
       },
       {
         "index": 1,
