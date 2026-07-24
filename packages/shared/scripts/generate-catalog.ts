@@ -122,6 +122,11 @@ type TemplateKind =
   | 'valpo'
   | 'veer'
   | 'weave'
+  | 'wheel'
+  | 'widePinDown'
+  | 'wingExchange'
+  | 'xCut'
+  | 'zaga'
   | 'zipper'
   | 'genericCut'
   | 'genericScreen'
@@ -6272,6 +6277,360 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
           caption: 'Weave DHOs both ways — 1/2 on the right, then 2/3 on the left.',
         },
       ];
+    case 'wheel':
+      return [
+        {
+          index: 0,
+          label: 'Wheel',
+          players: [
+            P(3, 4, 8), // left corner
+            P(4, 38, 40), // left elbow
+            P(1, 50, 68), // top of the 3
+            P(2, 93, 42, true), // right wing with the ball
+            P(5, 62, 16), // right block
+          ],
+          actions: [
+            // 4 and 5 move into screens together first
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              showArrow: false,
+              to: { x: 38, y: 58 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              parallel: true,
+              style: 'line',
+              showArrow: false,
+              to: { x: 54, y: 14 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 1,
+              to: { x: 38, y: 58 },
+              screenAlign: 'sideline',
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 3,
+              parallel: true,
+              to: { x: 54, y: 14 },
+              screenAlign: 'sideline',
+            },
+            // 1 wheels to the left wing above/left of 4
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 32, y: 68 },
+                { x: 20, y: 58 },
+              ],
+              to: { x: 8, y: 44 },
+            },
+            // 3 wheels to the right corner below 5
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 30, y: 6 },
+                { x: 64, y: 6 },
+              ],
+              to: { x: 96, y: 8 },
+            },
+            { kind: 'pass', fromPlayer: 2, toPlayer: 3 },
+            // 4 and 5 hold their screens — 1 and 2 wheel again, 3 fills
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 38, y: 58 },
+              screenAlign: 'sideline',
+              showArrow: false,
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 1,
+              parallel: true,
+              to: { x: 54, y: 14 },
+              screenAlign: 'sideline',
+              showArrow: false,
+            },
+            // 1 wheels to the right corner below 5
+            {
+              kind: 'move',
+              fromPlayer: 1,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 20, y: 20 },
+                { x: 40, y: 8 },
+                { x: 70, y: 6 },
+              ],
+              to: { x: 96, y: 8 },
+            },
+            // 2 wheels to the left wing left/above 4
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 70, y: 58 },
+                { x: 48, y: 68 },
+                { x: 28, y: 62 },
+              ],
+              to: { x: 8, y: 44 },
+            },
+            // 3 fills up to the right wing
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'line',
+              parallel: true,
+              to: { x: 93, y: 42 },
+            },
+          ],
+          caption: 'Screens hold — 1 and 2 wheel again as 3 fills the right wing.',
+        },
+      ];
+    case 'widePinDown':
+      return [
+        {
+          index: 0,
+          label: 'Wide Pin Down',
+          players: [
+            P(3, 4, 8), // left corner
+            P(4, 30, 64), // left slot
+            P(1, 70, 64, true), // right slot with the ball
+            P(5, 62, 16), // right block
+            P(2, 96, 8), // right corner
+          ],
+          actions: [
+            // 4 drops into a close horizontal pin for 3
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 16, y: 36 }],
+              to: { x: 10, y: 16 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 3,
+              to: { x: 10, y: 16 },
+              screenAlign: 'baseline',
+            },
+            // 3 comes to the left wing around/left of 4
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 4, y: 18 },
+                { x: 4, y: 32 },
+              ],
+              to: { x: 8, y: 44 },
+            },
+          ],
+          caption: '4 pins close for 3 — 3 comes left around to the left wing.',
+        },
+      ];
+    case 'wingExchange':
+      return [
+        {
+          index: 0,
+          label: 'Wing Exchange',
+          players: [
+            P(3, 8, 44), // left wing
+            P(2, 93, 42), // right wing
+            P(1, 50, 68, true), // top of the 3 with the ball
+            P(5, 38, 16), // left block
+            P(4, 62, 16), // right block
+          ],
+          actions: [
+            // 3 and 2 exchange wings, cutting below 4 and 5
+            {
+              kind: 'move',
+              fromPlayer: 3,
+              style: 'arc',
+              via: [
+                { x: 24, y: 10 },
+                { x: 50, y: 8 },
+                { x: 76, y: 10 },
+              ],
+              to: { x: 93, y: 42 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              parallel: true,
+              style: 'arc',
+              via: [
+                { x: 76, y: 10 },
+                { x: 50, y: 8 },
+                { x: 24, y: 10 },
+              ],
+              to: { x: 8, y: 44 },
+            },
+          ],
+          caption: '3 and 2 exchange wings — cutting below 4 and 5 on the blocks.',
+        },
+      ];
+    case 'xCut':
+      return [
+        {
+          index: 0,
+          label: 'X',
+          players: [
+            P(3, 8, 44), // left wing
+            P(1, 50, 68), // top of the 3
+            P(2, 93, 42, true), // right wing with the ball
+            P(5, 62, 40), // right elbow
+            P(4, 62, 16), // right block
+          ],
+          actions: [
+            { kind: 'pass', fromPlayer: 2, toPlayer: 1 },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 3 },
+            // 5 and 4 cross once 1 hits 3
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              parallel: true,
+              style: 'arc',
+              via: [{ x: 50, y: 28 }],
+              to: { x: 38, y: 16 },
+            },
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              parallel: true,
+              style: 'arc',
+              via: [{ x: 50, y: 28 }],
+              to: { x: 38, y: 40 },
+            },
+          ],
+          caption: 'Ball swings 2 to 1 to 3 — then 5 and 4 cut across in an X.',
+        },
+      ];
+    case 'zaga':
+      return [
+        {
+          index: 0,
+          label: 'Zaga',
+          players: [
+            P(2, 4, 8), // left corner
+            P(1, 8, 44, true), // left wing with the ball
+            P(4, 30, 64), // left slot
+            P(5, 38, 16), // left block
+            P(3, 96, 8), // right corner
+          ],
+          actions: [
+            // 4 drops left of 5 into a horizontal screen
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 28, y: 40 }],
+              to: { x: 26, y: 16 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 4,
+              forPlayer: 2,
+              to: { x: 26, y: 16 },
+              screenAlign: 'baseline',
+            },
+            // 2 goes below 4, then around/left up to the left slot
+            {
+              kind: 'move',
+              fromPlayer: 2,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 16, y: 6 },
+                { x: 22, y: 8 },
+                { x: 18, y: 28 },
+                { x: 22, y: 48 },
+              ],
+              to: { x: 30, y: 64 },
+            },
+            // 5 lifts to the top on a right angle
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 50, y: 16 },
+                { x: 50, y: 40 },
+              ],
+              to: { x: 50, y: 68 },
+            },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
+            // 4 clears to the left corner
+            {
+              kind: 'move',
+              fromPlayer: 4,
+              style: 'line',
+              to: { x: 4, y: 8 },
+            },
+            // 5 sets a screen for 2
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              showArrow: false,
+              via: [{ x: 44, y: 64 }],
+              to: { x: 42, y: 58 },
+            },
+            {
+              kind: 'screen',
+              fromPlayer: 5,
+              forPlayer: 2,
+              to: { x: 42, y: 58 },
+              screenAlign: 'sideline',
+            },
+            // 2 cuts to the right elbow around/right of 5
+            {
+              kind: 'dribble',
+              fromPlayer: 2,
+              style: 'arc',
+              parallel: true,
+              via: [
+                { x: 40, y: 68 },
+                { x: 52, y: 64 },
+                { x: 60, y: 52 },
+              ],
+              to: { x: 62, y: 40 },
+            },
+            // 5 rolls to the basket on a left angle
+            {
+              kind: 'move',
+              fromPlayer: 5,
+              style: 'arc',
+              via: [
+                { x: 34, y: 48 },
+                { x: 40, y: 28 },
+              ],
+              to: { x: 50, y: 18 },
+            },
+          ],
+          caption: '4 clears — 5 screens for 2 to the right elbow, then rolls to the rim.',
+        },
+      ];
     case 'zipper':
       return [
         {
@@ -6327,8 +6686,9 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
               ],
               to: { x: 70, y: 64 },
             },
+            { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
           ],
-          caption: '4 screens below 2 — 2 zips up into the right slot.',
+          caption: '4 screens below 2 — 2 zips up into the right slot and gets the ball.',
         },
       ];
     case 'genericCut':
@@ -6543,11 +6903,11 @@ const SEEDS: Seed[] = [
   { index: 100, name: 'Valpo', category: 'set', difficulty: 'advanced', definition: 'Valpo is a named set often associated with screening actions that free a cutter or shooter from stacked alignments.', tips: ['Know the counter cut if denied.'], tags: ['set'], template: 'valpo' },
   { index: 101, name: 'Veer', category: 'ball_screen', difficulty: 'intermediate', definition: 'A veer is when the screener slips or veers toward the rim or a new angle instead of finishing the original screen.', tips: ['Veer when the defender jumps the screen early.'], tags: ['pnr', 'slip'], template: 'veer' },
   { index: 102, name: 'Weave', aliases: ['Nova'], category: 'handoff', difficulty: 'intermediate', definition: 'Weave/Nova is continuous handoff action across the perimeter, probing for an open drive or three.', tips: ['Keep the weave tight and on schedule.'], tags: ['dho', 'weave'], template: 'weave' },
-  { index: 103, name: 'Wheel', category: 'cut', difficulty: 'intermediate', definition: 'A wheel is a continuous cutting path that wheels a player around screens toward the ball.', tips: ['Keep coming — wheel doesn’t stop early.'], tags: ['cut'], template: 'genericCut' },
-  { index: 104, name: 'Wide Pin Down', aliases: ['Wave'], category: 'screen', difficulty: 'intermediate', definition: 'A wide pin down (wave) is a pin-down set from a wider angle to free a shooter coming to the wing.', tips: ['Wide angle creates catch space.'], tags: ['pin-down'], template: 'downScreen' },
-  { index: 105, name: 'Wing Exchange', category: 'spacing', difficulty: 'intro', definition: 'A wing exchange swaps two perimeter players’ spots to relocate defenders and refresh spacing.', tips: ['Exchange with purpose — cut through, don’t stroll.'], tags: ['spacing'], template: 'genericSpacing' },
-  { index: 106, name: 'X', category: 'cut', difficulty: 'intermediate', definition: 'X action features crossing cuts that form an X pattern, often off a post or stack.', tips: ['Cross simultaneously for maximum confusion.'], tags: ['cut'], template: 'genericCut' },
-  { index: 107, name: 'Zaga', category: 'set', difficulty: 'advanced', definition: 'Zaga is a named set using layered screens and cuts to create a primary scoring window.', tips: ['Execute the first action to set up the second.'], tags: ['set'], template: 'genericSet' },
+  { index: 103, name: 'Wheel', category: 'cut', difficulty: 'intermediate', definition: 'A wheel is a continuous cutting path that wheels a player around screens toward the ball.', tips: ['Keep coming — wheel doesn’t stop early.'], tags: ['cut'], template: 'wheel' },
+  { index: 104, name: 'Wide Pin Down', aliases: ['Wave'], category: 'screen', difficulty: 'intermediate', definition: 'A wide pin down (wave) is a pin-down set from a wider angle to free a shooter coming to the wing.', tips: ['Wide angle creates catch space.'], tags: ['pin-down'], template: 'widePinDown' },
+  { index: 105, name: 'Wing Exchange', category: 'spacing', difficulty: 'intro', definition: 'A wing exchange swaps two perimeter players’ spots to relocate defenders and refresh spacing.', tips: ['Exchange with purpose — cut through, don’t stroll.'], tags: ['spacing'], template: 'wingExchange' },
+  { index: 106, name: 'X', category: 'cut', difficulty: 'intermediate', definition: 'X action features crossing cuts that form an X pattern, often off a post or stack.', tips: ['Cross simultaneously for maximum confusion.'], tags: ['cut'], template: 'xCut' },
+  { index: 107, name: 'Zaga', category: 'set', difficulty: 'advanced', definition: 'Zaga is a named set using layered screens and cuts to create a primary scoring window.', tips: ['Execute the first action to set up the second.'], tags: ['set'], template: 'zaga' },
   { index: 108, name: 'Zipper', category: 'cut', difficulty: 'intro', definition: 'A zipper cut sends a baseline player straight up the lane line (zipping up) to the slot or wing.', tips: ['Zipper hard — use the screener if present.'], tags: ['cut', 'entry'], template: 'zipper' },
 ];
 

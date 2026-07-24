@@ -13836,40 +13836,40 @@
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Wheel",
         "players": [
           {
-            "id": 1,
-            "x": 22,
-            "y": 45,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 78,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
             "id": 3,
-            "x": 50,
-            "y": 78,
+            "x": 4,
+            "y": 8,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 35,
-            "y": 22,
+            "x": 38,
+            "y": 40,
             "hasBall": false,
             "isDefense": false
           },
           {
+            "id": 1,
+            "x": 50,
+            "y": 68,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 2,
+            "x": 93,
+            "y": 42,
+            "hasBall": true,
+            "isDefense": false
+          },
+          {
             "id": 5,
-            "x": 65,
-            "y": 22,
+            "x": 62,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           }
@@ -13877,19 +13877,174 @@
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 4,
+            "style": "line",
+            "showArrow": false,
             "to": {
-              "x": 55,
-              "y": 20
+              "x": 38,
+              "y": 58
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 5,
+            "parallel": true,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 54,
+              "y": 14
+            }
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 4,
+            "forPlayer": 1,
+            "to": {
+              "x": 38,
+              "y": 58
+            },
+            "screenAlign": "sideline"
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 5,
+            "forPlayer": 3,
+            "parallel": true,
+            "to": {
+              "x": 54,
+              "y": 14
+            },
+            "screenAlign": "sideline"
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 1,
+            "style": "arc",
+            "parallel": true,
+            "via": [
+              {
+                "x": 32,
+                "y": 68
+              },
+              {
+                "x": 20,
+                "y": 58
+              }
+            ],
+            "to": {
+              "x": 8,
+              "y": 44
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 3,
+            "style": "arc",
+            "parallel": true,
+            "via": [
+              {
+                "x": 30,
+                "y": 6
+              },
+              {
+                "x": 64,
+                "y": 6
+              }
+            ],
+            "to": {
+              "x": 96,
+              "y": 8
             }
           },
           {
             "kind": "pass",
+            "fromPlayer": 2,
+            "toPlayer": 3
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 4,
+            "forPlayer": 2,
+            "to": {
+              "x": 38,
+              "y": 58
+            },
+            "screenAlign": "sideline",
+            "showArrow": false
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 5,
+            "forPlayer": 1,
+            "parallel": true,
+            "to": {
+              "x": 54,
+              "y": 14
+            },
+            "screenAlign": "sideline",
+            "showArrow": false
+          },
+          {
+            "kind": "move",
             "fromPlayer": 1,
-            "toPlayer": 2
+            "style": "arc",
+            "parallel": true,
+            "via": [
+              {
+                "x": 20,
+                "y": 20
+              },
+              {
+                "x": 40,
+                "y": 8
+              },
+              {
+                "x": 70,
+                "y": 6
+              }
+            ],
+            "to": {
+              "x": 96,
+              "y": 8
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 2,
+            "style": "arc",
+            "parallel": true,
+            "via": [
+              {
+                "x": 70,
+                "y": 58
+              },
+              {
+                "x": 48,
+                "y": 68
+              },
+              {
+                "x": 28,
+                "y": 62
+              }
+            ],
+            "to": {
+              "x": 8,
+              "y": 44
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 3,
+            "style": "line",
+            "parallel": true,
+            "to": {
+              "x": 93,
+              "y": 42
+            }
           }
         ],
-        "caption": "Wheel — watch spacing, timing, and the second action."
+        "caption": "Screens hold — 1 and 2 wheel again as 3 fills the right wing."
       }
     ]
   },
@@ -13913,55 +14068,40 @@
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
+        "label": "Wide Pin Down",
         "players": [
           {
-            "id": 1,
+            "id": 3,
+            "x": 4,
+            "y": 8,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 4,
             "x": 30,
+            "y": 64,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 1,
+            "x": 70,
             "y": 64,
             "hasBall": true,
             "isDefense": false
           },
           {
-            "id": 2,
-            "x": 93,
-            "y": 42,
+            "id": 5,
+            "x": 62,
+            "y": 16,
             "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 70,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 in the left slot — 3 ready to pin down for 2."
-      },
-      {
-        "index": 1,
-        "label": "Pin down",
-        "players": [
-          {
-            "id": 1,
-            "x": 30,
-            "y": 64,
-            "hasBall": true,
             "isDefense": false
           },
           {
             "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 70,
-            "y": 64,
+            "x": 96,
+            "y": 8,
             "hasBall": false,
             "isDefense": false
           }
@@ -13969,55 +14109,52 @@
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 3,
+            "fromPlayer": 4,
             "style": "arc",
             "showArrow": false,
             "via": [
               {
-                "x": 76,
-                "y": 52
+                "x": 16,
+                "y": 36
               }
             ],
             "to": {
-              "x": 82,
-              "y": 36
+              "x": 10,
+              "y": 16
             }
           },
           {
             "kind": "screen",
-            "fromPlayer": 3,
-            "forPlayer": 2,
+            "fromPlayer": 4,
+            "forPlayer": 3,
             "to": {
-              "x": 82,
-              "y": 36
+              "x": 10,
+              "y": 16
             },
             "screenAlign": "baseline"
           },
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 3,
             "style": "arc",
+            "parallel": true,
             "via": [
               {
-                "x": 90,
+                "x": 4,
+                "y": 18
+              },
+              {
+                "x": 4,
                 "y": 32
-              },
-              {
-                "x": 92,
-                "y": 44
-              },
-              {
-                "x": 84,
-                "y": 56
               }
             ],
             "to": {
-              "x": 70,
-              "y": 64
+              "x": 8,
+              "y": 44
             }
           }
         ],
-        "caption": "3 pins down — 2 sets up the cut and wraps to the right slot."
+        "caption": "4 pins close for 3 — 3 comes left around to the left wing."
       }
     ]
   },
@@ -14039,40 +14176,40 @@
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Wing Exchange",
         "players": [
           {
-            "id": 1,
-            "x": 50,
-            "y": 70,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 85,
-            "y": 40,
+            "id": 3,
+            "x": 8,
+            "y": 44,
             "hasBall": false,
             "isDefense": false
           },
           {
-            "id": 3,
-            "x": 15,
-            "y": 40,
+            "id": 2,
+            "x": 93,
+            "y": 42,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 1,
+            "x": 50,
+            "y": 68,
+            "hasBall": true,
+            "isDefense": false
+          },
+          {
+            "id": 5,
+            "x": 38,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 72,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 28,
-            "y": 22,
+            "x": 62,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           }
@@ -14080,22 +14217,53 @@
         "actions": [
           {
             "kind": "move",
-            "fromPlayer": 2,
+            "fromPlayer": 3,
+            "style": "arc",
+            "via": [
+              {
+                "x": 24,
+                "y": 10
+              },
+              {
+                "x": 50,
+                "y": 8
+              },
+              {
+                "x": 76,
+                "y": 10
+              }
+            ],
             "to": {
-              "x": 88,
-              "y": 28
+              "x": 93,
+              "y": 42
             }
           },
           {
             "kind": "move",
-            "fromPlayer": 3,
+            "fromPlayer": 2,
+            "parallel": true,
+            "style": "arc",
+            "via": [
+              {
+                "x": 76,
+                "y": 10
+              },
+              {
+                "x": 50,
+                "y": 8
+              },
+              {
+                "x": 24,
+                "y": 10
+              }
+            ],
             "to": {
-              "x": 12,
-              "y": 28
+              "x": 8,
+              "y": 44
             }
           }
         ],
-        "caption": "Wing Exchange — watch spacing, timing, and the second action."
+        "caption": "3 and 2 exchange wings — cutting below 4 and 5 on the blocks."
       }
     ]
   },
@@ -14117,60 +14285,89 @@
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "X",
         "players": [
           {
-            "id": 1,
-            "x": 22,
-            "y": 45,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 78,
-            "y": 42,
+            "id": 3,
+            "x": 8,
+            "y": 44,
             "hasBall": false,
             "isDefense": false
           },
           {
-            "id": 3,
+            "id": 1,
             "x": 50,
-            "y": 78,
+            "y": 68,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 2,
+            "x": 93,
+            "y": 42,
+            "hasBall": true,
+            "isDefense": false
+          },
+          {
+            "id": 5,
+            "x": 62,
+            "y": 40,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 4,
-            "x": 35,
-            "y": 22,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 65,
-            "y": 22,
+            "x": 62,
+            "y": 16,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
-            "kind": "move",
+            "kind": "pass",
             "fromPlayer": 2,
-            "to": {
-              "x": 55,
-              "y": 20
-            }
+            "toPlayer": 1
           },
           {
             "kind": "pass",
             "fromPlayer": 1,
-            "toPlayer": 2
+            "toPlayer": 3
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 5,
+            "parallel": true,
+            "style": "arc",
+            "via": [
+              {
+                "x": 50,
+                "y": 28
+              }
+            ],
+            "to": {
+              "x": 38,
+              "y": 16
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 4,
+            "parallel": true,
+            "style": "arc",
+            "via": [
+              {
+                "x": 50,
+                "y": 28
+              }
+            ],
+            "to": {
+              "x": 38,
+              "y": 40
+            }
           }
         ],
-        "caption": "X — watch spacing, timing, and the second action."
+        "caption": "Ball swings 2 to 1 to 3 — then 5 and 4 cut across in an X."
       }
     ]
   },
@@ -14192,77 +14389,204 @@
     "frames": [
       {
         "index": 0,
-        "label": "Action",
+        "label": "Zaga",
         "players": [
           {
+            "id": 2,
+            "x": 4,
+            "y": 8,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
             "id": 1,
-            "x": 50,
-            "y": 75,
+            "x": 8,
+            "y": 44,
             "hasBall": true,
             "isDefense": false
           },
           {
-            "id": 2,
-            "x": 80,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 20,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
             "id": 4,
-            "x": 60,
-            "y": 55,
+            "x": 30,
+            "y": 64,
             "hasBall": false,
             "isDefense": false
           },
           {
             "id": 5,
-            "x": 40,
-            "y": 22,
+            "x": 38,
+            "y": 16,
+            "hasBall": false,
+            "isDefense": false
+          },
+          {
+            "id": 3,
+            "x": 96,
+            "y": 8,
             "hasBall": false,
             "isDefense": false
           }
         ],
         "actions": [
           {
-            "kind": "screen",
+            "kind": "move",
             "fromPlayer": 4,
-            "forPlayer": 1,
+            "style": "arc",
+            "showArrow": false,
+            "via": [
+              {
+                "x": 28,
+                "y": 40
+              }
+            ],
             "to": {
-              "x": 52,
-              "y": 62
+              "x": 26,
+              "y": 16
             }
           },
           {
-            "kind": "dribble",
-            "fromPlayer": 1,
+            "kind": "screen",
+            "fromPlayer": 4,
+            "forPlayer": 2,
             "to": {
-              "x": 62,
-              "y": 55
+              "x": 26,
+              "y": 16
+            },
+            "screenAlign": "baseline"
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 2,
+            "style": "arc",
+            "parallel": true,
+            "via": [
+              {
+                "x": 16,
+                "y": 6
+              },
+              {
+                "x": 22,
+                "y": 8
+              },
+              {
+                "x": 18,
+                "y": 28
+              },
+              {
+                "x": 22,
+                "y": 48
+              }
+            ],
+            "to": {
+              "x": 30,
+              "y": 64
             }
           },
           {
             "kind": "move",
             "fromPlayer": 5,
+            "style": "arc",
+            "parallel": true,
+            "via": [
+              {
+                "x": 50,
+                "y": 16
+              },
+              {
+                "x": 50,
+                "y": 40
+              }
+            ],
             "to": {
-              "x": 55,
-              "y": 18
+              "x": 50,
+              "y": 68
             }
           },
           {
             "kind": "pass",
             "fromPlayer": 1,
-            "toPlayer": 5
+            "toPlayer": 2
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 4,
+            "style": "line",
+            "to": {
+              "x": 4,
+              "y": 8
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 5,
+            "style": "arc",
+            "showArrow": false,
+            "via": [
+              {
+                "x": 44,
+                "y": 64
+              }
+            ],
+            "to": {
+              "x": 42,
+              "y": 58
+            }
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 5,
+            "forPlayer": 2,
+            "to": {
+              "x": 42,
+              "y": 58
+            },
+            "screenAlign": "sideline"
+          },
+          {
+            "kind": "dribble",
+            "fromPlayer": 2,
+            "style": "arc",
+            "parallel": true,
+            "via": [
+              {
+                "x": 40,
+                "y": 68
+              },
+              {
+                "x": 52,
+                "y": 64
+              },
+              {
+                "x": 60,
+                "y": 52
+              }
+            ],
+            "to": {
+              "x": 62,
+              "y": 40
+            }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 5,
+            "style": "arc",
+            "via": [
+              {
+                "x": 34,
+                "y": 48
+              },
+              {
+                "x": 40,
+                "y": 28
+              }
+            ],
+            "to": {
+              "x": 50,
+              "y": 18
+            }
           }
         ],
-        "caption": "Zaga — watch spacing, timing, and the second action."
+        "caption": "4 clears — 5 screens for 2 to the right elbow, then rolls to the rim."
       }
     ]
   },
@@ -14416,9 +14740,14 @@
               "x": 70,
               "y": 64
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "4 screens below 2 — 2 zips up into the right slot."
+        "caption": "4 screens below 2 — 2 zips up into the right slot and gets the ball."
       }
     ]
   }
