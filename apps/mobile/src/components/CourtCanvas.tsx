@@ -20,6 +20,11 @@ type Props = {
   width: number;
   /** Increment to restart the animation sequence. */
   replayToken?: number;
+  /**
+   * When false, stay frozen on initial positions until replayToken is bumped
+   * (Play/Replay). Defaults to true for spotlight/quiz.
+   */
+  autoPlay?: boolean;
 };
 
 type Pt = { x: number; y: number };
@@ -198,7 +203,7 @@ function totalDuration(actions: DiagramAction[]) {
   return windows[windows.length - 1].endMs + 200;
 }
 
-export function CourtCanvas({ frame, width, replayToken = 0 }: Props) {
+export function CourtCanvas({ frame, width, replayToken = 0, autoPlay = true }: Props) {
   const height = width * COURT_ASPECT;
   const [elapsedMs, setElapsedMs] = useState(0);
   const timeline = buildTimeline(frame.actions);
@@ -206,6 +211,8 @@ export function CourtCanvas({ frame, width, replayToken = 0 }: Props) {
 
   useEffect(() => {
     setElapsedMs(0);
+    if (!autoPlay && replayToken === 0) return;
+
     let raf = 0;
     const started = performance.now();
     const tick = (now: number) => {
@@ -215,7 +222,7 @@ export function CourtCanvas({ frame, width, replayToken = 0 }: Props) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [frame, width, replayToken, totalMs]);
+  }, [frame, width, replayToken, totalMs, autoPlay]);
 
   function actionProgress(index: number) {
     const window = timeline[index];

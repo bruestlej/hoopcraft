@@ -1,5 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { PLAYS, buildQuizRound, getPlayBySlug, searchPlays, type Play } from '@hoopcraft/shared';
+import {
+  PLAYS,
+  buildQuizRound,
+  getPlayBySlug,
+  searchPlays,
+  type Play,
+  type QuizRoundOptions,
+} from '@hoopcraft/shared';
 import { loadLocalProgress, upsertLocalProgress } from './localProgress';
 import { isSupabaseConfigured, supabase } from './supabase';
 
@@ -54,22 +61,23 @@ export function usePlay(slug: string) {
   });
 }
 
-export function useQuizRound(count = 8) {
-  return useQuery({
-    queryKey: ['quiz-round', count],
-    queryFn: async () => {
-      try {
-        const res = await fetch(`${API_URL}/quiz/round?count=${count}`);
-        if (res.ok) {
-          const json = await res.json();
-          return json.questions;
-        }
-      } catch {
-        // offline
-      }
-      return buildQuizRound(count);
-    },
-  });
+export async function fetchQuizRound(options: QuizRoundOptions) {
+  try {
+    const params = new URLSearchParams();
+    params.set('count', String(options.count ?? 8));
+    if (options.categories?.length) params.set('categories', options.categories.join(','));
+    if (options.difficulty && options.difficulty !== 'all') {
+      params.set('difficulty', options.difficulty);
+    }
+    const res = await fetch(`${API_URL}/quiz/round?${params.toString()}`);
+    if (res.ok) {
+      const json = await res.json();
+      if (Array.isArray(json.questions)) return json.questions;
+    }
+  } catch {
+    // offline
+  }
+  return buildQuizRound(options);
 }
 
 export function useSubmitQuiz() {

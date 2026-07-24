@@ -26,11 +26,13 @@ export default function PlayDetailScreen() {
   }, [play?.id]);
 
   useEffect(() => {
-    setReplayToken((t) => t + 1);
-  }, [frameIndex]);
+    setFrameIndex(0);
+    setReplayToken(0);
+  }, [slug]);
 
   const frame = play?.frames[frameIndex];
   const courtWidth = Math.min(width - 24, 640);
+  const playLabel = replayToken === 0 ? 'Play' : 'Replay';
 
   const tip = useMemo(() => play?.coachingTips?.[0], [play]);
 
@@ -40,6 +42,11 @@ export default function PlayDetailScreen() {
         <Text style={styles.muted}>{isLoading ? 'Loading play…' : 'Play not found'}</Text>
       </View>
     );
+  }
+
+  function goToFrame(next: number) {
+    setFrameIndex(next);
+    setReplayToken(0);
   }
 
   return (
@@ -52,22 +59,22 @@ export default function PlayDetailScreen() {
         <Text style={styles.aliases}>Also called: {play.aliases.join(', ')}</Text>
       ) : null}
 
-      <CourtCanvas frame={frame} width={courtWidth} replayToken={replayToken} />
+      <CourtCanvas frame={frame} width={courtWidth} replayToken={replayToken} autoPlay={false} />
 
       <View style={styles.controls}>
         <Pressable
           style={styles.ctrlBtn}
-          onPress={() => setFrameIndex((i) => Math.max(0, i - 1))}
+          onPress={() => goToFrame(Math.max(0, frameIndex - 1))}
           disabled={frameIndex === 0}
         >
           <Text style={styles.ctrlText}>Prev</Text>
         </Pressable>
         <Pressable style={styles.ctrlBtn} onPress={() => setReplayToken((t) => t + 1)}>
-          <Text style={styles.ctrlText}>Replay</Text>
+          <Text style={styles.ctrlText}>{playLabel}</Text>
         </Pressable>
         <Pressable
           style={styles.ctrlBtn}
-          onPress={() => setFrameIndex((i) => Math.min(play.frames.length - 1, i + 1))}
+          onPress={() => goToFrame(Math.min(play.frames.length - 1, frameIndex + 1))}
           disabled={frameIndex >= play.frames.length - 1}
         >
           <Text style={styles.ctrlText}>Next</Text>

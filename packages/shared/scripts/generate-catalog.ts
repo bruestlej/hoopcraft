@@ -150,14 +150,6 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
       return [
         {
           index: 0,
-          label: 'Setup',
-          // Deep left corner 3 (outside the arc, near baseline + sideline)
-          players: [P(1, 3, 7, false), P(11, 18, 18, false, true)],
-          actions: [],
-          caption: 'Left corner — denied. Prepare the V-cut.',
-        },
-        {
-          index: 1,
           label: 'V-cut → back cut',
           players: [P(1, 3, 7, false), P(11, 18, 18, false, true)],
           actions: [
@@ -169,25 +161,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             { kind: 'move', fromPlayer: 1, to: { x: 48, y: 11 } },
           ],
           caption: 'V-cut to the wing, wait for the follow, then cut behind to the rim.',
-        },
+        }
       ];
     case 'bulldog':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 30, 64, true), // left slot with the ball
-            P(2, 93, 42), // right wing
-            P(3, 8, 44), // left wing
-            P(4, 70, 64), // right slot
-            P(5, 38, 16), // left block
-          ],
-          actions: [],
-          caption: '1 in the left slot — 4 and 2 ready to screen.',
-        },
-        {
-          index: 1,
           label: 'Bulldog',
           players: [
             P(1, 30, 64, true),
@@ -256,25 +235,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '4 screens for 1 as 2 screens for 5 — both attack off the screens together.',
-        },
+        }
       ];
     case 'bump':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 70, 64), // right slot
-            P(2, 93, 42), // right wing
-            P(3, 8, 44, true), // left wing with the ball
-            P(4, 96, 8), // right corner
-            P(5, 62, 16), // right block — will down screen in the right mid post
-          ],
-          actions: [],
-          caption: '3 holds on the left wing — 2 ready to come off the bump.',
-        },
-        {
-          index: 1,
           label: 'Bump',
           players: [
             P(1, 70, 64),
@@ -348,25 +314,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '5 downs for 2 — 1 bumps at the elbow as 2 flares to the top and 5 rolls.',
-        },
+        }
       ];
     case 'carolina':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 6, 52, true), // deep left wing with the ball
-            P(2, 4, 8), // left corner
-            P(3, 96, 8), // right corner
-            P(4, 50, 68), // top of the 3
-            P(5, 38, 16), // left block
-          ],
-          actions: [],
-          caption: '1 deep on the left wing — 4 at the top of the 3.',
-        },
-        {
-          index: 1,
           label: 'Carolina',
           players: [
             P(1, 6, 52, true),
@@ -410,23 +363,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '3 screens above 4 — 4 cuts angled right to the right block.',
-        },
+        }
       ];
     case 'celtic':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 72, 74), // deep right slot
-            P(2, 93, 42, true), // right wing with the ball
-            P(3, 62, 16), // right block
-          ],
-          actions: [],
-          caption: '2 on the right wing — 1 deep in the right slot, 3 on the right block.',
-        },
-        {
-          index: 1,
           label: 'Celtic',
           players: [
             P(1, 72, 74),
@@ -494,23 +436,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '3 downs for 1 to the block, then ballscreens for 2 into the middle.',
-        },
+        }
       ];
     case 'chicago':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 50, 68, true), // top of the 3 with the ball
-            P(2, 6, 18), // high left corner
-            P(5, 34, 40), // left elbow
-          ],
-          actions: [],
-          caption: '1 at the top — 2 in the high left corner, 5 ready to pin.',
-        },
-        {
-          index: 1,
           label: 'Chicago',
           players: [
             P(1, 50, 68, true),
@@ -555,25 +486,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '5 pins for 2 — 1 and 2 meet on the left wing for the DHO.',
-        },
+        }
       ];
     case 'chin':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 70, 64, true), // right slot with the ball
-            P(2, 93, 42), // right wing
-            P(3, 8, 44), // left wing
-            P(4, 30, 64), // left slot
-            P(5, 50, 40), // middle of the free throw line
-          ],
-          actions: [],
-          caption: '1 in the right slot — 5 at the nail, 4 in the left slot.',
-        },
-        {
-          index: 1,
           label: 'Chin',
           players: [
             P(1, 70, 64, true),
@@ -641,25 +559,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '5 screens for 4 to the block, then ballscreens 1 into the left slot.',
-        },
+        }
       ];
     case 'chop':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 58, 74, true), // deeper and left of the right slot
-            P(2, 93, 42), // right wing
-            P(3, 4, 8), // left corner
-            P(4, 30, 64), // left slot
-            P(5, 62, 16), // right block
-          ],
-          actions: [],
-          caption: '1 deep left of the right slot — 4 ready to chop across.',
-        },
-        {
-          index: 1,
           label: 'Chop',
           players: [
             P(1, 58, 74, true),
@@ -725,25 +630,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '4 chops for 1, then dives — 2 fills the elbow as 4 clears the nail.',
-        },
+        }
       ];
     case 'clear':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 70, 64, true), // right slot
-            P(2, 93, 42), // right wing
-            P(3, 8, 44), // left wing
-            P(4, 30, 64), // left slot
-            P(5, 50, 40), // middle of the free throw line
-          ],
-          actions: [],
-          caption: 'Clear the side — 2 and 5 ready to relocate.',
-        },
-        {
-          index: 1,
           label: 'Clear',
           players: [
             P(1, 70, 64, true),
@@ -775,23 +667,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '2 clears to the left corner as 5 slides to the right elbow.',
-        },
+        }
       ];
     case 'doubleDrag':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 82, 78, true), // high right wing, above the 3
-            P(4, 52, 68), // centered, just above the arc
-            P(5, 40, 68), // centered, just above the arc
-          ],
-          actions: [],
-          caption: '1 brings it up the high wing — 4 and 5 trail for the double drag.',
-        },
-        {
-          index: 1,
           label: 'Double drag',
           players: [
             P(1, 82, 78, true),
@@ -821,23 +702,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '4 sets the first drag; 5 trails with the second screen.',
-        },
+        }
       ];
     case 'downScreen':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 30, 64, true), // left slot with the ball
-            P(2, 93, 42), // right wing
-            P(3, 70, 64), // right slot
-          ],
-          actions: [],
-          caption: '1 in the left slot — 3 ready to pin down for 2.',
-        },
-        {
-          index: 1,
           label: 'Pin down',
           players: [
             P(1, 30, 64, true),
@@ -875,22 +745,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '3 pins down — 2 sets up the cut and wraps to the right slot.',
-        },
+        }
       ];
     case 'crossScreen':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 62, 16), // right block
-            P(5, 38, 16), // left block
-          ],
-          actions: [],
-          caption: '5 on the left block — 1 on the right block.',
-        },
-        {
-          index: 1,
           label: 'Cross screen',
           players: [
             P(1, 62, 16),
@@ -926,25 +786,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '1 crosses for 5 — 5 cuts right-angled to the right block.',
-        },
+        }
       ];
     case 'cyclone':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 50, 68, true), // top of the 3 with the ball
-            P(2, 93, 42), // right wing
-            P(3, 4, 8), // left corner
-            P(4, 38, 16), // left block
-            P(5, 34, 40), // left elbow
-          ],
-          actions: [],
-          caption: '1 at the top — corners and post ready to cyclone.',
-        },
-        {
-          index: 1,
           label: 'Cyclone',
           players: [
             P(1, 50, 68, true),
@@ -1031,25 +878,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: 'Corners swap, 4 screens, 5 downs — 4 flares to the top as 1 clears left.',
-        },
+        }
       ];
     case 'diamond':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 50, 80, true), // deep top of the 3 with the ball
-            P(2, 50, 18), // below the basket, stepped toward half court
-            P(3, 50, 50), // top of the key
-            P(4, 66, 40), // right elbow
-            P(5, 34, 40), // left elbow
-          ],
-          actions: [],
-          caption: 'Diamond set — elbows and nail ready to screen.',
-        },
-        {
-          index: 1,
           label: 'Diamond',
           players: [
             P(1, 50, 80, true),
@@ -1114,22 +948,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: 'Elbows screen together — 2 and 3 flare to opposite wings.',
-        },
+        }
       ];
     case 'dive':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 8, 44, true), // left wing with the ball
-            P(5, 34, 40), // left elbow
-          ],
-          actions: [],
-          caption: '1 holds on the left wing — 5 starts at the left elbow.',
-        },
-        {
-          index: 1,
           label: 'Dive',
           players: [
             P(1, 8, 44, true),
@@ -1145,25 +969,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '5 dives from the left elbow to the left block.',
-        },
+        }
       ];
     case 'doubleScreen':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 50, 68, true), // top of the 3 with the ball
-            P(2, 50, 10), // under the basket
-            P(3, 96, 8), // right corner
-            P(4, 30, 24), // upper-left of 5
-            P(5, 40, 30), // left mid-post
-          ],
-          actions: [],
-          caption: '2 starts under the basket — 4 and 5 prepare the double screen.',
-        },
-        {
-          index: 1,
           label: 'Double screen',
           players: [
             P(1, 50, 68, true),
@@ -1217,22 +1028,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '4 and 5 screen together — 2 curls baseline-side to the left wing.',
-        },
+        }
       ];
     case 'drag':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 72, 76, true), // deep right slot with the ball
-            P(4, 28, 76), // deep left slot
-          ],
-          actions: [],
-          caption: '1 brings it up the right slot — 4 trails on the left.',
-        },
-        {
-          index: 1,
           label: 'Drag',
           players: [
             P(1, 72, 76, true),
@@ -1272,7 +1073,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '4 drags into the screen — 1 snakes over the top to the point.',
-        },
+        }
       ];
     case 'dho':
       return [
@@ -1903,19 +1704,6 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 50, 78, true), // stays at the top with the ball
-            P(2, 50, 14), // baseline runner under the rim
-            P(3, 24, 40), // start wide — will step in for the stagger
-            P(4, 30, 28),
-            P(5, 66, 28), // single screen (right)
-          ],
-          actions: [],
-          caption: '1 holds at the top — 2 reads double (3/4) or single (5).',
-        },
-        {
-          index: 1,
           label: 'Double → left wing',
           players: [
             P(1, 50, 78, true),
@@ -1946,7 +1734,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
           caption: '3 & 4 step in for the stagger — 2 curls to the left wing.',
         },
         {
-          index: 2,
+          index: 1,
           label: 'Single → right wing',
           players: [
             P(1, 50, 78, true),
@@ -1973,7 +1761,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '5 steps in for the screen — 2 curls to the right wing.',
-        },
+        }
       ];
     case 'gaggle':
       return [
@@ -3174,19 +2962,6 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 18, 48, true), // left wing with the ball
-            P(2, 93, 42), // right wing, FT line extended, just outside the 3
-            P(3, 96, 8), // right corner, further out
-            P(4, 70, 64), // right slot, a bit closer
-            P(5, 38, 16), // left block
-          ],
-          actions: [],
-          caption: '1 on the left wing — 5 starts on the left block.',
-        },
-        {
-          index: 1,
           label: 'Pick & roll',
           players: [
             P(1, 18, 48, true),
@@ -3240,25 +3015,12 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '5 curves into a sideline-parallel screen — 1 clears it, then 5 rolls.',
-        },
+        }
       ];
     case 'pickPop':
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 18, 48, true), // left wing with the ball
-            P(2, 93, 42), // right wing, FT line extended, just outside the 3
-            P(3, 96, 8), // right corner, further out
-            P(4, 70, 64), // right slot, a bit closer
-            P(5, 38, 16), // left block
-          ],
-          actions: [],
-          caption: '1 on the left wing — 5 starts on the left block.',
-        },
-        {
-          index: 1,
           label: 'Pick & pop',
           players: [
             P(1, 18, 48, true),
@@ -3309,7 +3071,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: 'Same ball-screen action — 5 pops to the left low wing instead of rolling.',
-        },
+        }
       ];
     case 'pinchPost':
       return [
@@ -5983,19 +5745,6 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 38, 16), // left block — back screener
-            P(2, 8, 44, true), // left wing, a step behind the 3
-            P(3, 93, 42), // right wing
-            P(4, 70, 64), // right slot
-            P(5, 34, 40), // left elbow
-          ],
-          actions: [],
-          caption: '2 on the left wing — 5 at the left elbow, 1 on the left block.',
-        },
-        {
-          index: 1,
           label: 'Spain PNR',
           players: [
             P(1, 38, 16),
@@ -6064,7 +5813,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             },
           ],
           caption: '5 screens for 2 — as 2 clears, 1 back-screens and 5 rolls left of 1.',
-        },
+        }
       ];
     case 'ucla':
       return [
@@ -6635,19 +6384,6 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
       return [
         {
           index: 0,
-          label: 'Setup',
-          players: [
-            P(1, 93, 42, true), // right wing with the ball
-            P(2, 62, 16), // right block
-            P(3, 8, 44), // left wing
-            P(4, 60, 70), // a couple steps right of the top of the key, behind the 3
-            P(5, 38, 16), // left block
-          ],
-          actions: [],
-          caption: '2 on the right block — 4 starts right of the top of the key.',
-        },
-        {
-          index: 1,
           label: 'Zipper',
           players: [
             P(1, 93, 42, true),
@@ -6689,7 +6425,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
             { kind: 'pass', fromPlayer: 1, toPlayer: 2 },
           ],
           caption: '4 screens below 2 — 2 zips up into the right slot and gets the ball.',
-        },
+        }
       ];
     case 'genericCut':
       return genericFrames(name, [
@@ -6938,7 +6674,7 @@ const tsPath = join(outDir, 'catalog.ts');
 writeFileSync(jsonPath, JSON.stringify(plays, null, 2));
 writeFileSync(
   tsPath,
-  `import type { Play } from './types';\n\nexport const PLAYS: Play[] = ${JSON.stringify(plays, null, 2)} as Play[];\n\nexport const PLAY_COUNT = PLAYS.length;\n\nexport function getPlayBySlug(slug: string): Play | undefined {\n  return PLAYS.find((p) => p.slug === slug);\n}\n\nexport function getPlayById(id: string): Play | undefined {\n  return PLAYS.find((p) => p.id === id);\n}\n\nexport function searchPlays(query: string): Play[] {\n  const q = query.trim().toLowerCase();\n  if (!q) return PLAYS;\n  return PLAYS.filter((p) => {\n    const hay = [p.name, p.definition, ...p.aliases, ...p.tags].join(' ').toLowerCase();\n    return hay.includes(q);\n  });\n}\n`,
+  `import type { Play } from './types';\nimport { CATEGORY_LABELS } from './types';\n\nexport const PLAYS: Play[] = ${JSON.stringify(plays, null, 2)} as Play[];\n\nexport const PLAY_COUNT = PLAYS.length;\n\nexport function getPlayBySlug(slug: string): Play | undefined {\n  return PLAYS.find((p) => p.slug === slug);\n}\n\nexport function getPlayById(id: string): Play | undefined {\n  return PLAYS.find((p) => p.id === id);\n}\n\nexport function searchPlays(query: string): Play[] {\n  const q = query.trim().toLowerCase();\n  if (!q) return PLAYS;\n  return PLAYS.filter((p) => {\n    const hay = [\n      p.name,\n      p.definition,\n      p.difficulty,\n      p.category,\n      CATEGORY_LABELS[p.category],\n      ...p.aliases,\n      ...p.tags,\n    ]\n      .join(' ')\n      .toLowerCase();\n    return hay.includes(q);\n  });\n}\n`,
 );
 
 console.log(`Generated ${plays.length} plays → catalog.ts / catalog.json`);

@@ -4,7 +4,7 @@ loadEnv({ path: resolve(__dirname, '../../../.env') });
 loadEnv();
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
-import { PLAYS, PLAY_COUNT, buildQuizRound, getPlayById, searchPlays } from '@hoopcraft/shared';
+import { PLAYS, PLAY_COUNT, buildQuizRound, getPlayById, searchPlays, type PlayCategory } from '@hoopcraft/shared';
 import { z } from 'zod';
 import { getSupabaseAdmin, hasSupabase } from './supabase';
 import { verifyUser } from './auth';
@@ -42,8 +42,26 @@ async function main() {
   });
 
   app.get('/quiz/round', async (req) => {
-    const q = z.object({ count: z.coerce.number().min(3).max(20).default(8) }).parse(req.query);
-    return { questions: buildQuizRound(q.count) };
+    const q = z
+      .object({
+        count: z.coerce.number().min(1).max(20).default(8),
+        categories: z.string().optional(),
+        difficulty: z.enum(['intro', 'intermediate', 'advanced', 'all']).optional(),
+      })
+      .parse(req.query);
+    const categories = q.categories
+      ? (q.categories
+          .split(',')
+          .map((c) => c.trim())
+          .filter(Boolean) as PlayCategory[])
+      : undefined;
+    return {
+      questions: buildQuizRound({
+        count: q.count,
+        categories,
+        difficulty: q.difficulty,
+      }),
+    };
   });
 
   app.post('/quiz/submit', async (req, reply) => {

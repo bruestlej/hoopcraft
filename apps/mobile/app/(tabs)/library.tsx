@@ -1,29 +1,93 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   FlatList,
   Pressable,
+  ScrollView,
+  SectionList,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { CATEGORY_LABELS, type Play, type PlayCategory } from '@hoopcraft/shared';
+import {
+  CATEGORY_LABELS,
+  type Difficulty,
+  type Play,
+  type PlayCategory,
+} from '@hoopcraft/shared';
 import { usePlays } from '../../src/lib/api';
 import { colors, spacing } from '../../src/theme';
 
 const ALL = 'all';
 
+const DIFFICULTY_ORDER: Difficulty[] = ['intro', 'intermediate', 'advanced'];
+
+const DIFFICULTY_LABELS: Record<Difficulty, string> = {
+  intro: 'Intro',
+  intermediate: 'Intermediate',
+  advanced: 'Advanced',
+};
+
+type DifficultySection = {
+  title: string;
+  difficulty: Difficulty;
+  data: Play[];
+};
+
+function resolveCategoryParam(value: string | string[] | undefined): string {
+  const raw = Array.isArray(value) ? value[0] : value;
+  if (!raw || raw === ALL) return ALL;
+  return raw in CATEGORY_LABELS ? raw : ALL;
+}
+
 export default function LibraryScreen() {
-  const params = useLocalSearchParams<{ category?: string }>();
+  const params = useLocalSearchParams<{ category?: string | string[] }>();
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<string>(params.category ?? ALL);
+  const [category, setCategory] = useState<string>(() => resolveCategoryParam(params.category));
   const { data = [], isFetching } = usePlays(query, category === ALL ? undefined : category);
+
+  useEffect(() => {
+    if (params.category == null) return;
+    setCategory(resolveCategoryParam(params.category));
+    setQuery('');
+  }, [params.category]);
 
   const filters = useMemo(
     () => [ALL, ...(Object.keys(CATEGORY_LABELS) as PlayCategory[])],
     [],
   );
+
+  const curriculumMode = category !== ALL;
+
+  const allItems = useMemo(
+    () => [...data].sort((a, b) => a.index - b.index),
+    [data],
+  );
+
+  const sections = useMemo((): DifficultySection[] => {
+    if (!curriculumMode) return [];
+    return DIFFICULTY_ORDER.map((difficulty) => {
+      const plays = data
+        .filter((p) => p.difficulty === difficulty)
+        .sort((a, b) => a.name.localeCompare(b.name));
+      return {
+        title: DIFFICULTY_LABELS[difficulty],
+        difficulty,
+        data: plays,
+      };
+    }).filter((section) => section.data.length > 0);
+  }, [curriculumMode, data]);
+
+  const metaLabel = isFetching
+    ? 'Syncing…'
+    : curriculumMode && category in CATEGORY_LABELS
+      ? `${data.length} actions · ${CATEGORY_LABELS[category as PlayCategory]}`
+      : `${data.length} actions`;
+
+  const emptyMessage = query.trim()
+    ? `No actions match “${query.trim()}”.`
+    : 'No actions found.';
 
   return (
     <View style={styles.screen}>
@@ -38,42 +102,61 @@ export default function LibraryScreen() {
         />
       </View>
 
-      <FlatList
-        horizontal
-        data={filters}
-        keyExtractor={(item) => item}
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.filters}
-        renderItem={({ item }) => {
-          const active = category === item;
-          const label = item === ALL ? 'All' : CATEGORY_LABELS[item as PlayCategory];
-          return (
-            <Pressable
-              onPress={() => setCategory(item)}
-              style={[styles.filter, active && styles.filterActive]}
-            >
-              <Text style={[styles.filterText, active && styles.filterTextActive]}>{label}</Text>
-            </Pressable>
-          );
-        }}
-      />
+      <View style={styles.filtersWrap}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.filters}
+        >
+          {filters.map((item) => {
+            const active = category === item;
+            const label = item === ALL ? 'All' : CATEGORY_LABELS[item as PlayCategory];
+            return (
+              <Pressable
+                key={item}
+                onPress={() => setCategory(item)}
+                style={[styles.filter, active && styles.filterActive]}
+              >
+                <Text style={[styles.filterText, active && styles.filterTextActive]}>{label}</Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </View>
 
-      <FlatList
-        data={data}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.list}
-        ListHeaderComponent={
-          <Text style={styles.meta}>
-            {isFetching ? 'Syncing…' : `${data.length} actions`}
-          </Text>
-        }
-        renderItem={({ item }) => <PlayRow play={item} />}
-      />
+      {curriculumMode ? (
+        <SectionList
+          style={styles.listFlex}
+          sections={sections}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.list}
+          stickySectionHeadersEnabled={false}
+          ListHeaderComponent={<Text style={styles.meta}>{metaLabel}</Text>}
+          ListEmptyComponent={<Text style={styles.empty}>{emptyMessage}</Text>}
+          renderSectionHeader={({ section }) => (
+            <Text style={styles.sectionHeader}>
+              {section.title}
+              <Text style={styles.sectionCount}> · {section.data.length}</Text>
+            </Text>
+          )}
+          renderItem={({ item }) => <PlayRow play={item} hideDifficulty />}
+        />
+      ) : (
+        <FlatList
+          style={styles.listFlex}
+          data={allItems}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.list}
+          ListHeaderComponent={<Text style={styles.meta}>{metaLabel}</Text>}
+          ListEmptyComponent={<Text style={styles.empty}>{emptyMessage}</Text>}
+          renderItem={({ item }) => <PlayRow play={item} />}
+        />
+      )}
     </View>
   );
 }
 
-function PlayRow({ play }: { play: Play }) {
+function PlayRow({ play, hideDifficulty = false }: { play: Play; hideDifficulty?: boolean }) {
   return (
     <Pressable style={styles.row} onPress={() => router.push(`/play/${play.slug}`)}>
       <View style={styles.indexBadge}>
@@ -85,7 +168,8 @@ function PlayRow({ play }: { play: Play }) {
           {play.definition}
         </Text>
         <Text style={styles.tags}>
-          {CATEGORY_LABELS[play.category]} · {play.difficulty}
+          {CATEGORY_LABELS[play.category]}
+          {hideDifficulty ? '' : ` · ${play.difficulty}`}
           {play.aliases.length ? ` · ${play.aliases.join(', ')}` : ''}
         </Text>
       </View>
@@ -106,7 +190,12 @@ const styles = StyleSheet.create({
     color: colors.chalk,
     fontFamily: 'DMSans_400Regular',
   },
-  filters: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, gap: 8 },
+  filtersWrap: { flexGrow: 0, flexShrink: 0 },
+  filters: {
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+  },
   filter: {
     borderWidth: 1,
     borderColor: colors.border,
@@ -115,15 +204,37 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     marginRight: 8,
     backgroundColor: colors.bgElevated,
+    alignSelf: 'center',
   },
   filterActive: { backgroundColor: colors.hardwood, borderColor: colors.hardwood },
   filterText: { fontFamily: 'DMSans_500Medium', color: colors.chalkMuted, fontSize: 13 },
   filterTextActive: { color: colors.chalk },
-  list: { paddingHorizontal: spacing.lg, paddingBottom: 40 },
+  listFlex: { flex: 1 },
+  list: { paddingHorizontal: spacing.lg, paddingBottom: 40, flexGrow: 1 },
   meta: {
     fontFamily: 'DMSans_400Regular',
     color: colors.chalkMuted,
     marginBottom: spacing.sm,
+  },
+  sectionHeader: {
+    fontFamily: 'BebasNeue_400Regular',
+    fontSize: 22,
+    color: colors.hardwoodSoft,
+    letterSpacing: 1,
+    marginTop: spacing.md,
+    marginBottom: spacing.sm,
+  },
+  sectionCount: {
+    fontFamily: 'DMSans_400Regular',
+    fontSize: 13,
+    color: colors.chalkMuted,
+    letterSpacing: 0,
+  },
+  empty: {
+    fontFamily: 'DMSans_400Regular',
+    color: colors.chalkMuted,
+    marginTop: spacing.md,
+    lineHeight: 22,
   },
   row: {
     flexDirection: 'row',

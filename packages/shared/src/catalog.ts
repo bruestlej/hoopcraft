@@ -1,4 +1,5 @@
 import type { Play } from './types';
+import { CATEGORY_LABELS } from './types';
 
 export const PLAYS: Play[] = [
   {
@@ -21,28 +22,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 3,
-            "y": 7,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 11,
-            "x": 18,
-            "y": 18,
-            "hasBall": false,
-            "isDefense": true
-          }
-        ],
-        "actions": [],
-        "caption": "Left corner — denied. Prepare the V-cut."
-      },
-      {
-        "index": 1,
         "label": "V-cut → back cut",
         "players": [
           {
@@ -110,49 +89,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 30,
-            "y": 64,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 8,
-            "y": 44,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 70,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 38,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 in the left slot — 4 and 2 ready to screen."
-      },
-      {
-        "index": 1,
         "label": "Bulldog",
         "players": [
           {
@@ -312,49 +248,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 70,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 8,
-            "y": 44,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 96,
-            "y": 8,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 62,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "3 holds on the left wing — 2 ready to come off the bump."
-      },
-      {
-        "index": 1,
         "label": "Bump",
         "players": [
           {
@@ -525,49 +418,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 6,
-            "y": 52,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 4,
-            "y": 8,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 96,
-            "y": 8,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 50,
-            "y": 68,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 38,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 deep on the left wing — 4 at the top of the 3."
-      },
-      {
-        "index": 1,
         "label": "Carolina",
         "players": [
           {
@@ -685,35 +535,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 72,
-            "y": 74,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 62,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "2 on the right wing — 1 deep in the right slot, 3 on the right block."
-      },
-      {
-        "index": 1,
         "label": "Celtic",
         "players": [
           {
@@ -865,35 +686,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 50,
-            "y": 68,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 6,
-            "y": 18,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 34,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 at the top — 2 in the high left corner, 5 ready to pin."
-      },
-      {
-        "index": 1,
         "label": "Chicago",
         "players": [
           {
@@ -1004,49 +796,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 70,
-            "y": 64,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 8,
-            "y": 44,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 30,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 50,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 in the right slot — 5 at the nail, 4 in the left slot."
-      },
-      {
-        "index": 1,
         "label": "Chin",
         "players": [
           {
@@ -1202,49 +951,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 58,
-            "y": 74,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 4,
-            "y": 8,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 30,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 62,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 deep left of the right slot — 4 ready to chop across."
-      },
-      {
-        "index": 1,
         "label": "Chop",
         "players": [
           {
@@ -1399,49 +1105,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 70,
-            "y": 64,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 8,
-            "y": 44,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 30,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 50,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "Clear the side — 2 and 5 ready to relocate."
-      },
-      {
-        "index": 1,
         "label": "Clear",
         "players": [
           {
@@ -1538,28 +1201,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 62,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 38,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "5 on the left block — 1 on the right block."
-      },
-      {
-        "index": 1,
         "label": "Cross screen",
         "players": [
           {
@@ -1641,49 +1282,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 50,
-            "y": 68,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 4,
-            "y": 8,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 38,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 34,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 at the top — corners and post ready to cyclone."
-      },
-      {
-        "index": 1,
         "label": "Cyclone",
         "players": [
           {
@@ -1874,49 +1472,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 50,
-            "y": 80,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 50,
-            "y": 18,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 50,
-            "y": 50,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 66,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 34,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "Diamond set — elbows and nail ready to screen."
-      },
-      {
-        "index": 1,
         "label": "Diamond",
         "players": [
           {
@@ -2061,28 +1616,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 8,
-            "y": 44,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 34,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 holds on the left wing — 5 starts at the left elbow."
-      },
-      {
-        "index": 1,
         "label": "Dive",
         "players": [
           {
@@ -2140,35 +1673,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 82,
-            "y": 78,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 52,
-            "y": 68,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 40,
-            "y": 68,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 brings it up the high wing — 4 and 5 trail for the double drag."
-      },
-      {
-        "index": 1,
         "label": "Double drag",
         "players": [
           {
@@ -2281,49 +1785,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 50,
-            "y": 68,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 50,
-            "y": 10,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 96,
-            "y": 8,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 30,
-            "y": 24,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 40,
-            "y": 30,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "2 starts under the basket — 4 and 5 prepare the double screen."
-      },
-      {
-        "index": 1,
         "label": "Double screen",
         "players": [
           {
@@ -2450,35 +1911,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 30,
-            "y": 64,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 70,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 in the left slot — 3 ready to pin down for 2."
-      },
-      {
-        "index": 1,
         "label": "Pin down",
         "players": [
           {
@@ -2577,28 +2009,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 72,
-            "y": 76,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 28,
-            "y": 76,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 brings it up the right slot — 4 trails on the left."
-      },
-      {
-        "index": 1,
         "label": "Drag",
         "players": [
           {
@@ -4080,49 +3490,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 50,
-            "y": 78,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 50,
-            "y": 14,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 24,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 30,
-            "y": 28,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 66,
-            "y": 28,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 holds at the top — 2 reads double (3/4) or single (5)."
-      },
-      {
-        "index": 1,
         "label": "Double → left wing",
         "players": [
           {
@@ -4227,7 +3594,7 @@ export const PLAYS: Play[] = [
         "caption": "3 & 4 step in for the stagger — 2 curls to the left wing."
       },
       {
-        "index": 2,
+        "index": 1,
         "label": "Single → right wing",
         "players": [
           {
@@ -6765,49 +6132,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 18,
-            "y": 48,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 96,
-            "y": 8,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 70,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 38,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 on the left wing — 5 starts on the left block."
-      },
-      {
-        "index": 1,
         "label": "Pick & pop",
         "players": [
           {
@@ -6948,49 +6272,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 18,
-            "y": 48,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 96,
-            "y": 8,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 70,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 38,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "1 on the left wing — 5 starts on the left block."
-      },
-      {
-        "index": 1,
         "label": "Pick & roll",
         "players": [
           {
@@ -11108,49 +10389,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 38,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 8,
-            "y": 44,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 93,
-            "y": 42,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 70,
-            "y": 64,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 34,
-            "y": 40,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "2 on the left wing — 5 at the left elbow, 1 on the left block."
-      },
-      {
-        "index": 1,
         "label": "Spain PNR",
         "players": [
           {
@@ -14611,49 +13849,6 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "Setup",
-        "players": [
-          {
-            "id": 1,
-            "x": 93,
-            "y": 42,
-            "hasBall": true,
-            "isDefense": false
-          },
-          {
-            "id": 2,
-            "x": 62,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 3,
-            "x": 8,
-            "y": 44,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 4,
-            "x": 60,
-            "y": 70,
-            "hasBall": false,
-            "isDefense": false
-          },
-          {
-            "id": 5,
-            "x": 38,
-            "y": 16,
-            "hasBall": false,
-            "isDefense": false
-          }
-        ],
-        "actions": [],
-        "caption": "2 on the right block — 4 starts right of the top of the key."
-      },
-      {
-        "index": 1,
         "label": "Zipper",
         "players": [
           {
@@ -14769,7 +13964,17 @@ export function searchPlays(query: string): Play[] {
   const q = query.trim().toLowerCase();
   if (!q) return PLAYS;
   return PLAYS.filter((p) => {
-    const hay = [p.name, p.definition, ...p.aliases, ...p.tags].join(' ').toLowerCase();
+    const hay = [
+      p.name,
+      p.definition,
+      p.difficulty,
+      p.category,
+      CATEGORY_LABELS[p.category],
+      ...p.aliases,
+      ...p.tags,
+    ]
+      .join(' ')
+      .toLowerCase();
     return hay.includes(q);
   });
 }

@@ -1,4 +1,4 @@
-import type { Play, QuizQuestion } from './types';
+import type { Difficulty, Play, PlayCategory, QuizQuestion } from './types';
 import { PLAYS } from './catalog';
 
 export * from './types';
@@ -8,24 +8,57 @@ export function playsByCategory(category: Play['category']): Play[] {
   return PLAYS.filter((p) => p.category === category);
 }
 
+export type QuizRoundOptions = {
+  count?: number;
+  /** Empty / omitted = all categories. */
+  categories?: PlayCategory[];
+  /** Omitted or 'all' = any difficulty. */
+  difficulty?: Difficulty | 'all';
+};
+
+export function filterQuizPool(options: QuizRoundOptions = {}): Play[] {
+  const categories = options.categories?.length ? new Set(options.categories) : null;
+  const difficulty = options.difficulty && options.difficulty !== 'all' ? options.difficulty : null;
+  return PLAYS.filter((p) => {
+    if (categories && !categories.has(p.category)) return false;
+    if (difficulty && p.difficulty !== difficulty) return false;
+    return true;
+  });
+}
+
 export function buildQuizQuestion(play: Play, distractors: Play[]): QuizQuestion {
   const choices = shuffle([
     play.name,
     ...distractors.slice(0, 3).map((d) => d.name),
   ]);
+  const frameIndex =
+    play.frames.length > 1 ? Math.floor(Math.random() * play.frames.length) : 0;
   return {
     playId: play.id,
     prompt: 'Call the action on the floor.',
     correctAnswer: play.name,
     choices,
-    frameIndex: 0,
+    frameIndex,
   };
 }
 
-export function buildQuizRound(count = 8): QuizQuestion[] {
-  const pool = shuffle([...PLAYS]);
-  return pool.slice(0, count).map((play) => {
-    const distractors = shuffle(PLAYS.filter((p) => p.id !== play.id));
+export function buildQuizRound(countOrOptions: number | QuizRoundOptions = 8): QuizQuestion[] {
+  const options: QuizRoundOptions =
+    typeof countOrOptions === 'number' ? { count: countOrOptions } : countOrOptions;
+  const requested = Math.max(1, Math.min(20, options.count ?? 8));
+  const pool = filterQuizPool(options);
+  if (!pool.length) return [];
+
+  const roundSize = Math.min(requested, pool.length);
+  const selected = shuffle([...pool]).slice(0, roundSize);
+
+  return selected.map((play) => {
+    const samePool = shuffle(pool.filter((p) => p.id !== play.id));
+    let distractors = samePool.slice(0, 3);
+    if (distractors.length < 3) {
+      const filler = shuffle(PLAYS.filter((p) => p.id !== play.id && !distractors.some((d) => d.id === p.id)));
+      distractors = [...distractors, ...filler].slice(0, 3);
+    }
     return buildQuizQuestion(play, distractors);
   });
 }
