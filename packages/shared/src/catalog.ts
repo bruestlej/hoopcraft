@@ -3641,7 +3641,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 42,
@@ -3662,7 +3661,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "3 & 4 step in together for the stagger — 2 curls to the left wing."
+        "caption": "4 & 3 step in first for the stagger — then 2 curls to the left wing."
       },
       {
         "index": 1,
@@ -3727,7 +3726,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 60,
@@ -3748,7 +3746,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "5 steps in for the screen — 2 curls to the right wing."
+        "caption": "5 steps in first for the screen — then 2 curls to the right wing."
       }
     ]
   },
@@ -3820,6 +3818,17 @@ export const PLAYS: Play[] = [
             }
           },
           {
+            "kind": "move",
+            "fromPlayer": 4,
+            "style": "line",
+            "showArrow": false,
+            "parallel": true,
+            "to": {
+              "x": 62,
+              "y": 48
+            }
+          },
+          {
             "kind": "screen",
             "fromPlayer": 1,
             "forPlayer": 3,
@@ -3830,16 +3839,6 @@ export const PLAYS: Play[] = [
             "screenAlign": "baseline"
           },
           {
-            "kind": "move",
-            "fromPlayer": 4,
-            "style": "line",
-            "showArrow": false,
-            "to": {
-              "x": 62,
-              "y": 48
-            }
-          },
-          {
             "kind": "screen",
             "fromPlayer": 4,
             "forPlayer": 3,
@@ -3847,7 +3846,8 @@ export const PLAYS: Play[] = [
               "x": 62,
               "y": 48
             },
-            "screenAlign": "sideline"
+            "screenAlign": "sideline",
+            "parallel": true
           },
           {
             "kind": "move",
@@ -3871,7 +3871,6 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 1,
-            "parallel": true,
             "style": "arc",
             "via": [
               {
@@ -3885,7 +3884,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "1 and 4 gaggle the screens — 3 loops to the top, 1 clears to the corner."
+        "caption": "1 and 4 set the gaggle together — 3 loops to the top, then 1 clears to the corner."
       }
     ]
   },
@@ -4010,22 +4009,6 @@ export const PLAYS: Play[] = [
           },
           {
             "kind": "move",
-            "fromPlayer": 4,
-            "parallel": true,
-            "style": "arc",
-            "via": [
-              {
-                "x": 58,
-                "y": 8
-              }
-            ],
-            "to": {
-              "x": 96,
-              "y": 8
-            }
-          },
-          {
-            "kind": "move",
             "fromPlayer": 5,
             "parallel": true,
             "style": "line",
@@ -4033,9 +4016,32 @@ export const PLAYS: Play[] = [
               "x": 38,
               "y": 16
             }
+          },
+          {
+            "kind": "move",
+            "fromPlayer": 4,
+            "style": "arc",
+            "via": [
+              {
+                "x": 28,
+                "y": 10
+              },
+              {
+                "x": 50,
+                "y": 6
+              },
+              {
+                "x": 72,
+                "y": 6
+              }
+            ],
+            "to": {
+              "x": 96,
+              "y": 8
+            }
           }
         ],
-        "caption": "4 and 1 gaggle the screens — 2 loops to the top as 4 clears and 5 posts opposite."
+        "caption": "4 and 1 gaggle the screens — 2 loops to the top as 5 posts opposite, then 4 clears around 5 to the corner."
       }
     ]
   },
@@ -4127,9 +4133,14 @@ export const PLAYS: Play[] = [
               "x": 4,
               "y": 8
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "4 hammers the corner screen — 2 fades off it as 1 clears weak."
+        "caption": "4 hammers the corner screen — 2 fades off it as 1 clears weak, then 1 passes to 2."
       }
     ]
   },
@@ -4289,9 +4300,14 @@ export const PLAYS: Play[] = [
               "x": 55,
               "y": 10
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 4,
+            "toPlayer": 5
           }
         ],
-        "caption": "1 hits 4 at the top — 5 seals and ducks in toward the rim."
+        "caption": "1 hits 4 at the top — 5 seals and ducks in, then 4 passes to 5."
       }
     ]
   },
@@ -5069,7 +5085,7 @@ export const PLAYS: Play[] = [
             "fromPlayer": 2,
             "style": "line",
             "to": {
-              "x": 50,
+              "x": 46,
               "y": 12
             }
           },
@@ -5548,9 +5564,14 @@ export const PLAYS: Play[] = [
               "x": 8,
               "y": 44
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 1,
+            "toPlayer": 2
           }
         ],
-        "caption": "Triple stagger along the baseline — 2 loops, then 1 and 3 relocate."
+        "caption": "Triple stagger along the baseline — 2 loops, 1 and 3 relocate, then 1 passes to 2."
       }
     ]
   },
@@ -5909,15 +5930,14 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 5,
-            "parallel": true,
             "style": "line",
             "to": {
-              "x": 50,
+              "x": 46,
               "y": 12
             }
           }
         ],
-        "caption": "1 loops weak — 5 ballscreens 2 and rolls to the rim."
+        "caption": "1 loops weak — 5 ballscreens 2, 2 turns the corner, then 5 rolls to the rim."
       }
     ]
   },
@@ -6276,8 +6296,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
-            "showArrow": false,
             "via": [
               {
                 "x": 24,
@@ -6290,25 +6308,9 @@ export const PLAYS: Play[] = [
             }
           },
           {
-            "kind": "dribble",
-            "fromPlayer": 1,
-            "style": "arc",
-            "via": [
-              {
-                "x": 42,
-                "y": 46
-              }
-            ],
-            "to": {
-              "x": 50,
-              "y": 40
-            }
-          },
-          {
             "kind": "move",
             "fromPlayer": 5,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 16,
@@ -6321,7 +6323,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "Same ball-screen action — 5 pops to the left low wing instead of rolling."
+        "caption": "5 sets first — 1 turns the corner, then 5 pops to the left low wing."
       }
     ]
   },
@@ -6416,8 +6418,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
-            "showArrow": false,
             "via": [
               {
                 "x": 24,
@@ -6430,25 +6430,9 @@ export const PLAYS: Play[] = [
             }
           },
           {
-            "kind": "dribble",
-            "fromPlayer": 1,
-            "style": "arc",
-            "via": [
-              {
-                "x": 42,
-                "y": 46
-              }
-            ],
-            "to": {
-              "x": 50,
-              "y": 40
-            }
-          },
-          {
             "kind": "move",
             "fromPlayer": 5,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 30,
@@ -6465,7 +6449,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "5 curves into a sideline-parallel screen — 1 clears it, then 5 rolls."
+        "caption": "5 sets first — 1 turns the corner, then 5 rolls to the rim."
       }
     ]
   },
@@ -7684,7 +7668,7 @@ export const PLAYS: Play[] = [
               "x": 22,
               "y": 28
             },
-            "screenAlign": "sideline"
+            "screenAlign": "baseline"
           },
           {
             "kind": "move",
@@ -7728,7 +7712,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "4 rams 3 into the ball screen — 1 turns the corner to the left wing."
+        "caption": "4 sets a horizontal ram screen for 3 — 3 ballscreens 1 to the left wing."
       }
     ]
   },
