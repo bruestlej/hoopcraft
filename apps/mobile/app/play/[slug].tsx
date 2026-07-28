@@ -117,26 +117,30 @@ export default function PlayDetailScreen() {
       ) : null}
 
       <View style={styles.controls}>
-        <Pressable
-          style={[styles.ctrlBtn, frameIndex === 0 && styles.ctrlBtnDisabled]}
-          onPress={() => goToFrame(Math.max(0, frameIndex - 1))}
-          disabled={frameIndex === 0}
-        >
-          <Text style={styles.ctrlText}>Prev frame</Text>
-        </Pressable>
+        {play.frames.length > 1 ? (
+          <Pressable
+            style={[styles.ctrlBtn, frameIndex === 0 && styles.ctrlBtnDisabled]}
+            onPress={() => goToFrame(Math.max(0, frameIndex - 1))}
+            disabled={frameIndex === 0}
+          >
+            <Text style={styles.ctrlText}>Prev option</Text>
+          </Pressable>
+        ) : null}
         <Pressable style={styles.ctrlBtn} onPress={() => setReplayToken((t) => t + 1)}>
           <Text style={styles.ctrlText}>{playLabel}</Text>
         </Pressable>
-        <Pressable
-          style={[
-            styles.ctrlBtn,
-            frameIndex >= play.frames.length - 1 && styles.ctrlBtnDisabled,
-          ]}
-          onPress={() => goToFrame(Math.min(play.frames.length - 1, frameIndex + 1))}
-          disabled={frameIndex >= play.frames.length - 1}
-        >
-          <Text style={styles.ctrlText}>Next frame</Text>
-        </Pressable>
+        {play.frames.length > 1 ? (
+          <Pressable
+            style={[
+              styles.ctrlBtn,
+              frameIndex >= play.frames.length - 1 && styles.ctrlBtnDisabled,
+            ]}
+            onPress={() => goToFrame(Math.min(play.frames.length - 1, frameIndex + 1))}
+            disabled={frameIndex >= play.frames.length - 1}
+          >
+            <Text style={styles.ctrlText}>Next option</Text>
+          </Pressable>
+        ) : null}
       </View>
 
       <View style={styles.playNav}>
@@ -162,10 +166,14 @@ export default function PlayDetailScreen() {
         </Pressable>
       </View>
 
-      <Text style={styles.frameLabel}>
-        Frame {frameIndex + 1}/{play.frames.length}
-        {frame.label ? ` — ${frame.label}` : ''}
-      </Text>
+      {play.frames.length > 1 ? (
+        <Text style={styles.frameLabel}>
+          Option {frameIndex + 1}/{play.frames.length}
+          {frame.label ? ` — ${frame.label}` : ''}
+        </Text>
+      ) : frame.label ? (
+        <Text style={styles.frameLabel}>{frame.label}</Text>
+      ) : null}
       <Text style={styles.caption}>{frame.caption ?? play.definition}</Text>
 
       <View style={styles.card}>
