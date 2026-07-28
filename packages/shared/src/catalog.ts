@@ -9411,8 +9411,8 @@ export const PLAYS: Play[] = [
             "style": "line",
             "showArrow": false,
             "to": {
-              "x": 78,
-              "y": 28
+              "x": 86,
+              "y": 36
             }
           },
           {
@@ -9420,16 +9420,15 @@ export const PLAYS: Play[] = [
             "fromPlayer": 5,
             "forPlayer": 2,
             "to": {
-              "x": 78,
-              "y": 28
+              "x": 86,
+              "y": 36
             },
-            "screenAlign": "baseline"
+            "screenAlign": "sideline"
           },
           {
             "kind": "move",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 86,
@@ -9450,7 +9449,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "5 screens for 2 — 2 shuffle-cuts above to the left block."
+        "caption": "5 sets a vertical screen first — 2 shuffle-cuts above to the left block."
       },
       {
         "index": 1,
@@ -9499,8 +9498,8 @@ export const PLAYS: Play[] = [
             "style": "line",
             "showArrow": false,
             "to": {
-              "x": 78,
-              "y": 28
+              "x": 86,
+              "y": 36
             }
           },
           {
@@ -9508,16 +9507,15 @@ export const PLAYS: Play[] = [
             "fromPlayer": 5,
             "forPlayer": 2,
             "to": {
-              "x": 78,
-              "y": 28
+              "x": 86,
+              "y": 36
             },
-            "screenAlign": "baseline"
+            "screenAlign": "sideline"
           },
           {
             "kind": "move",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 86,
@@ -9538,7 +9536,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "5 screens for 2 — 2 shuffle-cuts below to the left block."
+        "caption": "5 sets a vertical screen first — 2 shuffle-cuts below to the left block."
       }
     ]
   },
@@ -10064,7 +10062,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 3,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 90,
@@ -10100,7 +10097,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "1 and 4 trail-screen for 3 — 3 comes over the top as 4 slips to the rim."
+        "caption": "1 and 4 trail-screen first — 3 comes over the top, then 4 slips to the rim."
       }
     ]
   },
@@ -10194,7 +10191,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 18,
@@ -10211,7 +10207,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "3 clears to the corner — 5 screens left for 1 into the left wing."
+        "caption": "3 clears to the corner — 5 screens first, then 1 turns to the left wing."
       },
       {
         "index": 1,
@@ -10297,7 +10293,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 42,
@@ -10314,7 +10309,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "2 clears and 4 fills — 5 screens right for 1 into the middle."
+        "caption": "2 clears and 4 fills — 5 screens first, then 1 turns into the middle."
       }
     ]
   },
@@ -10510,6 +10505,16 @@ export const PLAYS: Play[] = [
             "screenAlign": "sideline"
           },
           {
+            "kind": "move",
+            "fromPlayer": 1,
+            "style": "line",
+            "showArrow": false,
+            "to": {
+              "x": 26,
+              "y": 38
+            }
+          },
+          {
             "kind": "dribble",
             "fromPlayer": 2,
             "style": "arc",
@@ -10534,17 +10539,6 @@ export const PLAYS: Play[] = [
             }
           },
           {
-            "kind": "move",
-            "fromPlayer": 1,
-            "style": "line",
-            "parallel": true,
-            "showArrow": false,
-            "to": {
-              "x": 26,
-              "y": 38
-            }
-          },
-          {
             "kind": "screen",
             "fromPlayer": 1,
             "forPlayer": 5,
@@ -10552,7 +10546,7 @@ export const PLAYS: Play[] = [
               "x": 26,
               "y": 38
             },
-            "screenAlign": "sideline"
+            "screenAlign": "baseline"
           },
           {
             "kind": "move",
@@ -10572,9 +10566,14 @@ export const PLAYS: Play[] = [
               "x": 40,
               "y": 12
             }
+          },
+          {
+            "kind": "pass",
+            "fromPlayer": 2,
+            "toPlayer": 5
           }
         ],
-        "caption": "5 screens for 2 — as 2 clears, 1 back-screens and 5 rolls left of 1."
+        "caption": "5 screens for 2 first — then 1 sets a horizontal back screen as 2 turns the corner, 5 rolls, and 2 passes to 5."
       }
     ]
   },
@@ -10797,7 +10796,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 3,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 90,
@@ -10818,7 +10816,7 @@ export const PLAYS: Play[] = [
             }
           }
         ],
-        "caption": "2 and 4 stagger-screen for 3 — 3 comes over the top."
+        "caption": "2 and 4 stagger-screen first — then 3 comes over the top."
       }
     ]
   },
@@ -10921,6 +10919,22 @@ export const PLAYS: Play[] = [
             }
           },
           {
+            "kind": "move",
+            "fromPlayer": 1,
+            "parallel": true,
+            "style": "arc",
+            "via": [
+              {
+                "x": 68,
+                "y": 72
+              }
+            ],
+            "to": {
+              "x": 82,
+              "y": 52
+            }
+          },
+          {
             "kind": "screen",
             "fromPlayer": 4,
             "forPlayer": 3,
@@ -10943,25 +10957,8 @@ export const PLAYS: Play[] = [
           },
           {
             "kind": "move",
-            "fromPlayer": 1,
-            "parallel": true,
-            "style": "arc",
-            "via": [
-              {
-                "x": 68,
-                "y": 72
-              }
-            ],
-            "to": {
-              "x": 82,
-              "y": 52
-            }
-          },
-          {
-            "kind": "move",
             "fromPlayer": 3,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 8,
@@ -11052,7 +11049,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 82,
@@ -11119,27 +11115,6 @@ export const PLAYS: Play[] = [
             }
           },
           {
-            "kind": "screen",
-            "fromPlayer": 4,
-            "forPlayer": 1,
-            "to": {
-              "x": 78,
-              "y": 34
-            },
-            "screenAlign": "baseline"
-          },
-          {
-            "kind": "screen",
-            "fromPlayer": 5,
-            "forPlayer": 1,
-            "parallel": true,
-            "to": {
-              "x": 68,
-              "y": 22
-            },
-            "screenAlign": "baseline"
-          },
-          {
             "kind": "move",
             "fromPlayer": 3,
             "parallel": true,
@@ -11166,10 +11141,30 @@ export const PLAYS: Play[] = [
             }
           },
           {
+            "kind": "screen",
+            "fromPlayer": 4,
+            "forPlayer": 1,
+            "to": {
+              "x": 78,
+              "y": 34
+            },
+            "screenAlign": "baseline"
+          },
+          {
+            "kind": "screen",
+            "fromPlayer": 5,
+            "forPlayer": 1,
+            "parallel": true,
+            "to": {
+              "x": 68,
+              "y": 22
+            },
+            "screenAlign": "baseline"
+          },
+          {
             "kind": "move",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 84,
@@ -11281,7 +11276,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 90,
@@ -11398,6 +11392,7 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 2,
+            "parallel": true,
             "style": "line",
             "showArrow": false,
             "to": {
@@ -11419,7 +11414,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 5,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 58,
@@ -11438,6 +11432,7 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 3,
+            "parallel": true,
             "style": "line",
             "showArrow": false,
             "to": {
@@ -11459,7 +11454,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 52,
@@ -11561,7 +11555,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 68,
@@ -11678,7 +11671,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 32,
@@ -11796,7 +11788,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 14,
@@ -11884,7 +11875,7 @@ export const PLAYS: Play[] = [
             "id": 1,
             "x": 28,
             "y": 76,
-            "hasBall": false,
+            "hasBall": true,
             "isDefense": false
           },
           {
@@ -11940,7 +11931,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 4,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 68,
@@ -12061,7 +12051,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 4,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 42,
@@ -12111,7 +12100,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 4,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 36,
@@ -12254,7 +12242,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 3,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 8,
@@ -12380,7 +12367,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 36,
@@ -12445,7 +12431,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 34,
@@ -12578,7 +12563,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 20,
@@ -12682,7 +12666,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 72,
@@ -12871,16 +12854,6 @@ export const PLAYS: Play[] = [
             }
           },
           {
-            "kind": "screen",
-            "fromPlayer": 5,
-            "forPlayer": 3,
-            "to": {
-              "x": 18,
-              "y": 30
-            },
-            "screenAlign": "baseline"
-          },
-          {
             "kind": "dribble",
             "fromPlayer": 1,
             "parallel": true,
@@ -12897,10 +12870,19 @@ export const PLAYS: Play[] = [
             }
           },
           {
+            "kind": "screen",
+            "fromPlayer": 5,
+            "forPlayer": 3,
+            "to": {
+              "x": 18,
+              "y": 30
+            },
+            "screenAlign": "baseline"
+          },
+          {
             "kind": "move",
             "fromPlayer": 3,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 6,
@@ -13216,7 +13198,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 32,
@@ -13284,7 +13265,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 1,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 20,
@@ -13432,7 +13412,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 3,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 4,
@@ -13753,7 +13732,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 16,
@@ -13780,8 +13758,8 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 5,
-            "style": "arc",
             "parallel": true,
+            "style": "arc",
             "via": [
               {
                 "x": 50,
@@ -13814,6 +13792,7 @@ export const PLAYS: Play[] = [
           {
             "kind": "move",
             "fromPlayer": 5,
+            "parallel": true,
             "style": "arc",
             "showArrow": false,
             "via": [
@@ -13841,7 +13820,6 @@ export const PLAYS: Play[] = [
             "kind": "dribble",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 40,
@@ -13973,7 +13951,6 @@ export const PLAYS: Play[] = [
             "kind": "move",
             "fromPlayer": 2,
             "style": "arc",
-            "parallel": true,
             "via": [
               {
                 "x": 70,
