@@ -26,11 +26,21 @@ const featured = PLAYS.filter((p) =>
   ['back-cut', 'pick-roll', 'double-drag', 'spain', 'floppy', 'zipper'].includes(p.slug),
 );
 
+/** Stable daily pick from the catalog (same for everyone on a given local date). */
+function playOfTheDay(date = new Date()) {
+  const key = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  let hash = 0;
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return PLAYS[hash % PLAYS.length] ?? PLAYS[0];
+}
+
 export default function HomeScreen() {
   const { width } = useWindowDimensions();
   const { user, configured } = useAuth();
   const courtWidth = Math.min(width - 24, 560);
-  const spotlight = featured[0];
+  const spotlight = useMemo(() => playOfTheDay(), []);
 
   const categories = useMemo(
     () =>
@@ -66,9 +76,11 @@ export default function HomeScreen() {
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Tonight&apos;s chalkboard</Text>
-        <Text style={styles.sectionSub}>{spotlight.name} — tap through frames in Learn.</Text>
+        <Text style={styles.sectionSub}>
+          {spotlight.name} — tap the court to open it in Learn.
+        </Text>
         <Pressable onPress={() => router.push(`/play/${spotlight.slug}`)}>
-          <CourtCanvas frame={spotlight.frames[0]} width={courtWidth} />
+          <CourtCanvas frame={spotlight.frames[0]} width={courtWidth} loop />
         </Pressable>
       </View>
 

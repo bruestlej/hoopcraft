@@ -50,6 +50,7 @@ export default function QuizScreen() {
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [replayToken, setReplayToken] = useState(0);
 
   useEffect(() => {
     loadQuizSetup().then((saved) => {
@@ -57,6 +58,10 @@ export default function QuizScreen() {
       setPrefsReady(true);
     });
   }, []);
+
+  useEffect(() => {
+    setReplayToken(0);
+  }, [index]);
 
   const poolSize = useMemo(
     () =>
@@ -120,6 +125,16 @@ export default function QuizScreen() {
     setScore(0);
     setSelected(null);
     setPhase('playing');
+  }
+
+  function endRound() {
+    setSelected(null);
+    setQuestions([]);
+    setIndex(0);
+    setScore(0);
+    setReplayToken(0);
+    setLoadError(null);
+    setPhase('setup');
   }
 
   async function onPick(answer: string) {
@@ -255,14 +270,26 @@ export default function QuizScreen() {
   }
 
   return (
-    <View style={styles.screenPad}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.playContent}
+      keyboardShouldPersistTaps="handled"
+    >
       <View style={styles.header}>
         <Text style={styles.kicker}>CALL IT</Text>
-        <Text style={styles.progress}>{progressLabel}</Text>
+        <View style={styles.headerRight}>
+          <Text style={styles.progress}>{progressLabel}</Text>
+          <Pressable onPress={endRound} hitSlop={8}>
+            <Text style={styles.endRound}>End round</Text>
+          </Pressable>
+        </View>
       </View>
       <Text style={styles.prompt}>{question.prompt}</Text>
       <View style={styles.courtWrap}>
-        <CourtCanvas frame={frame} width={courtWidth} replayToken={index} />
+        <CourtCanvas frame={frame} width={courtWidth} replayToken={replayToken} />
+        <Pressable style={styles.replayBtn} onPress={() => setReplayToken((t) => t + 1)}>
+          <Text style={styles.replayText}>Replay</Text>
+        </Pressable>
       </View>
       <View style={styles.choices}>
         {question.choices.map((choice: string) => {
@@ -284,7 +311,7 @@ export default function QuizScreen() {
           );
         })}
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
@@ -306,8 +333,8 @@ function Chip({
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  screenPad: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg },
   setupContent: { padding: spacing.lg, paddingBottom: 48, gap: 4 },
+  playContent: { padding: spacing.lg, paddingBottom: 48 },
   center: {
     flex: 1,
     backgroundColor: colors.bg,
@@ -317,7 +344,14 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  headerRight: { alignItems: 'flex-end', gap: 4 },
   kicker: { fontFamily: 'BebasNeue_400Regular', fontSize: 28, color: colors.hardwoodSoft },
+  progress: { fontFamily: 'DMSans_700Bold', color: colors.chalkMuted },
+  endRound: {
+    fontFamily: 'DMSans_500Medium',
+    color: colors.chalkMuted,
+    fontSize: 13,
+  },
   setupTitle: {
     fontFamily: 'BebasNeue_400Regular',
     fontSize: 36,
@@ -360,14 +394,24 @@ const styles = StyleSheet.create({
     color: colors.danger,
     marginBottom: spacing.sm,
   },
-  progress: { fontFamily: 'DMSans_700Bold', color: colors.chalkMuted },
   prompt: {
     fontFamily: 'DMSans_500Medium',
     color: colors.chalk,
     fontSize: 18,
     marginVertical: spacing.md,
   },
-  courtWrap: { alignItems: 'center' },
+  courtWrap: { alignItems: 'center', gap: 10 },
+  replayBtn: {
+    backgroundColor: colors.bgCard,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    minWidth: 120,
+  },
+  replayText: { fontFamily: 'DMSans_700Bold', color: colors.chalk, fontSize: 13 },
   choices: { marginTop: spacing.lg, gap: 10 },
   choice: {
     backgroundColor: colors.bgCard,

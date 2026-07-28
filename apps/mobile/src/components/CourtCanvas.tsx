@@ -25,6 +25,8 @@ type Props = {
    * (Play/Replay). Defaults to true for spotlight/quiz.
    */
   autoPlay?: boolean;
+  /** When true, restart the animation after it finishes (with a short pause). */
+  loop?: boolean;
   /**
    * full = leave every stroke on the board (whiteboard).
    * current = only the active action wave stays visible.
@@ -37,6 +39,7 @@ type Pt = { x: number; y: number };
 const ACTION_MS = 900;
 const GAP_MS = 120;
 const SETTLE_MS = 200;
+const LOOP_GAP_MS = 900;
 const INSET = 0.07;
 
 function easeInOut(t: number) {
@@ -258,6 +261,7 @@ export function CourtCanvas({
   width,
   replayToken = 0,
   autoPlay = true,
+  loop = false,
   pathDisplay = 'full',
 }: Props) {
   const height = width * COURT_ASPECT;
@@ -270,15 +274,20 @@ export function CourtCanvas({
     if (!autoPlay && replayToken === 0) return;
 
     let raf = 0;
-    const started = performance.now();
+    let started = performance.now();
     const tick = (now: number) => {
-      const next = Math.min(totalMs, now - started);
+      let elapsed = now - started;
+      if (loop && totalMs > 0 && elapsed >= totalMs + LOOP_GAP_MS) {
+        started = now;
+        elapsed = 0;
+      }
+      const next = Math.min(totalMs, elapsed);
       setElapsedMs(next);
-      if (next < totalMs) raf = requestAnimationFrame(tick);
+      if (loop || next < totalMs) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [frame, width, replayToken, totalMs, autoPlay]);
+  }, [frame, width, replayToken, totalMs, autoPlay, loop]);
 
   function actionProgress(index: number) {
     const window = timeline[index];

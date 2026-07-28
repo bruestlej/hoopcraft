@@ -150,7 +150,7 @@ function templates(kind: TemplateKind, name: string): PlayFrame[] {
       return [
         {
           index: 0,
-          label: 'V-cut → back cut',
+          label: 'Back Cut',
           players: [P(1, 3, 7, false), P(11, 18, 18, false, true)],
           actions: [
             // 1) Short V-cut toward the wing

@@ -22,7 +22,7 @@ export const PLAYS: Play[] = [
     "frames": [
       {
         "index": 0,
-        "label": "V-cut → back cut",
+        "label": "Back Cut",
         "players": [
           {
             "id": 1,
