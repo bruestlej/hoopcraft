@@ -19,7 +19,11 @@ export function freePlays(): Play[] {
   return PLAYS.filter((p) => FREE_PLAY_ID_SET.has(p.id));
 }
 
-/** Full play for free/pro; locked preview for free users on Pro-only plays. */
+/**
+ * Full play for Pro; locked teaser for free users on Pro-only plays.
+ * Keeps setup player markers so the court still shows the look — strips
+ * actions so animation / paths stay behind the paywall.
+ */
 export function presentPlay(play: Play, isPro: boolean): Play & { locked: boolean } {
   if (isPro || isFreePlayId(play.id)) {
     return { ...play, locked: false };
@@ -30,9 +34,9 @@ export function presentPlay(play: Play, isPro: boolean): Play & { locked: boolea
     frames: play.frames.slice(0, 1).map((frame: PlayFrame) => ({
       ...frame,
       actions: [],
-      caption: frame.caption ?? 'Unlock HoopCraft Pro to run this action.',
+      caption: undefined,
     })),
-    coachingTips: play.coachingTips.slice(0, 1),
+    coachingTips: [],
     definition:
       play.definition.length > 140 ? `${play.definition.slice(0, 137)}…` : play.definition,
   };
