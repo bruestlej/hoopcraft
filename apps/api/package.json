@@ -10,12 +10,12 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@hoopcraft/shared": "file:../../packages/shared",
+    "@fastify/cors": "^10.0.2",
+    "@hoopcraft/shared": "file:./vendor/shared",
     "@supabase/supabase-js": "^2.49.1",
-    "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "fastify": "^5.2.1",
-    "@fastify/cors": "^10.0.2",
+    "hoopcraft": "file:../..",
     "zod": "^3.24.2"
   },
   "devDependencies": {

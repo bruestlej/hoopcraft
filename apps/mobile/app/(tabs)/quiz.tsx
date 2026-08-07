@@ -24,6 +24,7 @@ import {
   type QuizSetup,
 } from '../../src/lib/quizSetup';
 import { colors, spacing } from '../../src/theme';
+import { router } from 'expo-router';
 
 type Phase = 'setup' | 'playing' | 'done';
 
@@ -50,6 +51,7 @@ export default function QuizScreen() {
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [showUpgrade, setShowUpgrade] = useState(false);
   const [replayToken, setReplayToken] = useState(0);
 
   useEffect(() => {
@@ -107,6 +109,7 @@ export default function QuizScreen() {
     }
     setLoading(true);
     setLoadError(null);
+    setShowUpgrade(false);
     await saveQuizSetup(nextSetup);
     setSetup(nextSetup);
     const round = await fetchQuizRound({
@@ -115,12 +118,18 @@ export default function QuizScreen() {
       difficulty: nextSetup.difficulty,
     });
     setLoading(false);
-    if (!round.length) {
+    if (!round.ok) {
+      setLoadError(round.message);
+      setShowUpgrade(round.code === 'FREE_QUIZ_LIMIT');
+      setPhase('setup');
+      return;
+    }
+    if (!round.questions.length) {
       setLoadError('No plays match this setup. Widen category or level.');
       setPhase('setup');
       return;
     }
-    setQuestions(round);
+    setQuestions(round.questions);
     setIndex(0);
     setScore(0);
     setSelected(null);
@@ -220,6 +229,11 @@ export default function QuizScreen() {
         </Text>
 
         {loadError ? <Text style={styles.error}>{loadError}</Text> : null}
+        {showUpgrade ? (
+          <Pressable style={styles.upgradeBtn} onPress={() => router.push('/paywall')}>
+            <Text style={styles.upgradeText}>Unlock Pro for unlimited Call It</Text>
+          </Pressable>
+        ) : null}
 
         <Pressable
           style={[styles.primary, (loading || poolSize === 0) && styles.primaryDisabled]}
@@ -394,6 +408,14 @@ const styles = StyleSheet.create({
     color: colors.danger,
     marginBottom: spacing.sm,
   },
+  upgradeBtn: {
+    backgroundColor: colors.hardwood,
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+    marginBottom: spacing.md,
+  },
+  upgradeText: { fontFamily: 'DMSans_700Bold', color: colors.chalk },
   prompt: {
     fontFamily: 'DMSans_500Medium',
     color: colors.chalk,

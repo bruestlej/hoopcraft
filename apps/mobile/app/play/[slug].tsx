@@ -15,7 +15,7 @@ import {
   type Play,
 } from '@hoopcraft/shared';
 import { CourtCanvas } from '../../src/components/CourtCanvas';
-import { usePlay, useRecordView } from '../../src/lib/api';
+import { usePlay, useRecordView, type CatalogPlay } from '../../src/lib/api';
 import { useDiagramSettings } from '../../src/providers/DiagramSettingsProvider';
 import { colors, spacing } from '../../src/theme';
 
@@ -101,6 +101,17 @@ export default function PlayDetailScreen() {
         {sequence.length > 1 && playIndex >= 0 ? ` · ${playIndex + 1}/${sequence.length}` : ''}
       </Text>
       <Text style={styles.title}>{play.name}</Text>
+      {(play as CatalogPlay).locked ? (
+        <View style={styles.lockBanner}>
+          <Text style={styles.lockTitle}>Pro action</Text>
+          <Text style={styles.lockBody}>
+            Preview only on Free. HoopCraft Pro unlocks the full animation, tips, and cloud mastery.
+          </Text>
+          <Pressable style={styles.unlockBtn} onPress={() => router.push('/paywall')}>
+            <Text style={styles.unlockText}>Unlock Pro</Text>
+          </Pressable>
+        </View>
+      ) : null}
       {play.aliases.length ? (
         <Text style={styles.aliases}>Also called: {play.aliases.join(', ')}</Text>
       ) : null}
@@ -198,6 +209,34 @@ const styles = StyleSheet.create({
   muted: { color: colors.chalkMuted, fontFamily: 'DMSans_400Regular' },
   kicker: { fontFamily: 'DMSans_500Medium', color: colors.hardwoodSoft, fontSize: 12, letterSpacing: 1 },
   title: { fontFamily: 'BebasNeue_400Regular', fontSize: 42, color: colors.chalk, letterSpacing: 1 },
+  lockBanner: {
+    marginTop: 8,
+    marginBottom: 10,
+    padding: spacing.md,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.hardwoodSoft,
+    backgroundColor: colors.bgCard,
+  },
+  lockTitle: {
+    fontFamily: 'DMSans_700Bold',
+    color: colors.hardwoodSoft,
+    marginBottom: 4,
+  },
+  lockBody: {
+    fontFamily: 'DMSans_400Regular',
+    color: colors.chalkMuted,
+    lineHeight: 20,
+  },
+  unlockBtn: {
+    marginTop: 12,
+    alignSelf: 'flex-start',
+    backgroundColor: colors.hardwood,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  unlockText: { fontFamily: 'DMSans_700Bold', color: colors.chalk },
   aliases: { fontFamily: 'DMSans_400Regular', color: colors.chalkMuted, marginBottom: 8 },
   pathHint: {
     fontFamily: 'DMSans_500Medium',

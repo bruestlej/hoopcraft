@@ -9,6 +9,7 @@ import { GestureHandlerRootView as GestureHandlerRootViewRaw } from 'react-nativ
 import { asComponent } from '../src/lib/asComponent';
 import { AuthProvider } from '../src/providers/AuthProvider';
 import { DiagramSettingsProvider } from '../src/providers/DiagramSettingsProvider';
+import { PurchasesProvider } from '../src/providers/PurchasesProvider';
 import { QueryProvider } from '../src/providers/QueryProvider';
 import { colors } from '../src/theme';
 
@@ -40,7 +41,8 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryProvider>
         <AuthProvider>
-          <DiagramSettingsProvider>
+          <PurchasesProvider>
+            <DiagramSettingsProvider>
             <StatusBar style="light" />
             <Stack
               screenOptions={{
@@ -54,8 +56,10 @@ export default function RootLayout() {
               <Stack.Screen name="play/[slug]" options={{ title: 'Learn' }} />
               <Stack.Screen name="settings" options={{ title: 'Settings' }} />
               <Stack.Screen name="auth" options={{ title: 'Account', presentation: 'modal' }} />
+              <Stack.Screen name="paywall" options={{ title: 'HoopCraft Pro', presentation: 'modal' }} />
             </Stack>
-          </DiagramSettingsProvider>
+            </DiagramSettingsProvider>
+          </PurchasesProvider>
         </AuthProvider>
       </QueryProvider>
     </GestureHandlerRootView>

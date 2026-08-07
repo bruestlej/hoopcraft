@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1a14;
+  --text: #e8f0e4;
+  --muted: #9bb0a0;
+  --accent: #e07a3d;
+  --border: #2a3f34;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #16241c, var(--bg) 55%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: 0.2em 0 0.4em;
+}
+
+h2 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+}
+
+.meta,
+p,
+li {
+  color: var(--muted);
+}
+
+p strong,
+li strong {
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+}
+
+.links li {
+  margin: 0.75rem 0;
+}
+
+.links a {
+  font-size: 1.1rem;
+  font-weight: 600;
+}

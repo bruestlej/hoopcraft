@@ -1,13 +1,15 @@
 import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { PLAYS, CATEGORY_LABELS, type PlayCategory } from '@hoopcraft/shared';
-import { useMyProgress } from '../../src/lib/api';
+import { useMyProgress, useEntitlement } from '../../src/lib/api';
 import { useAuth } from '../../src/providers/AuthProvider';
 import { colors, spacing } from '../../src/theme';
 
 export default function ProgressScreen() {
   const { data: items = [] } = useMyProgress();
+  const { data: entitlement } = useEntitlement();
   const { user, configured } = useAuth();
+  const isPro = entitlement?.isPro ?? false;
 
   const studied = items.length;
   const mastered = items.filter((i: { mastery?: number }) => (i.mastery ?? 0) >= 80).length;
@@ -35,8 +37,10 @@ export default function ProgressScreen() {
       <Text style={styles.sub}>
         {configured
           ? user
-            ? 'Synced with your HoopCraft account'
-            : 'Sign in to unlock cloud mastery tracking'
+            ? isPro
+              ? 'Pro — mastery syncs to your HoopCraft account'
+              : 'Free — progress stays on this device. Pro unlocks cloud sync.'
+            : 'Sign in + Pro unlocks cloud mastery tracking'
           : 'Local preview — connect Supabase to persist progress'}
       </Text>
 

@@ -3,6 +3,7 @@ import { PLAYS } from './catalog';
 
 export * from './types';
 export * from './catalog';
+export * from './entitlements';
 
 export function playsByCategory(category: Play['category']): Play[] {
   return PLAYS.filter((p) => p.category === category);
@@ -14,12 +15,16 @@ export type QuizRoundOptions = {
   categories?: PlayCategory[];
   /** Omitted or 'all' = any difficulty. */
   difficulty?: Difficulty | 'all';
+  /** When set, only these play IDs are eligible. */
+  playIds?: string[];
 };
 
 export function filterQuizPool(options: QuizRoundOptions = {}): Play[] {
   const categories = options.categories?.length ? new Set(options.categories) : null;
   const difficulty = options.difficulty && options.difficulty !== 'all' ? options.difficulty : null;
+  const playIds = options.playIds?.length ? new Set(options.playIds) : null;
   return PLAYS.filter((p) => {
+    if (playIds && !playIds.has(p.id)) return false;
     if (categories && !categories.has(p.category)) return false;
     if (difficulty && p.difficulty !== difficulty) return false;
     return true;

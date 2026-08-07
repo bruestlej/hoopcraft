@@ -15,7 +15,12 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.hoopcraft.app"
+      "bundleIdentifier": "com.bruestlej.hoopcraft",
+      "buildNumber": "1",
+      "infoPlist": {
+        "CFBundleDisplayName": "HoopCraft",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +29,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.hoopcraft.app"
+      "package": "com.bruestlej.hoopcraft",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -33,7 +39,16 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-font"
-    ]
+      "expo-font",
+      "expo-splash-screen",
+      "expo-dev-client"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5b862b5b-0456-4536-8e01-c45a180ce6f9"
+      }
+    },
+    "owner": "bruestlej"
   }
 }

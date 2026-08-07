@@ -13,10 +13,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import {
   CATEGORY_LABELS,
   type Difficulty,
-  type Play,
   type PlayCategory,
 } from '@hoopcraft/shared';
-import { usePlays } from '../../src/lib/api';
+import { useEntitlement, usePlays, type CatalogPlay } from '../../src/lib/api';
 import { colors, spacing } from '../../src/theme';
 
 const ALL = 'all';
@@ -32,7 +31,7 @@ const DIFFICULTY_LABELS: Record<Difficulty, string> = {
 type DifficultySection = {
   title: string;
   difficulty: Difficulty;
-  data: Play[];
+  data: CatalogPlay[];
 };
 
 function resolveCategoryParam(value: string | string[] | undefined): string {
@@ -46,6 +45,8 @@ export default function LibraryScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>(() => resolveCategoryParam(params.category));
   const { data = [], isFetching } = usePlays(query, category === ALL ? undefined : category);
+  const { data: entitlement } = useEntitlement();
+  const isPro = entitlement?.isPro ?? false;
 
   useEffect(() => {
     if (params.category == null) return;
@@ -82,8 +83,8 @@ export default function LibraryScreen() {
   const metaLabel = isFetching
     ? 'Syncing…'
     : curriculumMode && category in CATEGORY_LABELS
-      ? `${data.length} actions · ${CATEGORY_LABELS[category as PlayCategory]}`
-      : `${data.length} actions`;
+      ? `${data.length} actions · ${CATEGORY_LABELS[category as PlayCategory]}${isPro ? '' : ' · Free + Pro'}`
+      : `${data.length} actions${isPro ? '' : ' · Free + locked Pro'}`;
 
   const emptyMessage = query.trim()
     ? `No actions match “${query.trim()}”.`
@@ -161,13 +162,14 @@ function PlayRow({
   hideDifficulty = false,
   category,
 }: {
-  play: Play;
+  play: CatalogPlay;
   hideDifficulty?: boolean;
   category?: string;
 }) {
+  const locked = Boolean(play.locked);
   return (
     <Pressable
-      style={styles.row}
+      style={[styles.row, locked && styles.rowLocked]}
       onPress={() =>
         router.push(
           category && category !== ALL
@@ -180,7 +182,10 @@ function PlayRow({
         <Text style={styles.indexText}>{play.index}</Text>
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={styles.name}>{play.name}</Text>
+        <View style={styles.nameRow}>
+          <Text style={styles.name}>{play.name}</Text>
+          {locked ? <Text style={styles.proBadge}>PRO</Text> : null}
+        </View>
         <Text style={styles.def} numberOfLines={2}>
           {play.definition}
         </Text>
@@ -262,6 +267,19 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     marginBottom: 10,
+  },
+  rowLocked: { opacity: 0.92 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  proBadge: {
+    fontFamily: 'DMSans_700Bold',
+    fontSize: 10,
+    letterSpacing: 0.6,
+    color: colors.bg,
+    backgroundColor: colors.hardwoodSoft,
+    overflow: 'hidden',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
   },
   indexBadge: {
     width: 36,
