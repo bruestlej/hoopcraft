@@ -117,11 +117,11 @@ export default function HomeScreen() {
 
       <View style={styles.accountRow}>
         <Text style={styles.accountText}>
-          {configured
-            ? user
-              ? `Signed in as ${user.email}`
-              : 'Sign in to sync mastery across devices'
-            : 'Offline mode — add Supabase keys to sync progress'}
+          {user
+            ? `Signed in as ${user.email}`
+            : configured
+              ? 'Sign in to sync mastery across devices'
+              : 'Progress stays on this device'}
         </Text>
         <View style={styles.accountLinks}>
           <Link href="/settings" style={styles.accountLink}>

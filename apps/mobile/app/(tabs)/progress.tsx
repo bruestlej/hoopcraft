@@ -35,13 +35,13 @@ export default function ProgressScreen() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.title}>Your floor IQ</Text>
       <Text style={styles.sub}>
-        {configured
-          ? user
-            ? isPro
-              ? 'Pro — mastery syncs to your HoopCraft account'
-              : 'Free — progress stays on this device. Pro unlocks cloud sync.'
-            : 'Sign in + Pro unlocks cloud mastery tracking'
-          : 'Local preview — connect Supabase to persist progress'}
+        {user
+          ? isPro
+            ? 'Mastery syncs to your account.'
+            : 'Progress stays on this device. Pro unlocks cloud sync.'
+          : configured
+            ? 'Sign in to sync mastery across devices.'
+            : 'Progress stays on this device.'}
       </Text>
 
       <View style={styles.statRow}>

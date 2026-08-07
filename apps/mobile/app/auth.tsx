@@ -79,11 +79,13 @@ export default function AuthScreen() {
   if (!configured) {
     return (
       <View style={styles.screen}>
-        <Text style={styles.title}>Supabase not configured</Text>
-        <Text style={styles.body}>
-          Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to enable hosted auth. The
-          app works offline without an account.
-        </Text>
+        <Text style={styles.title}>Accounts unavailable</Text>
+        <Text style={styles.body}>You can keep studying on this device without an account.</Text>
+        {__DEV__ ? (
+          <Text style={styles.devHint}>
+            Dev: set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.
+          </Text>
+        ) : null}
         <Pressable style={styles.primary} onPress={() => router.back()}>
           <Text style={styles.primaryText}>Back</Text>
         </Pressable>
@@ -121,7 +123,7 @@ export default function AuthScreen() {
     mode === 'in' ? 'Welcome back' : mode === 'up' ? 'Create account' : 'Reset password';
   const subtitle =
     mode === 'in'
-      ? 'Hosted auth via Supabase — progress syncs to your profile.'
+      ? 'Sign in to sync mastery across devices.'
       : mode === 'up'
         ? 'Create an account to sync mastery across devices.'
         : 'We’ll email you a link to choose a new password.';
@@ -216,6 +218,12 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg, gap: 12 },
   title: { fontFamily: 'BebasNeue_400Regular', fontSize: 40, color: colors.chalk },
   body: { fontFamily: 'DMSans_400Regular', color: colors.chalkMuted, marginBottom: 8 },
+  devHint: {
+    fontFamily: 'DMSans_400Regular',
+    color: colors.chalkMuted,
+    fontSize: 13,
+    lineHeight: 18,
+  },
   input: {
     backgroundColor: colors.bgCard,
     borderWidth: 1,
