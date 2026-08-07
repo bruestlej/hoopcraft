@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "postinstall": "npm run build --prefix packages/shared",
+    "postinstall": "npm install --prefix packages/shared && npm run build --prefix packages/shared",
     "sync:api-vendor": "npm run build --prefix packages/shared && node scripts/sync-api-vendor.js",
     "mobile": "npm run start --prefix apps/mobile",
     "api": "npm run sync:api-vendor && npm run dev --prefix apps/api",
