@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "fastify",
-  "regions": ["sfo1"]
+  "regions": ["sfo1"],
+  "installCommand": "npm install --prefix ../../packages/shared && npm run build --prefix ../../packages/shared && node ../../scripts/sync-api-vendor.js && npm install"
 }

@@ -15,7 +15,6 @@
     "@supabase/supabase-js": "^2.49.1",
     "dotenv": "^16.4.7",
     "fastify": "^5.2.1",
-    "hoopcraft": "file:../..",
     "zod": "^3.24.2"
   },
   "devDependencies": {
