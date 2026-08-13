@@ -9,7 +9,7 @@
     "ios": "npx expo start --ios",
     "web": "npx expo start --web",
     "typecheck": "tsc --noEmit",
-    "eas-build-post-install": "npm install --prefix ../../packages/shared && npm run build --prefix ../../packages/shared"
+    "eas-build-post-install": "npm install --ignore-scripts --prefix ../../packages/shared && npm run build --prefix ../../packages/shared"
   },
   "dependencies": {
     "@expo-google-fonts/bebas-neue": "^0.3.0",

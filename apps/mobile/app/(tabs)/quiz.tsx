@@ -23,8 +23,8 @@ import {
   saveQuizSetup,
   type QuizSetup,
 } from '../../src/lib/quizSetup';
+import { useOpenPaywall } from '../../src/lib/openPaywall';
 import { colors, spacing } from '../../src/theme';
-import { router } from 'expo-router';
 
 type Phase = 'setup' | 'playing' | 'done';
 
@@ -53,6 +53,7 @@ export default function QuizScreen() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [showUpgrade, setShowUpgrade] = useState(false);
   const [replayToken, setReplayToken] = useState(0);
+  const openPaywall = useOpenPaywall();
 
   useEffect(() => {
     loadQuizSetup().then((saved) => {
@@ -230,7 +231,7 @@ export default function QuizScreen() {
 
         {loadError ? <Text style={styles.error}>{loadError}</Text> : null}
         {showUpgrade ? (
-          <Pressable style={styles.upgradeBtn} onPress={() => router.push('/paywall')}>
+          <Pressable style={styles.upgradeBtn} onPress={() => void openPaywall()}>
             <Text style={styles.upgradeText}>Unlock Pro for unlimited Call It</Text>
           </Pressable>
         ) : null}

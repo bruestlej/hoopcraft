@@ -33,7 +33,10 @@ export function billingUnavailableReason(): string | null {
     return 'Expo Go cannot show the real RevenueCat paywall. Install a development build (EAS profile “development”), then open the project with npx expo start --dev-client.';
   }
   if (!revenueCatApiKey()) {
-    return 'Missing EXPO_PUBLIC_REVENUECAT_API_KEY in apps/mobile/.env.';
+    return (
+      'This build is missing the RevenueCat SDK key. Add EXPO_PUBLIC_REVENUECAT_IOS_KEY ' +
+      '(or EXPO_PUBLIC_REVENUECAT_API_KEY) to EAS production env, then rebuild.'
+    );
   }
   return null;
 }
@@ -51,6 +54,8 @@ type PurchasesContextValue = {
   configured: boolean;
   /** Non-null when paywalls/purchases cannot run in this environment. */
   unavailableReason: string | null;
+  /** Non-null when the SDK configured but offerings/products failed to load. */
+  offeringsError: string | null;
   customerInfo: CustomerInfo | null;
   offering: PurchasesOffering | null;
   monthlyPackage: PurchasesPackage | null;
@@ -138,6 +143,7 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
   const [configured, setConfigured] = useState(false);
   const [customerInfo, setCustomerInfo] = useState<CustomerInfo | null>(null);
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
+  const [offeringsError, setOfferingsError] = useState<string | null>(null);
 
   const apiKey = revenueCatApiKey();
 
@@ -149,6 +155,7 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
       // so we don't pretend purchases work; require a dev client for paywalls.
       if (!apiKey || Platform.OS === 'web' || isExpoGo()) {
         setConfigured(false);
+        setOfferingsError(null);
         setReady(true);
         return;
       }
@@ -157,18 +164,47 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
         Purchases.setLogLevel(__DEV__ ? LOG_LEVEL.DEBUG : LOG_LEVEL.INFO);
         Purchases.configure({ apiKey });
         if (!alive) return;
+        // Keep configured=true even if offerings fail — empty products is an ASC/RC
+        // setup issue, not "SDK missing from this build".
         setConfigured(true);
+      } catch (err) {
+        console.warn('RevenueCat configure failed', err);
+        if (!alive) return;
+        setConfigured(false);
+        setOfferingsError(err instanceof Error ? err.message : 'RevenueCat configure failed.');
+        setReady(true);
+        return;
+      }
 
+      try {
         const info = await Purchases.getCustomerInfo();
         if (!alive) return;
         setCustomerInfo(info);
+      } catch (err) {
+        console.warn('RevenueCat getCustomerInfo failed', err);
+      }
 
+      try {
         const offerings = await Purchases.getOfferings();
         if (!alive) return;
-        setOffering(offerings.current ?? null);
+        const current = offerings.current ?? null;
+        setOffering(current);
+        if (!current || current.availablePackages.length === 0) {
+          setOfferingsError(
+            'No subscription products loaded from the App Store. In App Store Connect, finish Paid Apps / tax / banking, create monthly + yearly subscriptions, link them in RevenueCat’s default offering, then wait for products to propagate.',
+          );
+        } else {
+          setOfferingsError(null);
+        }
       } catch (err) {
-        console.warn('RevenueCat configure failed', err);
-        setConfigured(false);
+        console.warn('RevenueCat getOfferings failed', err);
+        if (!alive) return;
+        setOffering(null);
+        setOfferingsError(
+          err instanceof Error
+            ? err.message
+            : 'Could not load subscription offerings from RevenueCat / App Store.',
+        );
       } finally {
         if (alive) setReady(true);
       }
@@ -236,6 +272,7 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
       ready,
       configured,
       unavailableReason,
+      offeringsError,
       customerInfo,
       offering,
       monthlyPackage,
@@ -249,8 +286,21 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
       },
       async refreshOfferings() {
         if (!configured) return;
-        const offerings = await Purchases.getOfferings();
-        setOffering(offerings.current ?? null);
+        try {
+          const offerings = await Purchases.getOfferings();
+          const current = offerings.current ?? null;
+          setOffering(current);
+          setOfferingsError(
+            !current || current.availablePackages.length === 0
+              ? 'No subscription products loaded from the App Store. Check App Store Connect products + RevenueCat offerings.'
+              : null,
+          );
+        } catch (err) {
+          setOffering(null);
+          setOfferingsError(
+            err instanceof Error ? err.message : 'Could not refresh subscription offerings.',
+          );
+        }
         const info = await Purchases.getCustomerInfo();
         setCustomerInfo(info);
       },
@@ -348,7 +398,7 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
         }
       },
     };
-  }, [ready, configured, unavailableReason, customerInfo, offering, queryClient]);
+  }, [ready, configured, unavailableReason, offeringsError, customerInfo, offering, queryClient]);
 
   return <PurchasesContext.Provider value={value}>{children}</PurchasesContext.Provider>;
 }

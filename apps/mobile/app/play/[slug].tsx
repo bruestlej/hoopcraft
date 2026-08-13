@@ -17,6 +17,7 @@ import {
 } from '@hoopcraft/shared';
 import { CourtCanvas } from '../../src/components/CourtCanvas';
 import { usePlay, useRecordView, type CatalogPlay } from '../../src/lib/api';
+import { useOpenPaywall } from '../../src/lib/openPaywall';
 import { useDiagramSettings } from '../../src/providers/DiagramSettingsProvider';
 import { colors, spacing } from '../../src/theme';
 
@@ -49,6 +50,7 @@ export default function PlayDetailScreen() {
   const [frameIndex, setFrameIndex] = useState(0);
   const [replayToken, setReplayToken] = useState(0);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const openPaywall = useOpenPaywall();
   const recordView = useRecordView();
 
   useEffect(() => {
@@ -110,9 +112,9 @@ export default function PlayDetailScreen() {
     setReplayToken((t) => t + 1);
   }
 
-  function onUnlock() {
+  async function onUnlock() {
     setUpgradeOpen(false);
-    router.push('/paywall');
+    await openPaywall();
   }
 
   return (

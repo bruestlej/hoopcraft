@@ -5,6 +5,7 @@
   },
   "build": {
     "development": {
+      "environment": "development",
       "developmentClient": true,
       "distribution": "internal",
       "android": {
@@ -12,6 +13,7 @@
       }
     },
     "preview": {
+      "environment": "preview",
       "distribution": "internal",
       "android": {
         "buildType": "apk"
@@ -21,9 +23,11 @@
       }
     },
     "production": {
+      "environment": "production",
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://hoopcraft-api.vercel.app"
+        "EXPO_PUBLIC_API_URL": "https://hoopcraft-api.vercel.app",
+        "EXPO_PUBLIC_REVENUECAT_ENTITLEMENT_ID": "Hoopcraft Pro"
       }
     }
   },

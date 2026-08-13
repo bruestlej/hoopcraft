@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { PAYWALL_RESULT } from 'react-native-purchases-ui';
@@ -8,8 +8,9 @@ import { useAuth } from '../src/providers/AuthProvider';
 import { colors, spacing } from '../src/theme';
 
 /**
- * Prefers the native RevenueCat Paywall (designed in the RC dashboard).
- * Falls back to a simple in-app card if the native UI is unavailable.
+ * In-app fallback when the native RevenueCat paywall cannot run
+ * (web, Expo Go, signed-out, or missing offering). Native builds should
+ * call `useOpenPaywall()` so dismiss returns to the prior screen directly.
  */
 export default function PaywallScreen() {
   const { user } = useAuth();
@@ -18,6 +19,7 @@ export default function PaywallScreen() {
     ready,
     configured,
     unavailableReason,
+    offeringsError,
     isProFromStore,
     monthlyPackage,
     yearlyPackage,
@@ -27,33 +29,15 @@ export default function PaywallScreen() {
     presentCustomerCenter,
     refreshOfferings,
   } = usePurchases();
-  const [busy, setBusy] = useState<string | null>(null);
-  const [openedNative, setOpenedNative] = useState(false);
+  const [busy, setBusy] = React.useState<string | null>(null);
 
   const alreadyPro = Boolean(entitlement?.isPro || isProFromStore);
   const canPurchase = configured && Boolean(user);
 
-  useEffect(() => {
-    if (!ready || isFetching || alreadyPro || !configured || !user || openedNative) return;
-
-    let cancelled = false;
-    (async () => {
-      setOpenedNative(true);
-      const result = await presentPaywall();
-      if (cancelled) return;
-      if (
-        result === PAYWALL_RESULT.PURCHASED ||
-        result === PAYWALL_RESULT.RESTORED ||
-        result === PAYWALL_RESULT.NOT_PRESENTED
-      ) {
-        router.back();
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [ready, isFetching, alreadyPro, configured, user, openedNative, presentPaywall]);
+  function leavePaywall() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  }
 
   async function onBuy(kind: 'yearly' | 'monthly') {
     if (!user) {
@@ -77,7 +61,7 @@ export default function PaywallScreen() {
     if (err) alertPurchaseError(err);
     else {
       await refreshOfferings();
-      router.back();
+      leavePaywall();
     }
   }
 
@@ -86,7 +70,7 @@ export default function PaywallScreen() {
     const err = await restore();
     setBusy(null);
     if (err) alertPurchaseError(err);
-    else router.back();
+    else leavePaywall();
   }
 
   async function onManage() {
@@ -104,9 +88,8 @@ export default function PaywallScreen() {
     setBusy('native');
     const result = await presentPaywall();
     setBusy(null);
-    if (result === PAYWALL_RESULT.PURCHASED || result === PAYWALL_RESULT.RESTORED) {
-      router.back();
-    }
+    if (result === PAYWALL_RESULT.NOT_PRESENTED || result === null) return;
+    leavePaywall();
   }
 
   if (!ready || isFetching) {
@@ -135,7 +118,7 @@ export default function PaywallScreen() {
               {busy === 'manage' ? 'Opening…' : 'Manage subscription'}
             </Text>
           </Pressable>
-          <Pressable style={styles.secondary} onPress={() => router.back()}>
+          <Pressable style={styles.secondary} onPress={leavePaywall}>
             <Text style={styles.secondaryText}>Back</Text>
           </Pressable>
         </View>
@@ -143,7 +126,11 @@ export default function PaywallScreen() {
         <>
           {unavailableReason ? (
             <View style={styles.warnCard}>
-              <Text style={styles.warnTitle}>Purchases need a device build</Text>
+              <Text style={styles.warnTitle}>
+                {Platform.OS === 'web' || !configured
+                  ? 'Plans unavailable in this build'
+                  : 'Purchases unavailable'}
+              </Text>
               <Text style={styles.warn}>{unavailableReason}</Text>
               {Platform.OS === 'web' ? (
                 <Text style={styles.warnHint}>
@@ -153,6 +140,13 @@ export default function PaywallScreen() {
                   npx expo start --dev-client
                 </Text>
               ) : null}
+            </View>
+          ) : null}
+
+          {configured && offeringsError ? (
+            <View style={styles.warnCard}>
+              <Text style={styles.warnTitle}>Subscription products not loading</Text>
+              <Text style={styles.warn}>{offeringsError}</Text>
             </View>
           ) : null}
 
@@ -221,7 +215,7 @@ export default function PaywallScreen() {
               </Text>
             </Pressable>
           ) : (
-            <Pressable style={styles.secondary} onPress={() => router.back()}>
+            <Pressable style={styles.secondary} onPress={leavePaywall}>
               <Text style={styles.secondaryText}>Back</Text>
             </Pressable>
           )}

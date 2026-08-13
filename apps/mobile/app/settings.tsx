@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
 import { useDiagramSettings } from '../src/providers/DiagramSettingsProvider';
 import type { PathDisplayMode } from '../src/lib/diagramSettings';
 import { useEntitlement } from '../src/lib/api';
 import { ACCOUNT_DELETION_URL, PRIVACY_POLICY_URL } from '../src/providers/AuthProvider';
+import { useOpenPaywall } from '../src/lib/openPaywall';
 import { alertPurchaseError, usePurchases } from '../src/providers/PurchasesProvider';
 import { colors, spacing } from '../src/theme';
 
@@ -25,6 +25,7 @@ export default function SettingsScreen() {
   const { settings, setPathDisplay, ready } = useDiagramSettings();
   const { data: entitlement } = useEntitlement();
   const { restore, configured, isProFromStore, presentCustomerCenter } = usePurchases();
+  const openPaywall = useOpenPaywall();
   const [busy, setBusy] = useState<string | null>(null);
   const isPro = Boolean(entitlement?.isPro || isProFromStore);
 
@@ -37,9 +38,7 @@ export default function SettingsScreen() {
   }
 
   async function onUpgrade() {
-    // Always land on the paywall screen so web/Expo Go show the "need a device build" message.
-    // Native builds still auto-open RevenueCat UI from that screen when configured.
-    router.push('/paywall');
+    await openPaywall();
   }
 
   async function onManage() {
@@ -49,7 +48,7 @@ export default function SettingsScreen() {
     if (err) {
       // Fallback if Customer Center is not configured in RC yet
       alertPurchaseError(err);
-      router.push('/paywall');
+      await openPaywall();
     }
   }
 
