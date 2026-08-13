@@ -33,6 +33,10 @@
   },
   "submit": {
     "production": {
+      "ios": {
+        "appleId": "bigjimmy1218@gmail.com",
+        "appleTeamId": "M45CUAKBDD"
+      },
       "android": {
         "track": "internal",
         "releaseStatus": "draft"
