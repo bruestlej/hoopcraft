@@ -227,13 +227,17 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
           if (!alive) return;
           setCustomerInfo(info);
         } else {
-          // Anonymous RC user when signed out
+          let loggedOutIdentifiedUser = false;
           try {
             await Purchases.logOut();
+            loggedOutIdentifiedUser = true;
           } catch {
-            // Already anonymous
+            // Already anonymous — keep this device's store purchases
           }
-          const info = await Purchases.getCustomerInfo();
+          // After signing out of HoopCraft, restore so Pro stays on this Apple/Google account.
+          const info = loggedOutIdentifiedUser
+            ? await Purchases.restorePurchases().catch(() => Purchases.getCustomerInfo())
+            : await Purchases.getCustomerInfo();
           if (!alive) return;
           setCustomerInfo(info);
         }

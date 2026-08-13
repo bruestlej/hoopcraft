@@ -15,7 +15,8 @@ import {
   type Difficulty,
   type PlayCategory,
 } from '@hoopcraft/shared';
-import { useEntitlement, usePlays, type CatalogPlay } from '../../src/lib/api';
+import { usePlays, unlockCatalogPlay, type CatalogPlay } from '../../src/lib/api';
+import { useIsPro } from '../../src/lib/useIsPro';
 import { colors, spacing } from '../../src/theme';
 
 const ALL = 'all';
@@ -44,9 +45,12 @@ export default function LibraryScreen() {
   const params = useLocalSearchParams<{ category?: string | string[] }>();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>(() => resolveCategoryParam(params.category));
-  const { data = [], isFetching } = usePlays(query, category === ALL ? undefined : category);
-  const { data: entitlement } = useEntitlement();
-  const isPro = entitlement?.isPro ?? false;
+  const { data: remotePlays = [], isFetching } = usePlays(query, category === ALL ? undefined : category);
+  const isPro = useIsPro();
+  const data = useMemo(
+    () => remotePlays.map((play) => unlockCatalogPlay(play, isPro)),
+    [remotePlays, isPro],
+  );
 
   useEffect(() => {
     if (params.category == null) return;

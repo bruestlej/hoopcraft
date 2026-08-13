@@ -24,6 +24,7 @@ import {
   type QuizSetup,
 } from '../../src/lib/quizSetup';
 import { useOpenPaywall } from '../../src/lib/openPaywall';
+import { useIsPro } from '../../src/lib/useIsPro';
 import { colors, spacing } from '../../src/theme';
 
 type Phase = 'setup' | 'playing' | 'done';
@@ -54,6 +55,7 @@ export default function QuizScreen() {
   const [showUpgrade, setShowUpgrade] = useState(false);
   const [replayToken, setReplayToken] = useState(0);
   const openPaywall = useOpenPaywall();
+  const isPro = useIsPro();
 
   useEffect(() => {
     loadQuizSetup().then((saved) => {
@@ -113,11 +115,14 @@ export default function QuizScreen() {
     setShowUpgrade(false);
     await saveQuizSetup(nextSetup);
     setSetup(nextSetup);
-    const round = await fetchQuizRound({
-      count: nextSetup.count,
-      categories: nextSetup.categories,
-      difficulty: nextSetup.difficulty,
-    });
+    const round = await fetchQuizRound(
+      {
+        count: nextSetup.count,
+        categories: nextSetup.categories,
+        difficulty: nextSetup.difficulty,
+      },
+      { isPro },
+    );
     setLoading(false);
     if (!round.ok) {
       setLoadError(round.message);

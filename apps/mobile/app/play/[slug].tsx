@@ -16,8 +16,9 @@ import {
   type Play,
 } from '@hoopcraft/shared';
 import { CourtCanvas } from '../../src/components/CourtCanvas';
-import { usePlay, useRecordView, type CatalogPlay } from '../../src/lib/api';
+import { usePlay, useRecordView, unlockCatalogPlay } from '../../src/lib/api';
 import { useOpenPaywall } from '../../src/lib/openPaywall';
+import { useIsPro } from '../../src/lib/useIsPro';
 import { useDiagramSettings } from '../../src/providers/DiagramSettingsProvider';
 import { colors, spacing } from '../../src/theme';
 
@@ -44,7 +45,9 @@ export default function PlayDetailScreen() {
     category?: string | string[];
   }>();
   const category = Array.isArray(categoryParam) ? categoryParam[0] : categoryParam;
-  const { data: play, isLoading } = usePlay(slug);
+  const { data: remotePlay, isLoading } = usePlay(slug);
+  const isPro = useIsPro();
+  const play = remotePlay ? unlockCatalogPlay(remotePlay, isPro) : undefined;
   const { settings } = useDiagramSettings();
   const { width } = useWindowDimensions();
   const [frameIndex, setFrameIndex] = useState(0);
@@ -72,7 +75,7 @@ export default function PlayDetailScreen() {
   const nextPlay =
     playIndex >= 0 && playIndex < sequence.length - 1 ? sequence[playIndex + 1] : undefined;
 
-  const locked = Boolean((play as CatalogPlay | undefined)?.locked);
+  const locked = Boolean(play?.locked);
   const frame = play?.frames[frameIndex];
   const courtWidth = Math.min(width - 24, 640);
   const playLabel = replayToken === 0 ? 'Play' : 'Replay';

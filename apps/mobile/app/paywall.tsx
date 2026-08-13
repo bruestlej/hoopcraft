@@ -9,8 +9,9 @@ import { colors, spacing } from '../src/theme';
 
 /**
  * In-app fallback when the native RevenueCat paywall cannot run
- * (web, Expo Go, signed-out, or missing offering). Native builds should
+ * (web, Expo Go, or missing offering). Native builds should
  * call `useOpenPaywall()` so dismiss returns to the prior screen directly.
+ * Purchase does not require a HoopCraft account (App Store 5.1.1(v)).
  */
 export default function PaywallScreen() {
   const { user } = useAuth();
@@ -32,7 +33,7 @@ export default function PaywallScreen() {
   const [busy, setBusy] = React.useState<string | null>(null);
 
   const alreadyPro = Boolean(entitlement?.isPro || isProFromStore);
-  const canPurchase = configured && Boolean(user);
+  const canPurchase = configured;
 
   function leavePaywall() {
     if (router.canGoBack()) router.back();
@@ -40,10 +41,6 @@ export default function PaywallScreen() {
   }
 
   async function onBuy(kind: 'yearly' | 'monthly') {
-    if (!user) {
-      router.push('/auth');
-      return;
-    }
     if (!configured) {
       alertPurchaseError(unavailableReason);
       return;
@@ -81,10 +78,6 @@ export default function PaywallScreen() {
   }
 
   async function onShowNativePaywall() {
-    if (!user) {
-      router.push('/auth');
-      return;
-    }
     setBusy('native');
     const result = await presentPaywall();
     setBusy(null);
@@ -105,19 +98,30 @@ export default function PaywallScreen() {
       <Text style={styles.kicker}>HOOPCRAFT PRO</Text>
       <Text style={styles.title}>Unlock the full floor</Text>
       <Text style={styles.sub}>
-        Free keeps 25 intro actions and one Call It round a day. Pro unlocks all 108 plays, unlimited
-        Call It, and cloud mastery sync.
+        Free keeps 25 intro actions and one Call It round a day. Pro unlocks all 108 plays and
+        unlimited Call It. An account is optional — sign in anytime to sync mastery across devices.
       </Text>
 
       {alreadyPro ? (
         <View style={styles.activeCard}>
           <Text style={styles.activeTitle}>HoopCraft Pro is active</Text>
-          <Text style={styles.activeBody}>Full catalog + cloud sync are unlocked.</Text>
+          <Text style={styles.activeBody}>
+            {user
+              ? 'Full catalog + cloud sync are unlocked.'
+              : 'Full catalog is unlocked on this device. Sign in anytime to use Pro and sync mastery on your other devices.'}
+          </Text>
           <Pressable style={styles.primary} disabled={Boolean(busy)} onPress={onManage}>
             <Text style={styles.primaryText}>
               {busy === 'manage' ? 'Opening…' : 'Manage subscription'}
             </Text>
           </Pressable>
+          {!user ? (
+            <Pressable style={styles.secondary} onPress={() => router.push('/auth')}>
+              <Text style={styles.secondaryText}>
+                Optional: sign in to sync across devices
+              </Text>
+            </Pressable>
+          ) : null}
           <Pressable style={styles.secondary} onPress={leavePaywall}>
             <Text style={styles.secondaryText}>Back</Text>
           </Pressable>
@@ -150,16 +154,10 @@ export default function PaywallScreen() {
             </View>
           ) : null}
 
-          {!user ? (
-            <Pressable style={styles.primary} onPress={() => router.push('/auth')}>
-              <Text style={styles.primaryText}>Sign in to purchase</Text>
-            </Pressable>
-          ) : null}
-
           {configured ? (
             <Pressable
               style={styles.primary}
-              disabled={Boolean(busy) || !user}
+              disabled={Boolean(busy)}
               onPress={onShowNativePaywall}
             >
               <Text style={styles.primaryText}>
@@ -201,7 +199,7 @@ export default function PaywallScreen() {
             </Pressable>
           ) : null}
 
-          {configured && user && !yearlyPackage && !monthlyPackage ? (
+          {configured && !yearlyPackage && !monthlyPackage ? (
             <Text style={styles.warn}>
               No yearly/monthly packages on the current offering. In RevenueCat → Offerings, attach
               packages with identifiers `yearly` and `monthly` (or Annual/Monthly types).
@@ -219,6 +217,14 @@ export default function PaywallScreen() {
               <Text style={styles.secondaryText}>Back</Text>
             </Pressable>
           )}
+
+          {!user ? (
+            <Pressable style={styles.secondary} onPress={() => router.push('/auth')}>
+              <Text style={styles.secondaryText}>
+                Optional: sign in to sync Pro across devices
+              </Text>
+            </Pressable>
+          ) : null}
         </>
       )}
     </View>

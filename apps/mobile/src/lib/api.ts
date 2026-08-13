@@ -27,6 +27,13 @@ const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:4000';
 
 export type CatalogPlay = Play & { locked?: boolean };
 
+/** Store Pro is device-based; API still returns locked teasers for signed-out users. */
+export function unlockCatalogPlay(play: CatalogPlay, isPro: boolean): CatalogPlay {
+  if (!isPro || !play.locked) return play;
+  const full = getPlayBySlug(play.slug) ?? PLAYS.find((p) => p.id === play.id);
+  return full ? presentPlay(full, true) : { ...play, locked: false };
+}
+
 export type Entitlement = {
   plan: 'free' | 'pro';
   isPro: boolean;
@@ -137,7 +144,11 @@ export type QuizRoundResult =
   | { ok: true; questions: Awaited<ReturnType<typeof buildQuizRound>> }
   | { ok: false; code: 'FREE_QUIZ_LIMIT'; message: string };
 
-export async function fetchQuizRound(options: QuizRoundOptions): Promise<QuizRoundResult> {
+export async function fetchQuizRound(
+  options: QuizRoundOptions,
+  access?: { isPro?: boolean },
+): Promise<QuizRoundResult> {
+  const isPro = Boolean(access?.isPro);
   try {
     const params = new URLSearchParams();
     params.set('count', String(options.count ?? 8));
@@ -149,6 +160,9 @@ export async function fetchQuizRound(options: QuizRoundOptions): Promise<QuizRou
       headers: await authHeader(),
     });
     if (res.status === 402) {
+      if (isPro) {
+        return { ok: true, questions: buildQuizRound(options) };
+      }
       const body = (await res.json().catch(() => null)) as { error?: string } | null;
       return {
         ok: false,
@@ -162,6 +176,9 @@ export async function fetchQuizRound(options: QuizRoundOptions): Promise<QuizRou
     }
   } catch {
     // offline
+  }
+  if (isPro) {
+    return { ok: true, questions: buildQuizRound(options) };
   }
   const offline = buildQuizRound({
     ...options,

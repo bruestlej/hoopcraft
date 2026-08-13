@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDiagramSettings } from '../src/providers/DiagramSettingsProvider';
 import type { PathDisplayMode } from '../src/lib/diagramSettings';
-import { useEntitlement } from '../src/lib/api';
 import { ACCOUNT_DELETION_URL, PRIVACY_POLICY_URL } from '../src/providers/AuthProvider';
 import { useOpenPaywall } from '../src/lib/openPaywall';
+import { useIsPro } from '../src/lib/useIsPro';
 import { alertPurchaseError, usePurchases } from '../src/providers/PurchasesProvider';
 import { colors, spacing } from '../src/theme';
 
@@ -23,11 +23,10 @@ const OPTIONS: Array<{ key: PathDisplayMode; label: string; description: string 
 
 export default function SettingsScreen() {
   const { settings, setPathDisplay, ready } = useDiagramSettings();
-  const { data: entitlement } = useEntitlement();
-  const { restore, configured, isProFromStore, presentCustomerCenter } = usePurchases();
+  const { restore, configured, presentCustomerCenter } = usePurchases();
   const openPaywall = useOpenPaywall();
   const [busy, setBusy] = useState<string | null>(null);
-  const isPro = Boolean(entitlement?.isPro || isProFromStore);
+  const isPro = useIsPro();
 
   async function onRestore() {
     setBusy('restore');
@@ -58,8 +57,8 @@ export default function SettingsScreen() {
       <Text style={styles.title}>HoopCraft Pro</Text>
       <Text style={styles.sub}>
         {isPro
-          ? 'Pro is active — full catalog and cloud mastery sync.'
-          : 'Unlock all 108 plays, unlimited Call It, and cloud progress.'}
+          ? 'Pro is active on this device. Sign in is optional — it syncs mastery across your devices.'
+          : 'Unlock all 108 plays and unlimited Call It. Sign in is optional and only needed to sync progress across devices.'}
       </Text>
       {isPro ? (
         <Pressable style={styles.primary} disabled={Boolean(busy)} onPress={onManage}>

@@ -35,7 +35,8 @@
     "production": {
       "ios": {
         "appleId": "bigjimmy1218@gmail.com",
-        "appleTeamId": "M45CUAKBDD"
+        "appleTeamId": "M45CUAKBDD",
+        "ascAppId": "6799170387"
       },
       "android": {
         "track": "internal",

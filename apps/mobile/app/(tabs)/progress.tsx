@@ -1,15 +1,15 @@
 import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { PLAYS, CATEGORY_LABELS, type PlayCategory } from '@hoopcraft/shared';
-import { useMyProgress, useEntitlement } from '../../src/lib/api';
+import { useMyProgress } from '../../src/lib/api';
+import { useIsPro } from '../../src/lib/useIsPro';
 import { useAuth } from '../../src/providers/AuthProvider';
 import { colors, spacing } from '../../src/theme';
 
 export default function ProgressScreen() {
   const { data: items = [] } = useMyProgress();
-  const { data: entitlement } = useEntitlement();
   const { user, configured } = useAuth();
-  const isPro = entitlement?.isPro ?? false;
+  const isPro = useIsPro();
 
   const studied = items.length;
   const mastered = items.filter((i: { mastery?: number }) => (i.mastery ?? 0) >= 80).length;
@@ -35,13 +35,13 @@ export default function ProgressScreen() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.title}>Your floor IQ</Text>
       <Text style={styles.sub}>
-        {user
-          ? isPro
-            ? 'Mastery syncs to your account.'
-            : 'Progress stays on this device. Pro unlocks cloud sync.'
-          : configured
-            ? 'Sign in to sync mastery across devices.'
-            : 'Progress stays on this device.'}
+          {user
+            ? isPro
+              ? 'Mastery syncs to your account.'
+              : 'Progress stays on this device. Sign in after Pro to sync across devices.'
+            : configured
+              ? 'Sign in is optional — it syncs mastery across devices.'
+              : 'Progress stays on this device.'}
       </Text>
 
       <View style={styles.statRow}>
