@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -115,13 +114,17 @@ export default function PlayDetailScreen() {
     setReplayToken((t) => t + 1);
   }
 
-  async function onUnlock() {
+  function onUnlock() {
     setUpgradeOpen(false);
-    await openPaywall();
+    // Native RevenueCat paywall cannot present over a React Native Modal window
+    // or the UI freezes until the app is killed. Wait for this overlay to unmount.
+    setTimeout(() => {
+      void openPaywall();
+    }, 50);
   }
 
   return (
-    <>
+    <View style={styles.screen}>
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
         <Text style={styles.kicker}>
           {CATEGORY_LABELS[play.category]} · {play.difficulty.toUpperCase()}
@@ -237,12 +240,7 @@ export default function PlayDetailScreen() {
         ) : null}
       </ScrollView>
 
-      <Modal
-        visible={upgradeOpen}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setUpgradeOpen(false)}
-      >
+      {upgradeOpen ? (
         <View style={styles.sheetBackdrop}>
           <Pressable
             style={StyleSheet.absoluteFillObject}
@@ -266,8 +264,8 @@ export default function PlayDetailScreen() {
             </Pressable>
           </View>
         </View>
-      </Modal>
-    </>
+      ) : null}
+    </View>
   );
 }
 
@@ -367,7 +365,7 @@ const styles = StyleSheet.create({
   cardTitle: { fontFamily: 'BebasNeue_400Regular', fontSize: 22, color: colors.hardwoodSoft },
   cardBody: { fontFamily: 'DMSans_400Regular', color: colors.chalk, lineHeight: 22, marginTop: 4 },
   sheetBackdrop: {
-    flex: 1,
+    ...StyleSheet.absoluteFillObject,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0, 0, 0, 0.55)',
   },
