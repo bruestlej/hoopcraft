@@ -55,7 +55,7 @@ export default function RootLayout() {
               <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Home' }} />
               <Stack.Screen name="play/[slug]" options={{ title: 'Learn', headerBackTitle: 'Home' }} />
               <Stack.Screen name="settings" options={{ title: 'Settings', headerBackTitle: 'Home' }} />
-              <Stack.Screen name="auth" options={{ title: 'Account', presentation: 'modal' }} />
+              <Stack.Screen name="auth" options={{ headerShown: false, presentation: 'modal' }} />
               <Stack.Screen name="paywall" options={{ title: 'HoopCraft Pro', presentation: 'modal' }} />
             </Stack>
             </DiagramSettingsProvider>

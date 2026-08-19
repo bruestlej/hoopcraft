@@ -18,9 +18,11 @@ type AuthContextValue = {
   session: Session | null;
   loading: boolean;
   configured: boolean;
+  passwordRecoveryPending: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
   signUp: (email: string, password: string, displayName: string) => Promise<string | null>;
   resetPassword: (email: string) => Promise<string | null>;
+  updatePassword: (password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<string | null>;
 };
@@ -36,6 +38,7 @@ function validateCredentials(email: string, password: string): string | null {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [passwordRecoveryPending, setPasswordRecoveryPending] = useState(false);
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -52,7 +55,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoading(false);
     });
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, next) => {
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecoveryPending(true);
+      if (event === 'SIGNED_OUT') setPasswordRecoveryPending(false);
       setSession(next);
       queryClient.invalidateQueries({ queryKey: ['progress'] });
       queryClient.invalidateQueries({ queryKey: ['entitlement'] });
@@ -86,6 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       session,
       loading,
       configured: isSupabaseConfigured,
+      passwordRecoveryPending,
       async signIn(email, password) {
         const invalid = validateCredentials(email, password);
         if (invalid) return invalid;
@@ -126,6 +132,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         });
         return error?.message ?? null;
       },
+      async updatePassword(password) {
+        if (password.length < 6) return 'Password must be at least 6 characters.';
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) return error.message;
+        setPasswordRecoveryPending(false);
+        return null;
+      },
       async signOut() {
         await supabase.auth.signOut();
         queryClient.invalidateQueries({ queryKey: ['progress'] });
@@ -153,7 +166,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return null;
       },
     }),
-    [session, loading, queryClient],
+    [session, loading, queryClient, passwordRecoveryPending],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

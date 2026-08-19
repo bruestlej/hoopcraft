@@ -5,16 +5,27 @@ import {
   ACCOUNT_DELETION_URL,
   PRIVACY_POLICY_URL,
   useAuth,
-} from '../src/providers/AuthProvider';
-import { colors, spacing } from '../src/theme';
+} from '../../src/providers/AuthProvider';
+import { colors, spacing } from '../../src/theme';
 
 type Mode = 'in' | 'up' | 'reset';
 
 export default function AuthScreen() {
-  const { configured, user, signIn, signUp, signOut, resetPassword, deleteAccount } = useAuth();
+  const {
+    configured,
+    user,
+    signIn,
+    signUp,
+    signOut,
+    resetPassword,
+    deleteAccount,
+    passwordRecoveryPending,
+    updatePassword,
+  } = useAuth();
   const [mode, setMode] = useState<Mode>('in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -49,6 +60,25 @@ export default function AuthScreen() {
     }
     if (err) setError(err);
     else router.back();
+  }
+
+  async function onUpdatePassword() {
+    setBusy(true);
+    setError(null);
+    setInfo(null);
+    if (password !== confirmPassword) {
+      setBusy(false);
+      setError('Passwords do not match.');
+      return;
+    }
+    const err = await updatePassword(password);
+    setBusy(false);
+    if (err) setError(err);
+    else {
+      setPassword('');
+      setConfirmPassword('');
+      setInfo('Password updated. You are signed in.');
+    }
   }
 
   function confirmDeleteAccount() {
@@ -93,12 +123,47 @@ export default function AuthScreen() {
     );
   }
 
+  if (passwordRecoveryPending) {
+    return (
+      <View style={styles.screen}>
+        <Text style={styles.title}>Choose a new password</Text>
+        <Text style={styles.body}>Enter a new password for {user?.email ?? 'your account'}.</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="New password"
+          placeholderTextColor={colors.chalkMuted}
+          secureTextEntry
+          autoComplete="new-password"
+          textContentType="newPassword"
+          value={password}
+          onChangeText={setPassword}
+        />
+        <TextInput
+          style={styles.input}
+          placeholder="Confirm password"
+          placeholderTextColor={colors.chalkMuted}
+          secureTextEntry
+          autoComplete="new-password"
+          textContentType="newPassword"
+          value={confirmPassword}
+          onChangeText={setConfirmPassword}
+        />
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+        {info ? <Text style={styles.info}>{info}</Text> : null}
+        <Pressable style={styles.primary} onPress={onUpdatePassword} disabled={busy}>
+          <Text style={styles.primaryText}>{busy ? 'Working…' : 'Update password'}</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
   if (user) {
     return (
       <View style={styles.screen}>
         <Text style={styles.title}>You&apos;re signed in</Text>
         <Text style={styles.body}>{user.email}</Text>
         {error ? <Text style={styles.error}>{error}</Text> : null}
+        {info ? <Text style={styles.info}>{info}</Text> : null}
         <Pressable
           style={styles.primary}
           disabled={busy}
